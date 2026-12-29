@@ -86,8 +86,8 @@ Follow `ui-context.md` for the look.
 **From building the pages**
 
 - Can a slip in review be skipped or deleted? Not built.
-- Should a transaction keep its old account after the account is
-  deleted? Editing one now asks for a new account.
+- The API lets a transaction keep a deleted account. The edit form
+  still asks for a new one. Change the form?
 - How does the API match a masked account number to a slip?
 - There is no login page design, so sign out does nothing yet.
 

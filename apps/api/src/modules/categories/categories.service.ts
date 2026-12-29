@@ -1,6 +1,6 @@
 import { isUniqueError } from "@/db/errors";
 import { AppError, notFound } from "@/lib/errors";
-import type { CategoriesRepository, CategoryValues } from "@/modules/categories/categories.repository";
+import type { CategoriesRepository, CategoryKind, CategoryValues } from "@/modules/categories/categories.repository";
 
 const NAME_MAX = 30;
 
@@ -24,6 +24,11 @@ export const createCategoriesService = (repo: CategoriesRepository) => {
 
   const list = repo.list;
 
+  /** For a category named inside another request. */
+  const requireOwn = async (userId: string, id: string, kind: CategoryKind) => {
+    if ((await repo.find(userId, id))?.kind !== kind) throw new AppError("invalid", `Unknown ${kind} category`);
+  };
+
   const create = (userId: string, values: CategoryValues) => repo.create(userId, clean(values)).catch(nameTaken);
 
   const update = async (userId: string, id: string, values: CategoryValues) => {
@@ -34,7 +39,7 @@ export const createCategoriesService = (repo: CategoriesRepository) => {
     return (await repo.update(userId, id, rest).catch(nameTaken)) ?? current;
   };
 
-  return { list, get, create, update };
+  return { list, get, requireOwn, create, update };
 };
 
 export type CategoriesService = ReturnType<typeof createCategoriesService>;

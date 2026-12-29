@@ -124,7 +124,8 @@ does not read it, because the user already typed the details.
 - **slips**: `id`, `user_id`, `image_key`, `image_hash`,
   `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
 - **transactions**: `id`, `user_id`, `type`, `amount_satang`,
-  `fee_satang`, `category_id`, `counterparty`, `memo`,
+  `fee_satang`, `category_id`, `account_id` (null = cash),
+  `counterparty`, `memo` (`name` and `note` in the API),
   `slip_date`, `slip_id` (null = no image), `slip_ref`,
   `created_at`, `updated_at`
 - **budgets**: `user_id`, `month` (`YYYY-MM`), `amount_satang`
@@ -169,13 +170,16 @@ JSON uses camelCase. Errors are always
 
 ### Transaction List
 
-`GET /api/transactions` accepts `month`, `category_ids`, `min`,
-`max`, `limit` (default 30) and `cursor`. It returns `items`,
-`next_cursor` and the total number of matches.
+`GET /api/transactions` accepts `month`, `categoryIds` (separated by
+commas), `minSatang`, `maxSatang`, `limit` (default 30) and `cursor`.
+It returns `items`, `nextCursor`, `total` and `dayNets`: the net of
+each whole day on the page, because a day can continue on the next
+page.
 
 - Newest first, ordered by `slip_date` then `id`
 - Uses a cursor, not page numbers, so new slips do not cause
-  repeated or skipped rows while scrolling
+  repeated or skipped rows while scrolling. The cursor holds the
+  date and id, so it still works when that row is edited or deleted.
 - `min` and `max` compare the amount without its sign
 
 ## Calculation Rules

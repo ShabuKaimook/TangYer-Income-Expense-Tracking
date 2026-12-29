@@ -18,6 +18,8 @@ export const createAccountsRepository = (db: Db) => {
   const list = (userId: string) =>
     db.select(columns).from(accounts).where(active(userId)).orderBy(asc(accounts.createdAt), asc(accounts.id));
 
+  const find = (userId: string, id: string) => db.select(columns).from(accounts).where(active(userId, id)).get();
+
   const create = (userId: string, values: AccountValues) =>
     db
       .insert(accounts)
@@ -31,7 +33,7 @@ export const createAccountsRepository = (db: Db) => {
   const remove = (userId: string, id: string) =>
     db.update(accounts).set({ deletedAt: new Date() }).where(active(userId, id)).returning({ id: accounts.id }).get();
 
-  return { list, create, update, remove };
+  return { list, find, create, update, remove };
 };
 
 export type AccountsRepository = ReturnType<typeof createAccountsRepository>;
