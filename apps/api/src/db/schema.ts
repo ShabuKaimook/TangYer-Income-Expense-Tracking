@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const id = () => text().primaryKey().$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
@@ -47,4 +47,31 @@ export const categories = sqliteTable(
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex("categories_user_kind_name").on(table.userId, table.kind, sql`lower(${table.name})`)],
+);
+
+export const transactions = sqliteTable(
+  "transactions",
+  {
+    id: id(),
+    userId: userId(),
+    type: text({ enum: ["expense", "income", "transfer"] }).notNull(),
+    /** Always positive. The type decides the sign. */
+    amountSatang: integer().notNull(),
+    feeSatang: integer().notNull().default(0),
+    /** null for transfers. */
+    categoryId: text().references(() => categories.id),
+    /** null means cash. */
+    accountId: text().references(() => accounts.id),
+    counterparty: text().notNull(),
+    memo: text(),
+    slipDate: time().notNull(),
+    createdAt: createdAt(),
+    updatedAt: createdAt(),
+  },
+  (table) => [
+    index("transactions_user_date").on(table.userId, table.slipDate, table.id),
+    index("transactions_user_category_date").on(table.userId, table.categoryId, table.slipDate),
+    check("transactions_amount", sql`${table.amountSatang} > 0 AND ${table.feeSatang} >= 0`),
+    check("transactions_category", sql`(${table.type} = 'transfer') = (${table.categoryId} IS NULL)`),
+  ],
 );
