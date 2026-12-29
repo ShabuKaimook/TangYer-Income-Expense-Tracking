@@ -5,16 +5,19 @@ change.
 
 ## Current Phase
 
-- Not started. Planning is done.
+- Phase 3, frontend first. The pages use sample data until the API
+  from phase 1 exists.
 
 ## Current Goal
 
-- Phase 1: read a real bank slip correctly through
-  `POST /api/slips`
+- Build the pages from the shared components
 
 ## Completed
 
-- None yet.
+- Web app setup, theme and font
+- Shared components and the `/dev` page (on
+  `feat/shared-components`, waiting for approval to merge into
+  `dev`)
 
 ## In Progress
 
@@ -51,8 +54,9 @@ Follow `ui-context.md` for the look.
 
 ### Phase 4: Budget and analytics
 
-- [ ] Categories page: tabs, category totals, monthly budget
-- [ ] 6 and 12 month chart
+- [ ] Categories page: tabs and category budgets
+- [ ] Edit budget page
+- [ ] Summary page: periods, chart and category totals
 
 ### Phase 5: Widgets
 
@@ -110,17 +114,24 @@ Follow `ui-context.md` for the look.
   less, and each token can be revoked.
 - **Integer satang**: avoids float rounding errors.
 
-- **Budget lives on the Categories page, Expense tab**: a budget
+- **Budgets live on the Categories page, Expense tab**: a budget
   only limits spending, so it sits next to where the money went.
-  It stays one total per month in v1.
-- **No separate Home or Analytics page**: Transactions shows this
-  month's totals, and Categories shows the periods and chart.
+- **Budget per category**: each expense category has its own part of
+  the month's budget.
+- **Summary is its own page**: Categories is about this month's
+  budget, and Summary is about longer periods.
+- **Frontend first**: pages are built with sample data that has the
+  same shape as the API.
 - **Cursor pagination**: page numbers would repeat or skip rows
   when a new slip arrives while scrolling.
 
 ## Session Notes
 
-- No code has been written yet
+- Tabs, Select, Accordion, DropdownMenu, Drawer and Dialog are based on the official
+  shadcn/ui source. The other base components follow the same
+  structure on Radix. `components.json` is set up, so the CLI can
+  add more.
+- The `+` button does nothing until the Transactions page is built
 - UI direction is set in `ui-context.md`: green and orange, light mode
   only for v1
 - Phases 1 and 2 do not need any UI decisions

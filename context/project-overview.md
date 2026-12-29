@@ -55,12 +55,14 @@ user sees only their own data.
 
 ### Budget
 
-- One total budget per user per month, set on the Categories page
+- One budget per month, split between expense categories
+- A budget stays in use every month until it is changed
 
 ### Categories and Analytics
 
+- Create categories with a name, type, color and icon
 - Expense and income tabs with the total for each category
-- 1, 6 and 12 month views
+- 7 day, 1, 6 and 12 month views on the Summary page
 - Income, expense and net per month, plus period totals
 - Highest spending and income categories
 - Change from the previous month, by category
@@ -91,7 +93,6 @@ user sees only their own data.
 ### Out of Scope
 
 - Shared family view or shared totals
-- Per-category budgets
 - Native mobile app
 - Direct bank API sync
 

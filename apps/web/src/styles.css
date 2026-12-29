@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/prompt/latin-400.css";
+@import "@fontsource/prompt/latin-500.css";
+@import "@fontsource/prompt/latin-600.css";
+@import "@fontsource/prompt/thai-400.css";
+@import "@fontsource/prompt/thai-500.css";
+@import "@fontsource/prompt/thai-600.css";
+
+/* Colors live here only. Components use the Tailwind names below. */
+:root {
+  --bg-base: #f7faf9;
+  --bg-header: #e1f0e6;
+  --bg-surface: #ffffff;
+  --bg-option: #edf4ef;
+  --bg-track: #e9efeb;
+  --text-primary: #17241c;
+  --text-muted: #5b665f;
+  --text-on-accent: #ffffff;
+  --accent-primary: #2e8552;
+  --accent-hover: #237144;
+  --accent-fresh: #34a45e;
+  --accent-orange: #e36a23;
+  --hero-income: #c9f5cf;
+  --hero-expense: #ffb98f;
+  --hero-track: #1a5b36;
+  --hero-error: #ffdad4;
+  --border-strong: #7f8b84;
+  --state-error: #c52c2a;
+  --state-error-soft: #ffebea;
+  --state-warning: #964009;
+  --state-warning-soft: #ffe9d9;
+
+  --cat-orange-bg: #ffe8d6;
+  --cat-orange-icon: #934f00;
+  --cat-blue-bg: #daf0ff;
+  --cat-blue-icon: #0f68a2;
+  --cat-pink-bg: #ffe4f0;
+  --cat-pink-icon: #94436d;
+  --cat-indigo-bg: #e7ebff;
+  --cat-indigo-icon: #545aa6;
+  --cat-purple-bg: #f6e6fe;
+  --cat-purple-icon: #7c4c92;
+  --cat-teal-bg: #d3f4f6;
+  --cat-teal-icon: #007176;
+  --cat-green-bg: #def4e0;
+  --cat-green-icon: #2a7538;
+  --cat-lime-bg: #e9f1d7;
+  --cat-lime-icon: #586d03;
+  --cat-gray-bg: #e8ece9;
+  --cat-gray-icon: #5a635b;
+}
+
+@theme {
+  --animate-ring: ring 1s linear infinite;
+
+  @keyframes ring {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: "Prompt", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --color-header: var(--bg-header);
+  --color-card: var(--bg-surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-foreground: var(--text-on-accent);
+  --color-secondary: var(--bg-option);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-track);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-option);
+  --color-accent-foreground: var(--text-primary);
+  --color-destructive: var(--state-error);
+  --color-destructive-soft: var(--state-error-soft);
+  --color-warning: var(--state-warning);
+  --color-warning-soft: var(--state-warning-soft);
+  --color-border: var(--bg-track);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent-primary);
+  --color-income: var(--accent-fresh);
+  --color-expense: var(--accent-orange);
+  --color-hero-income: var(--hero-income);
+  --color-hero-expense: var(--hero-expense);
+  --color-hero-track: var(--hero-track);
+  --color-hero-error: var(--hero-error);
+
+  --color-cat-orange: var(--cat-orange-icon);
+  --color-cat-orange-soft: var(--cat-orange-bg);
+  --color-cat-blue: var(--cat-blue-icon);
+  --color-cat-blue-soft: var(--cat-blue-bg);
+  --color-cat-pink: var(--cat-pink-icon);
+  --color-cat-pink-soft: var(--cat-pink-bg);
+  --color-cat-indigo: var(--cat-indigo-icon);
+  --color-cat-indigo-soft: var(--cat-indigo-bg);
+  --color-cat-purple: var(--cat-purple-icon);
+  --color-cat-purple-soft: var(--cat-purple-bg);
+  --color-cat-teal: var(--cat-teal-icon);
+  --color-cat-teal-soft: var(--cat-teal-bg);
+  --color-cat-green: var(--cat-green-icon);
+  --color-cat-green-soft: var(--cat-green-bg);
+  --color-cat-lime: var(--cat-lime-icon);
+  --color-cat-lime-soft: var(--cat-lime-bg);
+  --color-cat-gray: var(--cat-gray-icon);
+  --color-cat-gray-soft: var(--cat-gray-bg);
+
+  --shadow-card: 0 6px 20px rgb(24 72 46 / 0.07);
+  --shadow-menu: 0 10px 28px rgb(24 72 46 / 0.18);
+  --shadow-float: 0 8px 18px rgb(46 133 82 / 0.35);
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}

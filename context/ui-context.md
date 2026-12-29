@@ -61,20 +61,23 @@ need at least 3:1. Check any new pair before adding it.
 
 ### Category Colors
 
-Token names: `--cat-<name>-bg` and `--cat-<name>-icon`. A category
-keeps the same color on every page.
+A person picks one of these for each category. Token names:
+`--cat-<color>-bg` and `--cat-<color>-icon`. A category keeps the
+same color on every page.
 
-| Category             | Tile      | Icon      |
-| -------------------- | --------- | --------- |
-| Food                 | `#FFE8D6` | `#934F00` |
-| Transport            | `#DAF0FF` | `#0F68A2` |
-| Shopping             | `#FFE4F0` | `#94436D` |
-| Home and bills       | `#E7EBFF` | `#545AA6` |
-| Entertainment        | `#F6E6FE` | `#7C4C92` |
-| Health               | `#D3F4F6` | `#007176` |
-| Salary               | `#DEF4E0` | `#2A7538` |
-| Extra income         | `#E9F1D7` | `#586D03` |
-| Transfer             | `#E8ECE9` | `#5A635B` |
+| Color  | Tile      | Icon      | Default for    |
+| ------ | --------- | --------- | -------------- |
+| orange | `#FFE8D6` | `#934F00` | Food           |
+| blue   | `#DAF0FF` | `#0F68A2` | Transport      |
+| pink   | `#FFE4F0` | `#94436D` | Shopping       |
+| indigo | `#E7EBFF` | `#545AA6` | Home and bills |
+| purple | `#F6E6FE` | `#7C4C92` | Entertainment  |
+| teal   | `#D3F4F6` | `#007176` | Health         |
+| green  | `#DEF4E0` | `#2A7538` | Salary         |
+| lime   | `#E9F1D7` | `#586D03` | Extra income   |
+| gray   | `#E8ECE9` | `#5A635B` | Transfers only |
+
+Red cannot be picked, because it means a problem.
 
 ### What Colors Mean
 
@@ -92,6 +95,8 @@ keeps the same color on every page.
 - Expenses are not red. Most rows are expenses, and red is kept
   for real problems.
 - Never use color alone to show meaning
+- Selecting something never changes its font weight, so nothing
+  changes size
 - Use one filled green button per screen at most, not counting
   the center `+` button
 
@@ -105,18 +110,23 @@ keeps the same color on every page.
 - Self-host the font with `@fontsource/prompt`. Load
   the Thai and Latin subsets in weights 400, 500 and 600.
 
-| Use                   | Size | Weight |
-| --------------------- | ---- | ------ |
-| Main amount           | 32px | 600    |
-| Page title            | 22px | 600    |
-| Card title            | 17px | 600    |
-| Body, inputs, rows    | 16px | 400    |
-| Labels, dates, badges | 13px | 500    |
+Use only the standard Tailwind scale for every size: text, spacing,
+width, height and radius. No custom values such as `text-[13px]`.
+A test in `apps/web/src/styles.test.ts` checks this.
 
-- Nothing smaller than 13px, except tab bar labels at 12px
-- Inputs are at least 16px, so iPhone does not zoom in on focus
-- Line height is at least 1.5 for body text, so Thai vowels and
-  tone marks are not cut off
+| Use                           | Class       | Weight |
+| ----------------------------- | ----------- | ------ |
+| Main amount                   | `text-3xl`  | 600    |
+| Page title                    | `text-2xl`  | 600    |
+| Card title                    | `text-lg`   | 600    |
+| Body, inputs, buttons, rows   | `text-base` | 400    |
+| Labels, dates, details, chips | `text-sm`   | 400-500 |
+| Bottom bar and chart labels   | `text-xs`   | 500    |
+
+- Inputs are always `text-base`, so iPhone does not zoom in on
+  focus
+- Component sizes are named `xs`, `sm`, `md` and `lg`. The default
+  is `md`, and every size you can tap is at least `h-11` (44px).
 
 ### Numbers and Dates
 
@@ -133,7 +143,7 @@ keeps the same color on every page.
 | ----------------- | -------------- |
 | Inline / small UI | `rounded-lg`   |
 | Buttons, inputs   | `rounded-xl`   |
-| Cards / panels    | `rounded-[18px]` |
+| Cards / panels    | `rounded-2xl`  |
 | Modals / overlays | `rounded-3xl`  |
 | Badges, `+` button | `rounded-full` |
 
@@ -142,16 +152,32 @@ keeps the same color on every page.
 - **Components**: shadcn/ui on Radix, with Tailwind CSS and the
   tokens above. They live in `apps/web/src/components/ui/`. Use
   the CLI to add new components rather than writing from scratch.
-- **Charts**: Recharts, through the shadcn/ui chart component
+- **Lists that open**: shadcn/ui Accordion
+- **Charts and progress bars**: Recharts
 - **Animation**: Motion (`motion/react`)
+
+## Shared Components
+
+Open `/dev` while developing to see every component, size and
+state. Use these before making anything new, and add new shared
+components to that page.
+
+- `components/ui/`: Button, Card, Badge, Field, Input, Textarea,
+  Select, Tabs, Accordion, Drawer, Dialog, DropdownMenu, Progress, Skeleton,
+  Spinner
+- `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
+  SideNav, Sheet, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
+  CategorySheet, ChoiceChips, MultiChips, FilterButton,
+  OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
+  ListSkeleton
 
 ## Pages
 
 Reference design (visual source for these pages and widgets):
 https://claude.ai/artifact/2FpgWmhHmr1oT9SzvhPATT
 
-The bottom bar has three tabs, Transactions, Categories and
-Settings, with a round `+` button beside them.
+The bottom bar has four tabs, Transactions, Categories, Summary and
+Settings, with the round `+` button in the middle.
 
 ### 1. Transactions
 
@@ -182,17 +208,36 @@ Settings, with a round `+` button beside them.
 
 ### 3. Categories
 
+- Shows the current month
 - Tabs: Expense and Income
-- Period: 1, 6 or 12 months
-- 1 month, Expense tab: the budget card (left, spent, budget and an
-  edit button) above the category list
-- Income tab: total income instead of the budget card
-- 6 and 12 months: total, monthly average and a Recharts bar chart
-  of income and expense by month. Tap a month to see its amounts.
-- Categories are sorted from highest, each with its amount, share
-  and bar. Tapping one opens Transactions with that filter.
+- Expense tab: the budget card (left, spent, budget and an edit
+  link), then each category compared with its own budget. Over
+  budget shows red and by how much.
+- Income tab: total income, then each category with its share
+- Tapping a category opens Transactions with that filter
+- An "Add category" button beside the page title opens a sheet with
+  type, name, color and icon. It starts on the type of the open tab.
+- A name can be used once per type and is at most 30 characters
+- A new expense category has no budget until one is set in Edit
+  budget
+- Settings > Manage categories uses the same sheet to edit
 
-### 4. Settings
+### 3b. Edit budget
+
+- One budget for the whole month, split between expense categories
+- Shows how much is not assigned yet. Saving is blocked while the
+  categories add up to more than the month's budget.
+- A budget stays in use every month until it is changed
+
+### 4. Summary
+
+- Period: 7 days, 1, 6 or 12 months
+- Net, income and expense for the period
+- 6 and 12 months: a bar chart of income and expense by month. Tap
+  a month to see its amounts.
+- Tabs for expense and income, with categories sorted from highest
+
+### 5. Settings
 
 - **Money**: my bank accounts, manage categories
 - **iPhone**: Shortcut connection and widget connection, each with
@@ -235,12 +280,29 @@ Both are medium size, built with Scriptable.
 
 ### Motion
 
-- Use Motion for: expanding a row, opening sheets and menus, the
-  active tab moving, a deleted row closing, and the budget bar
-  filling
-- 150-250ms, ease-out. No bouncing, and nothing that delays a tap.
+- **Loading**: the ring stays still and its bright part runs around
+  it. Do not use `animate-spin`; it wobbles on iPhone.
+- **Sliding pill**: always above every choice and below every label,
+  in both directions.
+- **Tabs and period**: the green pill slides to the new choice, and
+  tab content slides in from the side it is on
+- **Dropdowns and selects**: slide down from their button
+- **Accordion**: opens without fading. The arrow and the rows below
+  move with the same time and curve (250ms, `ease-in-out`).
+- **Loops**: anything that animates forever gets its own layer, so it
+  does not repaint the page and slow other motion
+- **Lists**: a row slides open, a new row slides in, and a deleted
+  row closes up
+- **Sheets**: on phones, the shadcn/ui Drawer slides fully up from
+  the bottom and back down, without fading, and can be dragged down
+  to close. From `md` up it is a centered dialog.
+- **Progress bars**: fill from the left (Recharts)
+- 150-250ms, ease-out. Progress bars may take 400ms and
+  the drawer 500ms. No bouncing,
+  and nothing that delays a tap.
 - Rows added by infinite scroll appear without animation
 - Turn movement off when the user has Reduce Motion on
+- Shared timings are in `lib/motion.ts`
 
 ## Language
 
