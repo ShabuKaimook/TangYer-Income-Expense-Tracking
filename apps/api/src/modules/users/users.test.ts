@@ -10,7 +10,10 @@ test("uses the development user unless a header names another", async () => {
 });
 
 test("refuses a user that does not exist", async () => {
-  expect(await call("GET", "/me", undefined, "nobody")).toMatchObject({ status: 401, body: { error: { code: "unauthorized" } } });
+  expect(await call("GET", "/me", undefined, "nobody")).toMatchObject({
+    status: 401,
+    body: { error: { code: "unauthorized" } },
+  });
 });
 
 test("answers unknown paths with the same error shape", async () => {

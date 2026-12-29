@@ -15,24 +15,26 @@ const nameTaken = (error: unknown): never => {
   throw error;
 };
 
-export const createCategoriesService = (categories: CategoriesRepository) => {
+export const createCategoriesService = (repo: CategoriesRepository) => {
   const get = async (userId: string, id: string) => {
-    const category = await categories.find(userId, id);
+    const category = await repo.find(userId, id);
     if (!category) throw notFound("Category");
     return category;
   };
-  return {
-    list: categories.list,
-    get,
-    create: (userId: string, values: CategoryValues) => categories.create(userId, clean(values)).catch(nameTaken),
-    update: async (userId: string, id: string, values: CategoryValues) => {
-      const { kind, ...rest } = clean(values);
-      const current = await get(userId, id);
-      // Its old transactions would move between income and expense.
-      if (current.kind !== kind) throw new AppError("invalid", "The type of a category cannot change");
-      return (await categories.update(userId, id, rest).catch(nameTaken)) ?? current;
-    },
+
+  const list = repo.list;
+
+  const create = (userId: string, values: CategoryValues) => repo.create(userId, clean(values)).catch(nameTaken);
+
+  const update = async (userId: string, id: string, values: CategoryValues) => {
+    const { kind, ...rest } = clean(values);
+    const current = await get(userId, id);
+    // Its old transactions would move between income and expense.
+    if (current.kind !== kind) throw new AppError("invalid", "The type of a category cannot change");
+    return (await repo.update(userId, id, rest).catch(nameTaken)) ?? current;
   };
+
+  return { list, get, create, update };
 };
 
 export type CategoriesService = ReturnType<typeof createCategoriesService>;

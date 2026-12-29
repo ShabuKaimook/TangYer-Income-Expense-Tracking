@@ -7,7 +7,12 @@ const kbank = { bank: "KBANK", accountMasked: "XXX-x-x1234-x", accountName: " �
 test("adds, edits and deletes an account", async () => {
   const { status, body } = await call("POST", "/accounts", kbank);
   expect(status).toBe(200);
-  expect(body).toEqual({ id: expect.any(String), bank: "KBANK", accountMasked: "xxx-x-x1234-x", accountName: "บัญชีหลัก" });
+  expect(body).toEqual({
+    id: expect.any(String),
+    bank: "KBANK",
+    accountMasked: "xxx-x-x1234-x",
+    accountName: "บัญชีหลัก",
+  });
   expect((await call("PATCH", `/accounts/${body.id}`, { ...kbank, bank: "SCB" })).body.bank).toBe("SCB");
   expect((await call("GET", "/accounts")).body).toHaveLength(1);
   expect((await call("DELETE", `/accounts/${body.id}`)).status).toBe(204);
