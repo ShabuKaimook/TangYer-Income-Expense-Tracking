@@ -1,6 +1,8 @@
+import { isUniqueError } from "@/db/errors";
 import { AppError, notFound } from "@/lib/errors";
 import type { AccountsService } from "@/modules/accounts/accounts.service";
 import type { CategoriesService } from "@/modules/categories/categories.service";
+import type { SlipImages } from "@/modules/slips/slip-images.service";
 import { decodeCursor, encodeCursor } from "@/modules/transactions/cursor";
 import type {
   TransactionFilters,
@@ -15,9 +17,10 @@ type Needs = {
   transactions: TransactionsRepository;
   accounts: Pick<AccountsService, "requireOwn">;
   categories: Pick<CategoriesService, "requireOwn">;
+  images: Pick<SlipImages, "add" | "remove">;
 };
 
-export const createTransactionsService = ({ transactions, accounts, categories }: Needs) => {
+export const createTransactionsService = ({ transactions, accounts, categories, images }: Needs) => {
   const get = async (userId: string, id: string) => {
     const transaction = await transactions.find(userId, id);
     if (!transaction) throw notFound("Transaction");
@@ -63,8 +66,25 @@ export const createTransactionsService = ({ transactions, accounts, categories }
     };
   };
 
-  const create = async (userId: string, values: TransactionValues) =>
-    get(userId, await transactions.create(userId, await check(userId, values)));
+  const create = async (userId: string, values: TransactionValues, slipId: string | null = null) => {
+    const checked = await check(userId, values);
+    try {
+      return await get(userId, await transactions.create(userId, checked, slipId));
+    } catch (error) {
+      if (slipId !== null && isUniqueError(error))
+        throw new AppError("conflict", "This slip already has a transaction");
+      throw error;
+    }
+  };
+
+  /** Adds an image of a slip or receipt, or replaces the one it has. */
+  const setImage = async (userId: string, id: string, image: Blob) => {
+    const { slipId: old } = await get(userId, id);
+    const slipId = await images.add(userId, image);
+    await transactions.setSlip(userId, id, slipId);
+    if (old !== null) await images.remove(userId, old);
+    return get(userId, id);
+  };
 
   const update = async (userId: string, id: string, values: TransactionValues) => {
     const current = await get(userId, id);
@@ -72,11 +92,14 @@ export const createTransactionsService = ({ transactions, accounts, categories }
     return get(userId, id);
   };
 
+  /** Its image goes too, so the same slip can be uploaded again later. */
   const remove = async (userId: string, id: string) => {
-    if (!(await transactions.remove(userId, id))) throw notFound("Transaction");
+    const removed = await transactions.remove(userId, id);
+    if (!removed) throw notFound("Transaction");
+    if (removed.slipId !== null) await images.remove(userId, removed.slipId);
   };
 
-  return { list, get, create, update, remove };
+  return { list, get, create, setImage, update, remove };
 };
 
 export type TransactionsService = ReturnType<typeof createTransactionsService>;

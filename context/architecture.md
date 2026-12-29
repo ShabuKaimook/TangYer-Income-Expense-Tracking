@@ -41,6 +41,10 @@ There is one deploy: Elysia serves the built React files.
 - `scriptable/`: widget scripts. They only display API data and
   do not calculate totals.
 
+**Built so far:** every module except login, tokens, AI reading, slip
+retry and widgets. Until the AI exists, each upload goes to
+`needs_review` with nothing filled in.
+
 Request flow: `router -> handler -> service -> repository`
 
 A module is built the other way round: repository, then service, then
@@ -121,9 +125,10 @@ does not read it, because the user already typed the details.
   `account_name`, `deleted_at` (old transactions keep the bank)
 - **categories**: `id`, `user_id`, `name`,
   `kind` (income / expense), `icon`, `color`
-- **slips**: `id`, `user_id`, `image_key`, `image_hash`,
-  `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
-- **transactions**: `id`, `user_id`, `type`, `amount_satang`,
+- **slips**: `id`, `user_id`, `image_key`, `image_type`,
+  `image_hash`, `status`, `created_at`. Added with the AI: `bank`,
+  `ai_result` (JSON), `error`.
+- **transactions** (`slip_ref` comes with the AI): `id`, `user_id`, `type`, `amount_satang`,
   `fee_satang`, `category_id`, `account_id` (null = cash),
   `counterparty`, `memo` (`name` and `note` in the API),
   `slip_date`, `slip_id` (null = no image), `slip_ref`,
@@ -137,7 +142,9 @@ does not read it, because the user already typed the details.
 - Unique `(user_id, slip_ref)` on transactions. Two family
   members can log the same slip, but one user cannot log it
   twice.
-- Unique `(user_id, image_hash)` on slips
+- Unique `(user_id, image_hash)` on slips. Deleting a transaction
+  deletes its slip and image, so it can be uploaded again.
+- Unique `slip_id` on transactions, so a slip is confirmed once
 - Unique `(user_id, kind, name)` on categories, ignoring case
 - Unique `(user_id, month)` on budgets
 - Unique `(user_id, month, category_id)` on category_budgets
@@ -158,8 +165,9 @@ JSON uses camelCase. Errors are always
 | GET                      | `/api/slips?status=needs_review`        | Review queue                         |
 | GET                      | `/api/slips/:id/image`                  | Slip image, owner only               |
 | POST                     | `/api/slips/:id/confirm`                | Fix fields and create a transaction  |
+| PUT                      | `/api/transactions/:id/image`           | Add or replace an image              |
 | POST                     | `/api/slips/:id/retry`                  | Run AI again                         |
-| GET, POST                | `/api/transactions`                     | List, manual add with optional image |
+| GET, POST                | `/api/transactions`                     | List with filters, manual add        |
 | GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
 | GET, POST, PATCH         | `/api/categories`                       | Categories                           |

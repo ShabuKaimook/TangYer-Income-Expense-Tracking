@@ -11,6 +11,7 @@ const loadEnv = () => {
   return {
     databaseUrl: read("DATABASE_URL", "file:./data/dev.db"),
     databaseAuthToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+    imageDir: read("IMAGE_DIR", "./data/slips"),
     port: readPort(),
     isProduction: process.env.NODE_ENV === "production",
   };
