@@ -21,7 +21,7 @@ export const useGoBack = () => {
 export function FormPage({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   const goBack = useGoBack();
   return (
-    <Page band="sm">
+    <Page band="xs">
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
         <PageHeader title={title} onBack={goBack} action={action} />
         {children}
