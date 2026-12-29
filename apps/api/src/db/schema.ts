@@ -1,7 +1,10 @@
 import { sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-const id = () => text().primaryKey().$defaultFn(() => crypto.randomUUID());
+const id = () =>
+  text()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
 const createdAt = () =>
   time()
