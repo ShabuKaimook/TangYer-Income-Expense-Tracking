@@ -16,3 +16,7 @@ bun run dev
 bun run test
 bun run build
 ```
+
+## License
+
+[MIT](LICENSE)
