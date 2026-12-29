@@ -10,8 +10,8 @@ export const seedDatabase = async ({ db, tables }: Database) => {
   const { categories, users } = tables;
   await db.insert(users).values({ id: FAKE_USER_ID, name: "Dev", email: "dev@example.com" }).onConflictDoNothing();
   if ((await db.$count(categories, eq(categories.userId, FAKE_USER_ID))) > 0) return;
-  // One millisecond apart, so they stay in this order.
-  const start = Date.now();
+  // One millisecond apart and all in the past, so they stay in this order and before anything added later.
+  const start = Date.now() - defaultCategories.length;
   await db.insert(categories).values(
     defaultCategories.map((category, index) => ({
       ...category,
