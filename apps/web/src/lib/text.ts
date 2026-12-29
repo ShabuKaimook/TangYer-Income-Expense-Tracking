@@ -68,6 +68,21 @@ export const text = {
 
   summaryPage: {
     title: "สรุป",
+    period: "ช่วงเวลา",
+    periods: { "7d": "7 วัน", "1m": "1 เดือน", "6m": "6 เดือน", "12m": "12 เดือน" },
+    netOfMonth: (month: string) => `คงเหลือสุทธิ ${month}`,
+    netOfLatest: (period: string) => `คงเหลือสุทธิ ${period}ล่าสุด`,
+    dateRange: (from: string, to: string) => `${from} – ${to}`,
+    monthly: "รายเดือน",
+    kind: "ประเภท",
+    byCategory: "แยกตามหมวด เรียงจากมากไปน้อย",
+    empty: "ไม่มีรายรับหรือรายจ่ายในช่วงนี้",
+    emptyHint: "ลองเลือกช่วงเวลาอื่น หรือเพิ่มรายการใหม่",
+    emptyKind: { expense: "ไม่มีรายจ่ายในช่วงนี้", income: "ไม่มีรายรับในช่วงนี้" },
+    emptyKindHint: "ลองเลือกช่วงเวลาอื่น",
+    error: "โหลดสรุปไม่สำเร็จ",
+    errorHint: "เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง",
+    retry: "ลองอีกครั้ง",
   },
 
   settingsPage: {
