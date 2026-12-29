@@ -60,6 +60,27 @@ export const text = {
 
   categoriesPage: {
     title: "หมวดหมู่",
+    left: (month: string) => `เหลือใช้ได้ ${month}`,
+    over: (month: string) => `ใช้เกินงบ ${month}`,
+    spentIn: (month: string) => `ใช้ไป ${month}`,
+    incomeIn: (month: string) => `รายรับ ${month}`,
+    spent: (amount: string) => `ใช้ไป ${amount}`,
+    budget: (amount: string) => `งบ ${amount}`,
+    editBudget: "แก้งบ",
+    noBudgetYet: "ตั้งงบไว้ จะได้รู้ว่าเดือนนี้เหลือใช้ได้อีกเท่าไร",
+    setBudget: "ตั้งงบ",
+    count: (count: number) => `${count} หมวด`,
+    listLabel: { expense: "ใช้ไปเทียบกับงบแต่ละหมวด", income: "แยกตามหมวด เรียงจากมากไปน้อย" },
+    nothingYet: {
+      expense: "เดือนนี้ยังไม่มีรายจ่าย เพิ่มรายการแล้วยอดจะขึ้นที่นี่",
+      income: "เดือนนี้ยังไม่มีรายรับ เพิ่มรายการแล้วยอดจะขึ้นที่นี่",
+    },
+    empty: { expense: "ยังไม่มีหมวดรายจ่าย", income: "ยังไม่มีหมวดรายรับ" },
+    emptyHint: "กดเพิ่มหมวดด้านบนเพื่อสร้างหมวดแรก",
+    loadFailed: "โหลดหมวดหมู่ไม่สำเร็จ",
+    loadFailedHint: "เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง",
+    retry: "ลองอีกครั้ง",
+    saveFailed: "บันทึกไม่สำเร็จ ลองอีกครั้ง",
   },
 
   budgetPage: {
