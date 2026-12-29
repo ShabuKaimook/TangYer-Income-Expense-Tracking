@@ -6,6 +6,10 @@ import { createAccountsHandler } from "@/modules/accounts/accounts.handler";
 import { createAccountsRepository } from "@/modules/accounts/accounts.repository";
 import { createAccountsRouter } from "@/modules/accounts/accounts.router";
 import { createAccountsService } from "@/modules/accounts/accounts.service";
+import { createAnalyticsHandler } from "@/modules/analytics/analytics.handler";
+import { createAnalyticsRepository } from "@/modules/analytics/analytics.repository";
+import { createAnalyticsRouter } from "@/modules/analytics/analytics.router";
+import { createAnalyticsService } from "@/modules/analytics/analytics.service";
 import { createBudgetsHandler } from "@/modules/budgets/budgets.handler";
 import { createBudgetsRepository } from "@/modules/budgets/budgets.repository";
 import { createBudgetsRouter } from "@/modules/budgets/budgets.router";
@@ -32,6 +36,7 @@ export const createApp = (db: Db) => {
   const categories = createCategoriesService(createCategoriesRepository(db));
   const transactions = createTransactionsService({ transactions: createTransactionsRepository(db), accounts, categories });
   const budgets = createBudgetsService({ budgets: createBudgetsRepository(db), categories });
+  const analytics = createAnalyticsService(createAnalyticsRepository(db));
   const auth = createFakeAuth(users.exists);
 
   return new Elysia({ prefix: "/api" })
@@ -49,7 +54,8 @@ export const createApp = (db: Db) => {
     .use(createAccountsRouter(auth, createAccountsHandler(accounts)))
     .use(createCategoriesRouter(auth, createCategoriesHandler(categories)))
     .use(createTransactionsRouter(auth, createTransactionsHandler(transactions)))
-    .use(createBudgetsRouter(auth, createBudgetsHandler(budgets)));
+    .use(createBudgetsRouter(auth, createBudgetsHandler(budgets)))
+    .use(createAnalyticsRouter(auth, createAnalyticsHandler(analytics)));
 };
 
 export type App = ReturnType<typeof createApp>;

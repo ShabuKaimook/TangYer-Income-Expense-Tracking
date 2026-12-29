@@ -165,6 +165,7 @@ JSON uses camelCase. Errors are always
 | GET, POST, PATCH         | `/api/categories`                       | Categories                           |
 | GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
 | GET                      | `/api/analytics?period=1m` (7d, 6m, 12m) | Totals by month and category         |
+| GET                      | `/api/analytics/months/:month`          | Totals of one month                  |
 | GET                      | `/api/widgets/month`                    | This month widget                    |
 | GET                      | `/api/widgets/safe-to-spend`            | Safe to spend widget (proposed)      |
 
@@ -189,6 +190,8 @@ page.
 - Fees the user paid count as expense, including fees on
   transfers
 - Slips in `needs_review` are not counted
+- An expense category includes its own fees. Fees on transfers and
+  income are returned apart, as `otherFeesSatang`.
 - A month without its own budget uses the most recent earlier one
 - Category budgets cannot add up to more than the month's budget
 - Safe to spend today = `max(0, budget - spent) / days left in
