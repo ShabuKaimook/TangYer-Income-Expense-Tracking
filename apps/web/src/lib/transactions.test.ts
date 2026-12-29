@@ -9,6 +9,7 @@ const make = (over: Partial<Transaction>): Transaction => ({
   name: "",
   note: null,
   amountSatang: 100,
+  accountId: null,
   bank: null,
   slipDate: "2026-12-29T01:00:00Z",
   createdAt: "2026-12-29T01:00:00Z",

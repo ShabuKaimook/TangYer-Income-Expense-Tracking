@@ -15,13 +15,12 @@ change.
 ## Completed
 
 - Web app setup, theme and font
-- Shared components and the `/dev` page (on
-  `feat/shared-components`, waiting for approval to merge into
-  `dev`)
+- Shared components and the `/dev` page
+- Sample server, queries and routes for every page
 
 ## In Progress
 
-- None yet.
+- The six pages, each on its own branch from `feat/pages-base`
 
 ## Next Up
 

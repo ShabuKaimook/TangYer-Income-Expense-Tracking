@@ -2,12 +2,14 @@ import type { MonthTotal } from "@/components/shared/monthly-chart";
 import type { Category } from "@/lib/categories";
 import type { Transaction } from "@/lib/transactions";
 
-/** Made-up data for the /dev page. */
+/** Made-up data for the /dev page and the sample server. */
 const slip = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 128"><rect width="88" height="128" fill="#fff"/><circle cx="44" cy="26" r="11" fill="#e1f0e6"/><path d="M18 50h52M12 60h64M24 70h40M12 88h64M12 98h40" stroke="#dfe7e2" stroke-width="5"/></svg>',
 )}`;
 
 export const now = new Date("2026-12-29T18:00:00+07:00");
+
+export const slipImage = slip;
 
 const category = (
   id: string,
@@ -29,10 +31,10 @@ export const sampleCategories = {
 };
 
 export const transactions: Transaction[] = [
-  { id: "1", type: "expense", category: sampleCategories.food, name: "ร้านกาแฟ", note: "ลาเต้เย็น", amountSatang: 7000, bank: "KBANK", slipDate: "2026-12-29T08:12:00+07:00", createdAt: "2026-12-29T08:13:00+07:00", slipImageUrl: slip },
-  { id: "2", type: "expense", category: sampleCategories.transport, name: "รถไฟฟ้า", note: null, amountSatang: 4450, bank: null, slipDate: "2026-12-29T07:40:00+07:00", createdAt: "2026-12-29T07:41:00+07:00", slipImageUrl: null },
-  { id: "3", type: "income", category: sampleCategories.extra, name: "ค่าออกแบบโลโก้", note: "งานลูกค้า", amountSatang: 350000, bank: "KBANK", slipDate: "2026-12-28T09:10:00+07:00", createdAt: "2026-12-28T09:11:00+07:00", slipImageUrl: slip },
-  { id: "4", type: "transfer", category: null, name: "บัญชีออมทรัพย์", note: "เก็บออมทุกเดือน และโน้ตยาวมากเพื่อดูว่าตัดข้อความถูกไหม", amountSatang: 500000, bank: "KBANK", slipDate: "2026-12-27T10:00:00+07:00", createdAt: "2026-12-27T10:01:00+07:00", slipImageUrl: slip },
+  { id: "1", type: "expense", category: sampleCategories.food, name: "ร้านกาแฟ", note: "ลาเต้เย็น", amountSatang: 7000, accountId: "kbank", bank: "KBANK", slipDate: "2026-12-29T08:12:00+07:00", createdAt: "2026-12-29T08:13:00+07:00", slipImageUrl: slip },
+  { id: "2", type: "expense", category: sampleCategories.transport, name: "รถไฟฟ้า", note: null, amountSatang: 4450, accountId: null, bank: null, slipDate: "2026-12-29T07:40:00+07:00", createdAt: "2026-12-29T07:41:00+07:00", slipImageUrl: null },
+  { id: "3", type: "income", category: sampleCategories.extra, name: "ค่าออกแบบโลโก้", note: "งานลูกค้า", amountSatang: 350000, accountId: "kbank", bank: "KBANK", slipDate: "2026-12-28T09:10:00+07:00", createdAt: "2026-12-28T09:11:00+07:00", slipImageUrl: slip },
+  { id: "4", type: "transfer", category: null, name: "บัญชีออมทรัพย์", note: "เก็บออมทุกเดือน และโน้ตยาวมากเพื่อดูว่าตัดข้อความถูกไหม", amountSatang: 500000, accountId: "kbank", bank: "KBANK", slipDate: "2026-12-27T10:00:00+07:00", createdAt: "2026-12-27T10:01:00+07:00", slipImageUrl: slip },
 ];
 
 const labels = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];

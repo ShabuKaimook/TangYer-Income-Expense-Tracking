@@ -35,6 +35,8 @@ There is one deploy: Elysia serves the built React files.
 - `apps/web/src/components/`: `ui/` for base components, `shared/`
   for app components used by more than one page
 - `apps/web/src/dev/`: the `/dev` component page and its sample data
+- `apps/web/src/mock/`: sample server, used until the API exists. Only
+  `features/<name>/queries.ts` may import it.
 - `apps/web/src/lib/`: API client and shared helpers
 - `scriptable/`: widget scripts. They only display API data and
   do not calculate totals.

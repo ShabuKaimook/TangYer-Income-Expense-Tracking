@@ -12,9 +12,18 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as DevRouteImport } from './routes/dev'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppCategoriesRouteImport } from './routes/_app/categories'
-import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as AppReviewRouteImport } from './routes/_app/review'
 import { Route as AppSummaryRouteImport } from './routes/_app/summary'
+import { Route as AppCategoriesIndexRouteImport } from './routes/_app/categories.index'
+import { Route as AppCategoriesBudgetRouteImport } from './routes/_app/categories.budget'
+import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings.index'
+import { Route as AppSettingsAccountRouteImport } from './routes/_app/settings.account'
+import { Route as AppSettingsAccountsRouteImport } from './routes/_app/settings.accounts'
+import { Route as AppSettingsCategoriesRouteImport } from './routes/_app/settings.categories'
+import { Route as AppSettingsShortcutRouteImport } from './routes/_app/settings.shortcut'
+import { Route as AppSettingsWidgetRouteImport } from './routes/_app/settings.widget'
+import { Route as AppTransactionsIdRouteImport } from './routes/_app/transactions.$id'
+import { Route as AppTransactionsNewRouteImport } from './routes/_app/transactions.new'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -30,14 +39,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppCategoriesRoute = AppCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSettingsRoute = AppSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const AppReviewRoute = AppReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSummaryRoute = AppSummaryRouteImport.update({
@@ -45,43 +49,157 @@ const AppSummaryRoute = AppSummaryRouteImport.update({
   path: '/summary',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCategoriesIndexRoute = AppCategoriesIndexRouteImport.update({
+  id: '/categories/',
+  path: '/categories/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCategoriesBudgetRoute = AppCategoriesBudgetRouteImport.update({
+  id: '/categories/budget',
+  path: '/categories/budget',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsAccountRoute = AppSettingsAccountRouteImport.update({
+  id: '/settings/account',
+  path: '/settings/account',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsAccountsRoute = AppSettingsAccountsRouteImport.update({
+  id: '/settings/accounts',
+  path: '/settings/accounts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsCategoriesRoute = AppSettingsCategoriesRouteImport.update({
+  id: '/settings/categories',
+  path: '/settings/categories',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsShortcutRoute = AppSettingsShortcutRouteImport.update({
+  id: '/settings/shortcut',
+  path: '/settings/shortcut',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsWidgetRoute = AppSettingsWidgetRouteImport.update({
+  id: '/settings/widget',
+  path: '/settings/widget',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTransactionsIdRoute = AppTransactionsIdRouteImport.update({
+  id: '/transactions/$id',
+  path: '/transactions/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTransactionsNewRoute = AppTransactionsNewRouteImport.update({
+  id: '/transactions/new',
+  path: '/transactions/new',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/dev': typeof DevRoute
-  '/categories': typeof AppCategoriesRoute
-  '/settings': typeof AppSettingsRoute
+  '/review': typeof AppReviewRoute
   '/summary': typeof AppSummaryRoute
+  '/categories/budget': typeof AppCategoriesBudgetRoute
+  '/settings/account': typeof AppSettingsAccountRoute
+  '/settings/accounts': typeof AppSettingsAccountsRoute
+  '/settings/categories': typeof AppSettingsCategoriesRoute
+  '/settings/shortcut': typeof AppSettingsShortcutRoute
+  '/settings/widget': typeof AppSettingsWidgetRoute
+  '/transactions/$id': typeof AppTransactionsIdRoute
+  '/transactions/new': typeof AppTransactionsNewRoute
+  '/categories/': typeof AppCategoriesIndexRoute
+  '/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/dev': typeof DevRoute
-  '/categories': typeof AppCategoriesRoute
-  '/settings': typeof AppSettingsRoute
+  '/review': typeof AppReviewRoute
   '/summary': typeof AppSummaryRoute
   '/': typeof AppIndexRoute
+  '/categories/budget': typeof AppCategoriesBudgetRoute
+  '/settings/account': typeof AppSettingsAccountRoute
+  '/settings/accounts': typeof AppSettingsAccountsRoute
+  '/settings/categories': typeof AppSettingsCategoriesRoute
+  '/settings/shortcut': typeof AppSettingsShortcutRoute
+  '/settings/widget': typeof AppSettingsWidgetRoute
+  '/transactions/$id': typeof AppTransactionsIdRoute
+  '/transactions/new': typeof AppTransactionsNewRoute
+  '/categories': typeof AppCategoriesIndexRoute
+  '/settings': typeof AppSettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/dev': typeof DevRoute
-  '/_app/categories': typeof AppCategoriesRoute
-  '/_app/settings': typeof AppSettingsRoute
+  '/_app/review': typeof AppReviewRoute
   '/_app/summary': typeof AppSummaryRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/categories/budget': typeof AppCategoriesBudgetRoute
+  '/_app/settings/account': typeof AppSettingsAccountRoute
+  '/_app/settings/accounts': typeof AppSettingsAccountsRoute
+  '/_app/settings/categories': typeof AppSettingsCategoriesRoute
+  '/_app/settings/shortcut': typeof AppSettingsShortcutRoute
+  '/_app/settings/widget': typeof AppSettingsWidgetRoute
+  '/_app/transactions/$id': typeof AppTransactionsIdRoute
+  '/_app/transactions/new': typeof AppTransactionsNewRoute
+  '/_app/categories/': typeof AppCategoriesIndexRoute
+  '/_app/settings/': typeof AppSettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev' | '/categories' | '/settings' | '/summary'
+  fullPaths:
+    | '/'
+    | '/dev'
+    | '/review'
+    | '/summary'
+    | '/categories/budget'
+    | '/settings/account'
+    | '/settings/accounts'
+    | '/settings/categories'
+    | '/settings/shortcut'
+    | '/settings/widget'
+    | '/transactions/$id'
+    | '/transactions/new'
+    | '/categories/'
+    | '/settings/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/dev' | '/categories' | '/settings' | '/summary' | '/'
+  to:
+    | '/dev'
+    | '/review'
+    | '/summary'
+    | '/'
+    | '/categories/budget'
+    | '/settings/account'
+    | '/settings/accounts'
+    | '/settings/categories'
+    | '/settings/shortcut'
+    | '/settings/widget'
+    | '/transactions/$id'
+    | '/transactions/new'
+    | '/categories'
+    | '/settings'
   id:
     | '__root__'
     | '/_app'
     | '/dev'
-    | '/_app/categories'
-    | '/_app/settings'
+    | '/_app/review'
     | '/_app/summary'
     | '/_app/'
+    | '/_app/categories/budget'
+    | '/_app/settings/account'
+    | '/_app/settings/accounts'
+    | '/_app/settings/categories'
+    | '/_app/settings/shortcut'
+    | '/_app/settings/widget'
+    | '/_app/transactions/$id'
+    | '/_app/transactions/new'
+    | '/_app/categories/'
+    | '/_app/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -112,18 +230,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/categories': {
-      id: '/_app/categories'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof AppCategoriesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/settings': {
-      id: '/_app/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AppSettingsRouteImport
+    '/_app/review': {
+      id: '/_app/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof AppReviewRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/summary': {
@@ -133,21 +244,109 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSummaryRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/categories/': {
+      id: '/_app/categories/'
+      path: '/categories'
+      fullPath: '/categories/'
+      preLoaderRoute: typeof AppCategoriesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/categories/budget': {
+      id: '/_app/categories/budget'
+      path: '/categories/budget'
+      fullPath: '/categories/budget'
+      preLoaderRoute: typeof AppCategoriesBudgetRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/': {
+      id: '/_app/settings/'
+      path: '/settings'
+      fullPath: '/settings/'
+      preLoaderRoute: typeof AppSettingsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/account': {
+      id: '/_app/settings/account'
+      path: '/settings/account'
+      fullPath: '/settings/account'
+      preLoaderRoute: typeof AppSettingsAccountRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/accounts': {
+      id: '/_app/settings/accounts'
+      path: '/settings/accounts'
+      fullPath: '/settings/accounts'
+      preLoaderRoute: typeof AppSettingsAccountsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/categories': {
+      id: '/_app/settings/categories'
+      path: '/settings/categories'
+      fullPath: '/settings/categories'
+      preLoaderRoute: typeof AppSettingsCategoriesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/shortcut': {
+      id: '/_app/settings/shortcut'
+      path: '/settings/shortcut'
+      fullPath: '/settings/shortcut'
+      preLoaderRoute: typeof AppSettingsShortcutRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/widget': {
+      id: '/_app/settings/widget'
+      path: '/settings/widget'
+      fullPath: '/settings/widget'
+      preLoaderRoute: typeof AppSettingsWidgetRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/transactions/$id': {
+      id: '/_app/transactions/$id'
+      path: '/transactions/$id'
+      fullPath: '/transactions/$id'
+      preLoaderRoute: typeof AppTransactionsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/transactions/new': {
+      id: '/_app/transactions/new'
+      path: '/transactions/new'
+      fullPath: '/transactions/new'
+      preLoaderRoute: typeof AppTransactionsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
-  AppCategoriesRoute: typeof AppCategoriesRoute
-  AppSettingsRoute: typeof AppSettingsRoute
+  AppReviewRoute: typeof AppReviewRoute
   AppSummaryRoute: typeof AppSummaryRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppCategoriesBudgetRoute: typeof AppCategoriesBudgetRoute
+  AppSettingsAccountRoute: typeof AppSettingsAccountRoute
+  AppSettingsAccountsRoute: typeof AppSettingsAccountsRoute
+  AppSettingsCategoriesRoute: typeof AppSettingsCategoriesRoute
+  AppSettingsShortcutRoute: typeof AppSettingsShortcutRoute
+  AppSettingsWidgetRoute: typeof AppSettingsWidgetRoute
+  AppTransactionsIdRoute: typeof AppTransactionsIdRoute
+  AppTransactionsNewRoute: typeof AppTransactionsNewRoute
+  AppCategoriesIndexRoute: typeof AppCategoriesIndexRoute
+  AppSettingsIndexRoute: typeof AppSettingsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppCategoriesRoute: AppCategoriesRoute,
-  AppSettingsRoute: AppSettingsRoute,
+  AppReviewRoute: AppReviewRoute,
   AppSummaryRoute: AppSummaryRoute,
   AppIndexRoute: AppIndexRoute,
+  AppCategoriesBudgetRoute: AppCategoriesBudgetRoute,
+  AppSettingsAccountRoute: AppSettingsAccountRoute,
+  AppSettingsAccountsRoute: AppSettingsAccountsRoute,
+  AppSettingsCategoriesRoute: AppSettingsCategoriesRoute,
+  AppSettingsShortcutRoute: AppSettingsShortcutRoute,
+  AppSettingsWidgetRoute: AppSettingsWidgetRoute,
+  AppTransactionsIdRoute: AppTransactionsIdRoute,
+  AppTransactionsNewRoute: AppTransactionsNewRoute,
+  AppCategoriesIndexRoute: AppCategoriesIndexRoute,
+  AppSettingsIndexRoute: AppSettingsIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

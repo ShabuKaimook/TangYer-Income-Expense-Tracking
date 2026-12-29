@@ -48,6 +48,32 @@ export const text = {
     save: "บันทึกหมวดหมู่",
   },
 
+  // One block per page. Add a page's own text inside its block.
+
+  transactionsPage: {
+    title: "รายการ",
+  },
+
+  transactionForm: {
+    editTitle: "แก้ไขรายการ",
+  },
+
+  categoriesPage: {
+    title: "หมวดหมู่",
+  },
+
+  budgetPage: {
+    title: "แก้ไขงบ",
+  },
+
+  summaryPage: {
+    title: "สรุป",
+  },
+
+  settingsPage: {
+    title: "ตั้งค่า",
+  },
+
   nav: {
     label: "เมนูหลัก",
     transactions: "รายการ",

@@ -35,3 +35,29 @@ export const formatDayLabel = (iso: string, now: Date) => {
   // Browsers disagree on Thai short weekdays, so the names are ours.
   return `${text.weekdays[new Date(key).getUTCDay()]} ${day}`;
 };
+
+/** `2026-12`, for the month in Bangkok. */
+export const monthKey = (date: Date) => dayKey(date).slice(0, 7);
+
+export const shiftMonth = (month: string, by: number) => {
+  const [year = 0, index = 1] = month.split("-").map(Number);
+  return new Date(Date.UTC(year, index - 1 + by, 1)).toISOString().slice(0, 7);
+};
+
+/** Newest first, starting with the current month. */
+export const recentMonths = (now: Date, count: number) =>
+  Array.from({ length: count }, (_, index) => shiftMonth(monthKey(now), -index));
+
+const noon = (month: string) => new Date(`${month}-15T12:00:00+07:00`);
+const monthFormat = thai({ month: "short", year: "numeric" });
+const monthNameFormat = thai({ month: "short" });
+
+/** `ธ.ค. 2569` */
+export const formatMonth = (month: string) => monthFormat.format(noon(month));
+/** `ธ.ค.` */
+export const formatMonthName = (month: string) => monthNameFormat.format(noon(month));
+
+/** Values for date and time inputs, in Bangkok time. */
+export const toDateInput = (iso: string) => dayKey(new Date(iso));
+export const toTimeInput = (iso: string) => timeFormat.format(new Date(iso));
+export const fromDateInputs = (date: string, time: string) => `${date}T${time}:00+07:00`;
