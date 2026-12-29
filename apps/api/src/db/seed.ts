@@ -1,6 +1,6 @@
 import { createDb, type Db } from "@/db/client";
 import { users } from "@/db/schema";
-import { env } from "@/lib/env";
+import { env } from "@/env";
 import { FAKE_USER_ID } from "@/lib/fake-auth";
 
 /** Safe to run again: it only adds what is missing. */
