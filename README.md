@@ -31,3 +31,7 @@ bun run test
 bun run typecheck
 bun run build
 ```
+
+## License
+
+[MIT](LICENSE)
