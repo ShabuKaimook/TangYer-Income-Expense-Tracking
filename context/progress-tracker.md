@@ -10,7 +10,7 @@ change.
 
 ## Current Goal
 
-- Build the pages from the shared components
+- Get the pages approved, then connect them to the real API
 
 ## Completed
 
@@ -20,7 +20,9 @@ change.
 
 ## In Progress
 
-- The six pages, each on its own branch from `feat/pages-base`
+- All pages, with sample data, joined on `feat/pages`: Transactions,
+  add / edit / review form, Categories, Edit budget, Summary, Settings.
+  Waiting for approval to merge into `dev`.
 
 ## Next Up
 
@@ -81,6 +83,16 @@ Follow `ui-context.md` for the look.
 - After a transaction is deleted, can its slip be uploaded
   again? The unique image hash currently blocks it.
 
+**From building the pages**
+
+- Can the default categories be edited? `architecture.md` says no,
+  but Settings lets the user edit all of them.
+- Can a slip in review be skipped or deleted? Not built.
+- Should a transaction keep its old account after the account is
+  deleted? Editing one now asks for a new account.
+- How does the API match a masked account number to a slip?
+- There is no login page design, so sign out does nothing yet.
+
 **Later**
 
 - Does anyone use Android? If so, web upload moves to phase 2.
@@ -130,7 +142,8 @@ Follow `ui-context.md` for the look.
   shadcn/ui source. The other base components follow the same
   structure on Radix. `components.json` is set up, so the CLI can
   add more.
-- The `+` button does nothing until the Transactions page is built
+- TanStack Router puts back URL values that `validateSearch` drops, so
+  pages parse the search again in the component
 - UI direction is set in `ui-context.md`: green and orange, light mode
   only for v1
 - Phases 1 and 2 do not need any UI decisions

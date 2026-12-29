@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { type FormEvent, useState } from "react";
 import { Sheet } from "@/components/shared/sheet";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { SaveError } from "@/features/settings/messages";
-import { SaveButton } from "@/features/settings/save-button";
 import { useForget } from "@/features/settings/use-forget";
 import { useCreateToken } from "@/features/tokens/queries";
 import { SecretView } from "@/features/tokens/secret-view";
@@ -35,9 +35,9 @@ function NameForm({ pending, failed, onSubmit }: NameFormProps) {
         />
       </Field>
       {failed && <SaveError>{t.createFailed}</SaveError>}
-      <SaveButton type="submit" block loading={pending}>
+      <Button type="submit" block loading={pending}>
         {t.createAction}
-      </SaveButton>
+      </Button>
     </form>
   );
 }

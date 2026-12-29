@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { type FormEvent, useState } from "react";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { SaveError, SaveSuccess } from "@/features/settings/messages";
-import { SaveButton } from "@/features/settings/save-button";
 import { checkEmail } from "@/features/user/check";
 import { useUpdateEmail } from "@/features/user/queries";
 import { text } from "@/lib/text";
@@ -45,9 +45,9 @@ export function EmailForm({ current }: { current: string }) {
         </Field>
         {update.isError && <SaveError>{t.emailFailed}</SaveError>}
         {update.isSuccess && <SaveSuccess>{t.emailSaved}</SaveSuccess>}
-        <SaveButton type="submit" variant="outline" block loading={update.isPending}>
+        <Button type="submit" variant="outline" block loading={update.isPending}>
           {t.emailSave}
-        </SaveButton>
+        </Button>
       </form>
     </Card>
   );

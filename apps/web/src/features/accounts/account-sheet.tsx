@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { type FormEvent, useId, useState } from "react";
 import { OptionSelect } from "@/components/shared/option-select";
 import { Sheet } from "@/components/shared/sheet";
@@ -7,7 +8,6 @@ import { bankOptions } from "@/features/accounts/banks";
 import { checkMaskedNumber, cleanMaskedNumber } from "@/features/accounts/masked-number";
 import type { Account } from "@/features/accounts/types";
 import { SaveError } from "@/features/settings/messages";
-import { SaveButton } from "@/features/settings/save-button";
 import { text } from "@/lib/text";
 
 type AccountValues = Omit<Account, "id">;
@@ -94,9 +94,9 @@ export function AccountSheet({ open, onOpenChange, account, saving, failed, onSa
       onOpenChange={onOpenChange}
       title={account ? t.editTitle : t.add}
       footer={
-        <SaveButton type="submit" form={formId} block loading={saving}>
+        <Button type="submit" form={formId} block loading={saving}>
           {t.save}
-        </SaveButton>
+        </Button>
       }
     >
       <AccountForm id={formId} initial={account ?? blank} failed={failed} onSubmit={onSave} />

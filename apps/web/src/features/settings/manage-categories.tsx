@@ -2,7 +2,6 @@ import { ChevronRight, Plus, Tag } from "lucide-react";
 import { useState } from "react";
 import { CategoryIcon } from "@/components/shared/category";
 import { CategorySheet, type CategoryValues } from "@/components/shared/category-form";
-import { Sheet } from "@/components/shared/sheet";
 import { ListSkeleton, StateMessage } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -48,15 +47,14 @@ export function ManageCategories() {
   const [kind, setKind] = useState<CategoryKind>("expense");
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Category>();
-  const [failed, setFailed] = useState(false);
 
   const show = (category?: Category) => {
+    save.reset();
     setEditing(category);
     setOpen(true);
   };
 
   const submit = (values: CategoryValues) => {
-    setFailed(false);
     save.mutate(
       { id: editing?.id, values },
       {
@@ -64,7 +62,6 @@ export function ManageCategories() {
           setOpen(false);
           setKind(values.kind);
         },
-        onError: () => setFailed(true),
       },
     );
   };
@@ -108,20 +105,8 @@ export function ManageCategories() {
         category={editing}
         existing={items ?? []}
         saving={save.isPending}
+        error={save.isError ? t.categories.saveFailed : undefined}
         onSave={submit}
-      />
-      {/* CategorySheet has no place for a save error yet, so it opens on top and the form keeps its values. */}
-      <Sheet
-        open={failed}
-        onOpenChange={setFailed}
-        role="alertdialog"
-        title={t.categories.saveFailedTitle}
-        description={t.categories.saveFailedDescription}
-        footer={
-          <Button block onClick={() => setFailed(false)}>
-            {t.understood}
-          </Button>
-        }
       />
     </SettingsSubPage>
   );

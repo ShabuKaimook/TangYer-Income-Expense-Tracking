@@ -64,12 +64,15 @@ function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormPr
 
   return (
     <form id={id} onSubmit={submit} noValidate className="flex flex-col gap-5">
-      <Tabs value={values.kind} onValueChange={(kind) => setKind(kind as CategoryKind)}>
-        <TabsList aria-label={t.kind} className="bg-secondary shadow-none">
-          <TabsTrigger value="expense">{text.expense}</TabsTrigger>
-          <TabsTrigger value="income">{text.income}</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      {/* Changing the type later would move old transactions between income and expense. */}
+      {!ownId && (
+        <Tabs value={values.kind} onValueChange={(kind) => setKind(kind as CategoryKind)}>
+          <TabsList aria-label={t.kind} className="bg-secondary shadow-none">
+            <TabsTrigger value="expense">{text.expense}</TabsTrigger>
+            <TabsTrigger value="income">{text.income}</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      )}
 
       <div className="flex items-start gap-3">
         <CategoryIcon look={values} size="lg" />

@@ -1,9 +1,9 @@
+import { Button } from "@/components/ui/button";
 import { type FormEvent, useState } from "react";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { SaveError, SaveSuccess } from "@/features/settings/messages";
-import { SaveButton } from "@/features/settings/save-button";
 import { useForget } from "@/features/settings/use-forget";
 import { checkPasswords, PASSWORD_MIN, type PasswordDraft } from "@/features/user/check";
 import { useUpdatePassword } from "@/features/user/queries";
@@ -73,9 +73,9 @@ export function PasswordForm({ email }: { email: string }) {
         </Field>
         {result === "failed" && <SaveError>{t.passwordFailed}</SaveError>}
         {result === "saved" && <SaveSuccess>{t.passwordSaved}</SaveSuccess>}
-        <SaveButton type="submit" variant="outline" block loading={update.isPending}>
+        <Button type="submit" variant="outline" block loading={update.isPending}>
           {t.passwordSave}
-        </SaveButton>
+        </Button>
       </form>
     </Card>
   );
