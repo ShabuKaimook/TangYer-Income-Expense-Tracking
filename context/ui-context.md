@@ -168,7 +168,7 @@ components to that page.
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
   SideNav, Sheet, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
   CategorySheet, ChoiceChips, MultiChips, FilterButton,
-  OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
+  MonthPicker, OptionSelect, MoneyInput, TransactionList, IncomeExpenseChart, SettingsRow, StateMessage,
   ListSkeleton
 
 ## Pages
@@ -193,8 +193,9 @@ Settings, with the round `+` button in the middle.
 - The `...` button opens a menu: Edit and Delete. Delete always
   asks for confirmation.
 - Filter buttons: month, category (more than one) and amount
-  (minimum and maximum). Each opens a bottom sheet with a button
-  that shows how many results match.
+  (minimum and maximum). Each opens a bottom sheet. The month sheet
+  shows one year at a time with arrows, and a tap uses that month
+  right away.
 - A "needs review" badge shows how many slips are waiting
 
 ### 2. Edit
@@ -205,6 +206,8 @@ Settings, with the round `+` button in the middle.
 - Transfers have no category
 - The same form is used to add a transaction by hand and to
   confirm a slip that needs review
+- Adding by hand has an optional image of the slip or receipt, with
+  preview, change and remove
 
 ### 3. Categories
 
@@ -231,10 +234,11 @@ Settings, with the round `+` button in the middle.
 
 ### 4. Summary
 
-- Period: 7 days, 1, 6 or 12 months
+- Period: 7 days, 1, 6 or 12 months, in a select beside the title
 - Net, income and expense for the period
-- 6 and 12 months: a bar chart of income and expense by month. Tap
-  a month to see its amounts.
+- A bar chart of income and expense: by day for 7 days, by week (4 or
+  5) for 1 month, by month for 6 and 12 months. Tap a bar to see its
+  amounts.
 - Tabs for expense and income, with categories sorted from highest
 
 ### 5. Settings
@@ -283,7 +287,8 @@ Both are medium size, built with Scriptable.
 - **Loading**: the ring stays still and its bright part runs around
   it. Do not use `animate-spin`; it wobbles on iPhone.
 - **Sliding pill**: always above every choice and below every label,
-  in both directions.
+  in both directions. The pill and labels keep `will-change-transform`,
+  or the text jumps 1px in Safari.
 - **Tabs and period**: the green pill slides to the new choice, and
   tab content slides in from the side it is on
 - **Dropdowns and selects**: slide down from their button

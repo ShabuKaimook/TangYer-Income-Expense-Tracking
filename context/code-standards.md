@@ -42,6 +42,9 @@
   TanStack Router
 - Use `useInfiniteQuery` for the transaction list, 30 per page
 - Every page handles loading, empty and error states
+- Write each page as a `const`: `export const SummaryPage = () => …`
+- Each route file loads as its own chunk (`autoCodeSplitting`). Keep
+  Recharts out of components that the Transactions page uses.
 - Use Motion for animation and Recharts for charts. Do not add
   other animation or chart libraries.
 

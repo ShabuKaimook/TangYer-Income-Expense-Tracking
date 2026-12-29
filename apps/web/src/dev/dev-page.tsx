@@ -2,16 +2,19 @@ import { Landmark, LogOut, Plus, SearchX, Tag, Trash2, TriangleAlert } from "luc
 import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import { BottomNav, SideNav } from "@/components/shared/app-nav";
-import { CategoryField, CategoryIcon, CategoryRow } from "@/components/shared/category";
+import { CategoryField, CategoryRow } from "@/components/shared/category";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { CategorySheet } from "@/components/shared/category-form";
+import { MonthPicker } from "@/components/shared/month-picker";
 import { ChoiceChips, FilterButton, MultiChips } from "@/components/shared/chips";
 import { MoneyInput } from "@/components/shared/money-input";
-import { MonthlyChart } from "@/components/shared/monthly-chart";
+import { IncomeExpenseChart } from "@/components/shared/income-expense-chart";
 import { OptionSelect } from "@/components/shared/option-select";
 import { Page, PageHeader } from "@/components/shared/page";
 import { SettingsRow } from "@/components/shared/settings-row";
 import { ListSkeleton, StateMessage } from "@/components/shared/states";
-import { BudgetBar, IncomeExpenseBars, SummaryCard, SummaryStat } from "@/components/shared/summary-card";
+import { SummaryCard, SummaryStat } from "@/components/shared/summary-card";
+import { BudgetBar, IncomeExpenseBars } from "@/components/shared/summary-bars";
 import { TransactionList } from "@/components/shared/transaction-list";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +25,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Sheet } from "@/components/shared/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { months, now, sampleCategories, transactions } from "@/dev/sample-data";
+import { dayNets, months, now, sampleCategories, transactions } from "@/dev/sample-data";
 import { type Category, categoryColors, type CategoryKind, pickableColors } from "@/lib/categories";
 import { formatBaht } from "@/lib/money";
 import { useCollapse } from "@/lib/motion";
@@ -266,6 +269,7 @@ const allCategories: Category[] = Object.values(sampleCategories);
 const categoryOptions = allCategories.map(({ id, name }) => ({ value: id, label: name }));
 
 function Choices() {
+  const [month, setMonth] = useState("2026-12");
   const [tab, setTab] = useState("expense");
   const [period, setPeriod] = useState<(typeof periods)[number]["value"]>("6m");
   const [picked, setPicked] = useState<string[]>(["food", "transport"]);
@@ -281,6 +285,11 @@ function Choices() {
             <TabsContent value="expense">เนื้อหารายจ่าย</TabsContent>
             <TabsContent value="income">เนื้อหารายรับ</TabsContent>
           </Tabs>
+        </Example>
+        <Example name="<MonthPicker value max onSelect />">
+          <Card className="p-4">
+            <MonthPicker value={month} max="2026-12" onSelect={setMonth} />
+          </Card>
         </Example>
         <Example name="<ChoiceChips /> เลือกได้หนึ่งอย่าง">
           <ChoiceChips label="ช่วงเวลา" options={periods} value={period} onValueChange={setPeriod} />
@@ -380,6 +389,7 @@ function Transactions({ items, onDelete, onReset }: TransactionsProps) {
       <Example name="<TransactionList transactions … />">
         <div className="max-w-xl">
           <TransactionList
+            dayNets={dayNets}
             transactions={items}
             now={now}
             defaultOpenId="1"
@@ -507,16 +517,16 @@ function Chart() {
   return (
     <Section id="chart" note="กดเดือนเพื่อดูยอด">
       <Columns>
-        <Example name="<MonthlyChart months={6 เดือน} />">
+        <Example name="<IncomeExpenseChart bars={6 เดือน} />">
           <Card className="flex flex-col gap-3 p-4">
             <CardTitle>รายเดือน</CardTitle>
-            <MonthlyChart months={months.slice(-6)} selected={selected} onSelect={setSelected} />
+            <IncomeExpenseChart bars={months.slice(-6)} selected={selected} onSelect={setSelected} />
           </Card>
         </Example>
-        <Example name="<MonthlyChart months={12 เดือน} />">
+        <Example name="<IncomeExpenseChart bars={12 เดือน} />">
           <Card className="flex flex-col gap-3 p-4">
             <CardTitle>รายเดือน</CardTitle>
-            <MonthlyChart months={months} selected={selected} onSelect={setSelected} />
+            <IncomeExpenseChart bars={months} selected={selected} onSelect={setSelected} />
           </Card>
         </Example>
       </Columns>
@@ -591,7 +601,7 @@ function States() {
   );
 }
 
-export function DevPage() {
+export const DevPage = () => {
   const [items, setItems] = useState(transactions);
   const [target, setTarget] = useState<Transaction | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -681,4 +691,4 @@ export function DevPage() {
       />
     </Page>
   );
-}
+};

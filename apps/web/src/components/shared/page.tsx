@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { text } from "@/lib/text";
 import { cn } from "@/lib/utils";
 
-const bands = { sm: "h-36", md: "h-56", lg: "h-72" } as const;
+const bands = { xs: "h-28", sm: "h-36", md: "h-56", lg: "h-72" } as const;
 
 type PageProps = {
   /** How far the mint band reaches. It should end behind the first card. */
