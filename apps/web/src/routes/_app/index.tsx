@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
 import { parseTransactionSearch } from "@/features/transactions/filters";
-import { text } from "@/lib/text";
+import { TransactionsPage } from "@/features/transactions/transactions-page";
 
-export const Route = createFileRoute("/_app/")({
-  validateSearch: parseTransactionSearch,
-  component: () => <ComingSoon title={text.nav.transactions} />,
-});
+export const Route = createFileRoute("/_app/")({ validateSearch: parseTransactionSearch, component: Transactions });
+
+function Transactions() {
+  // The router adds back URL values that validateSearch dropped, such as `min=abc`, so they are dropped again here.
+  return <TransactionsPage search={parseTransactionSearch(Route.useSearch())} />;
+}
