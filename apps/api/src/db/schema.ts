@@ -128,3 +128,22 @@ export const categoryBudgets = sqliteTable(
     ),
   ],
 );
+
+/** Who the user often pays or gets money from, and the category it always belongs to. */
+export const payees = sqliteTable(
+  "payees",
+  {
+    id: id(),
+    userId: userId(),
+    name: text().notNull(),
+    /** Only the digits a slip shows. null when the name is enough. */
+    accountMasked: text(),
+    categoryId: text()
+      .notNull()
+      .references(() => categories.id),
+    /** Same as the category's, which never changes. One person can be both income and expense. */
+    kind: text({ enum: ["expense", "income"] }).notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [uniqueIndex("payees_user_kind_name").on(table.userId, table.kind, sql`lower(${table.name})`)],
+);

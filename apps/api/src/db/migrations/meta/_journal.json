@@ -43,6 +43,13 @@
       "when": 1798548740753,
       "tag": "0005_slips",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798550330366,
+      "tag": "0006_payees",
+      "breakpoints": true
     }
   ]
 }
