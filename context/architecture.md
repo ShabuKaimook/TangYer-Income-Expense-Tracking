@@ -10,7 +10,7 @@
 | Routing       | TanStack Router                  | Web routes                                  |
 | Server state  | TanStack Query                   | Fetching, caching and mutations             |
 | UI            | Tailwind CSS + shadcn/ui (Radix) | Styling and components                      |
-| Charts        | Recharts                         | Monthly income and expense chart            |
+| Charts        | Recharts                         | Monthly chart and progress bars             |
 | Animation     | Motion                           | Small interface animations                  |
 | Auth          | Email + password, scoped tokens  | Web sessions, Shortcut and widget access    |
 | Database      | Turso (libSQL) + Drizzle ORM     | All structured data                         |
@@ -112,7 +112,7 @@ Compare sender and receiver with the user's saved `accounts`.
 - **accounts**: `id`, `user_id`, `bank`, `account_masked`,
   `account_name`
 - **categories**: `id`, `user_id` (null = default), `name`,
-  `kind` (income / expense), `icon`
+  `kind` (income / expense), `icon`, `color`
 - **slips**: `id`, `user_id`, `image_key`, `image_hash`,
   `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
 - **transactions**: `id`, `user_id`, `type`, `amount_satang`,
@@ -129,6 +129,7 @@ Compare sender and receiver with the user's saved `accounts`.
   members can log the same slip, but one user cannot log it
   twice.
 - Unique `(user_id, image_hash)` on slips
+- Unique `(user_id, kind, name)` on categories, ignoring case
 - Unique `(user_id, month)` on budgets
 - Unique `(user_id, month, category_id)` on category_budgets
 - Index `(user_id, slip_date, id)` on transactions

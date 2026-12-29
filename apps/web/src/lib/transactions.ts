@@ -1,4 +1,4 @@
-import type { CategoryKey } from "@/lib/categories";
+import { type Category, type CategoryLook, transferLook } from "@/lib/categories";
 import { dayKey } from "@/lib/date";
 
 export type TransactionType = "income" | "expense" | "transfer";
@@ -6,7 +6,8 @@ export type TransactionType = "income" | "expense" | "transfer";
 export type Transaction = {
   id: string;
   type: TransactionType;
-  category: CategoryKey;
+  /** null for transfers. */
+  category: Category | null;
   name: string;
   note: string | null;
   /** Always positive. The type decides the sign. */
@@ -17,6 +18,8 @@ export type Transaction = {
   createdAt: string;
   slipImageUrl: string | null;
 };
+
+export const lookOf = ({ category }: Pick<Transaction, "category">): CategoryLook => category ?? transferLook;
 
 /** Transfers never count as income or expense. */
 export const signedAmount = ({ type, amountSatang }: Pick<Transaction, "type" | "amountSatang">) =>

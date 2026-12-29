@@ -1,28 +1,33 @@
 import { Landmark, LogOut, Plus, SearchX, Tag, Trash2, TriangleAlert } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import { BottomNav, SideNav } from "@/components/shared/app-nav";
 import { CategoryField, CategoryIcon, CategoryRow } from "@/components/shared/category";
+import { CategorySheet } from "@/components/shared/category-form";
 import { ChoiceChips, FilterButton, MultiChips } from "@/components/shared/chips";
 import { MoneyInput } from "@/components/shared/money-input";
 import { MonthlyChart } from "@/components/shared/monthly-chart";
+import { OptionSelect } from "@/components/shared/option-select";
 import { Page, PageHeader } from "@/components/shared/page";
 import { SettingsRow } from "@/components/shared/settings-row";
 import { ListSkeleton, StateMessage } from "@/components/shared/states";
 import { BudgetBar, IncomeExpenseBars, SummaryCard, SummaryStat } from "@/components/shared/summary-card";
-import { TransactionDayCard } from "@/components/shared/transaction-row";
+import { TransactionList } from "@/components/shared/transaction-list";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Select } from "@/components/ui/select";
 import { Sheet } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { months, now, transactions } from "@/dev/sample-data";
-import { categories, categoryKeys, type CategoryKey } from "@/lib/categories";
+import { months, now, sampleCategories, transactions } from "@/dev/sample-data";
+import { type Category, categoryColors, type CategoryKind, pickableColors } from "@/lib/categories";
 import { formatBaht } from "@/lib/money";
-import { groupByDay, type Transaction } from "@/lib/transactions";
+import { useCollapse } from "@/lib/motion";
+import { text } from "@/lib/text";
+import type { Transaction } from "@/lib/transactions";
 
 const sections = [
   ["colors", "Colors"],
@@ -31,6 +36,7 @@ const sections = [
   ["forms", "Forms"],
   ["choices", "Tabs and chips"],
   ["summary", "Summary card"],
+  ["accordion", "Accordion"],
   ["transactions", "Transactions"],
   ["categories", "Categories"],
   ["chart", "Chart"],
@@ -99,12 +105,12 @@ function Colors() {
           </div>
         ))}
       </div>
-      <Example name="<CategoryIcon category size='sm | md' />">
+      <Example name="<CategoryIcon look size='sm | md | lg' />">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {categoryKeys.map((key) => (
-            <div key={key} className="flex min-w-0 items-center gap-2 text-sm">
-              <CategoryIcon category={key} />
-              <span className="truncate">{categories[key].label}</span>
+          {pickableColors.map((color) => (
+            <div key={color} className="flex min-w-0 items-center gap-2 text-sm">
+              <CategoryIcon look={{ icon: "bag", color }} />
+              <span className="truncate">{categoryColors[color].label}</span>
             </div>
           ))}
         </div>
@@ -225,9 +231,9 @@ function Forms() {
             <Input placeholder="ร้านกาแฟ" />
           </Field>
         </Example>
-        <Example name="<Select options value onValueChange />">
+        <Example name="<OptionSelect options value onValueChange />">
           <Field label="บัญชีของฉัน">
-            <Select options={accounts} value={account} onValueChange={setAccount} />
+            <OptionSelect options={accounts} value={account} onValueChange={setAccount} />
           </Field>
         </Example>
         <Example name="<Textarea />">
@@ -251,12 +257,13 @@ const periods = [
   { value: "6m", label: "6 เดือน" },
   { value: "12m", label: "12 เดือน" },
 ] as const;
-const categoryOptions = categoryKeys.map((key) => ({ value: key, label: categories[key].label }));
+const allCategories: Category[] = Object.values(sampleCategories);
+const categoryOptions = allCategories.map(({ id, name }) => ({ value: id, label: name }));
 
 function Choices() {
   const [tab, setTab] = useState("expense");
   const [period, setPeriod] = useState<(typeof periods)[number]["value"]>("6m");
-  const [picked, setPicked] = useState<CategoryKey[]>(["food", "transport"]);
+  const [picked, setPicked] = useState<string[]>(["food", "transport"]);
   return (
     <Section id="choices">
       <Columns>
@@ -334,31 +341,122 @@ function Summary() {
   );
 }
 
-function Transactions({ onDelete }: { onDelete: (transaction: Transaction) => void }) {
-  const [openId, setOpenId] = useState<string | null>("1");
+function AccordionDemo() {
+  const items = [
+    ["read", "อ่านสลิปยังไง", "ส่งรูปสลิปเข้ามา ระบบจะอ่านยอดเงิน วันที่ และผู้รับให้"],
+    ["review", "รอตรวจสอบคืออะไร", "สลิปที่อ่านได้ไม่ชัด จะยังไม่นับจนกว่าจะกดยืนยัน"],
+  ] as const;
+  return (
+    <Section id="accordion" note="เปิดได้ทีละอัน กดซ้ำเพื่อปิด">
+      <Example name="<Accordion><AccordionItem>…">
+        <Card className="max-w-xl">
+          <Accordion className="divide-y">
+            {items.map(([value, question, answer]) => (
+              <AccordionItem key={value} value={value}>
+                <AccordionTrigger className="min-h-14 px-4">
+                  <span className="flex-1">{question}</span>
+                </AccordionTrigger>
+                <AccordionContent className="px-4 pb-4 text-muted-foreground">{answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </Card>
+      </Example>
+    </Section>
+  );
+}
+
+type TransactionsProps = { items: Transaction[]; onDelete: (transaction: Transaction) => void; onReset: () => void };
+
+function Transactions({ items, onDelete, onReset }: TransactionsProps) {
   const [last, setLast] = useState("ยังไม่ได้กดอะไร");
   return (
-    <Section id="transactions" note="กดแถวเพื่อดูรายละเอียด กด … เพื่อแก้ไขหรือลบ">
-      <Example name="<TransactionDayCard day openId … />">
-        <div className="flex max-w-xl flex-col gap-4">
-          {groupByDay(transactions).map((day) => (
-            <TransactionDayCard
-              key={day.key}
-              day={day}
-              now={now}
-              openId={openId}
-              onToggle={(id) => setOpenId((open) => (open === id ? null : id))}
-              onEdit={({ name }) => setLast(`แก้ไข ${name}`)}
-              onDelete={onDelete}
-              onViewSlip={({ name }) => setLast(`ดูสลิป ${name}`)}
-            />
-          ))}
-          <p role="status" className="text-sm text-muted-foreground">
-            ล่าสุด: {last}
-          </p>
+    <Section id="transactions" note="ใช้ Accordion กดแถวเพื่อดูรายละเอียด กด … เพื่อแก้ไขหรือลบ">
+      <Example name="<TransactionList transactions … />">
+        <div className="max-w-xl">
+          <TransactionList
+            transactions={items}
+            now={now}
+            defaultOpenId="1"
+            onEdit={({ name }) => setLast(`แก้ไข ${name}`)}
+            onDelete={onDelete}
+            onViewSlip={({ name }) => setLast(`ดูสลิป ${name}`)}
+          />
+          <div className="flex items-center justify-between gap-3">
+            <p role="status" className="text-sm text-muted-foreground">
+              ล่าสุด: {last}
+            </p>
+            <Button variant="secondary" size="sm" onClick={onReset}>
+              คืนรายการ
+            </Button>
+          </div>
         </div>
       </Example>
     </Section>
+  );
+}
+
+const spent: Record<string, { amount: number; budget: number }> = {
+  home: { amount: 873_900, budget: 900_000 },
+  shopping: { amount: 216_400, budget: 200_000 },
+};
+
+function CreateCategory() {
+  const [items, setItems] = useState(allCategories);
+  const [kind, setKind] = useState<CategoryKind>("expense");
+  const [open, setOpen] = useState(false);
+  const collapse = useCollapse();
+  const shown = items.filter((item) => item.kind === kind && (kind === "income" || spent[item.id] || !(item.id in sampleCategories)));
+  return (
+    <Example name="<CategorySheet /> เปิดจากปุ่มในหน้าหมวดหมู่">
+      <div className="flex max-w-xl flex-col gap-4 rounded-2xl bg-header p-4">
+        <PageHeader
+          title={text.nav.categories}
+          action={
+            <Button size="sm" onClick={() => setOpen(true)}>
+              <Plus />
+              {text.categoryForm.open}
+            </Button>
+          }
+        />
+        <Tabs value={kind} onValueChange={(next) => setKind(next as CategoryKind)}>
+          <TabsList aria-label={text.categoryForm.kind}>
+            <TabsTrigger value="expense">{text.expense}</TabsTrigger>
+            <TabsTrigger value="income">{text.income}</TabsTrigger>
+          </TabsList>
+          <TabsContent value={kind}>
+            <Card>
+              <ul className="divide-y">
+                <AnimatePresence initial={false}>
+                  {shown.map((item) => (
+                    <motion.li key={item.id} {...collapse}>
+                      <CategoryRow
+                        category={item}
+                        amountSatang={spent[item.id]?.amount ?? 0}
+                        compare={
+                          kind === "expense" ? { budgetSatang: spent[item.id]?.budget ?? null } : { totalSatang: 0 }
+                        }
+                      />
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
+              </ul>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+      <CategorySheet
+        open={open}
+        onOpenChange={setOpen}
+        kind={kind}
+        existing={items}
+        onSave={(values) => {
+          setItems((current) => [...current, { ...values, id: crypto.randomUUID() }]);
+          setKind(values.kind);
+          setOpen(false);
+        }}
+      />
+    </Example>
   );
 }
 
@@ -366,22 +464,23 @@ function Categories() {
   const [food, setFood] = useState<number | null>(500_000);
   return (
     <Section id="categories">
+      <CreateCategory />
       <Columns>
         <Example name="<CategoryRow compare={{ budgetSatang }} />">
           <Card className="divide-y">
-            <CategoryRow category="home" amountSatang={873_900} compare={{ budgetSatang: 900_000 }} />
-            <CategoryRow category="shopping" amountSatang={216_400} compare={{ budgetSatang: 200_000 }} />
+            <CategoryRow category={sampleCategories.home} amountSatang={873_900} compare={{ budgetSatang: 900_000 }} />
+            <CategoryRow category={sampleCategories.shopping} amountSatang={216_400} compare={{ budgetSatang: 200_000 }} />
           </Card>
         </Example>
         <Example name="<CategoryRow compare={{ totalSatang }} />">
           <Card className="divide-y">
-            <CategoryRow category="salary" amountSatang={2_500_000} compare={{ totalSatang: 2_850_000 }} />
-            <CategoryRow category="extra" amountSatang={350_000} compare={{ totalSatang: 2_850_000 }} />
+            <CategoryRow category={sampleCategories.salary} amountSatang={2_500_000} compare={{ totalSatang: 2_850_000 }} />
+            <CategoryRow category={sampleCategories.extra} amountSatang={350_000} compare={{ totalSatang: 2_850_000 }} />
           </Card>
         </Example>
         <Example name="<CategoryField detail error />">
           <Card className="divide-y">
-            <CategoryField category="food" detail={`ใช้ไป ${formatBaht(288_300)}`} error={(food ?? 0) < 288_300}>
+            <CategoryField category={sampleCategories.food} detail={`ใช้ไป ${formatBaht(288_300)}`} error={(food ?? 0) < 288_300}>
               <MoneyInput size="sm" aria-label="งบอาหาร (บาท)" valueSatang={food} onValueChange={setFood} />
             </CategoryField>
           </Card>
@@ -422,7 +521,7 @@ function Chart() {
 
 function Overlays({ onConfirm }: { onConfirm: () => void }) {
   const [open, setOpen] = useState(false);
-  const [picked, setPicked] = useState<CategoryKey[]>(["food"]);
+  const [picked, setPicked] = useState<string[]>(["food"]);
   return (
     <Section id="overlays" note="เลื่อนขึ้นจากล่างบนมือถือ อยู่กลางจอบนคอมพิวเตอร์">
       <Row>
@@ -488,11 +587,16 @@ function States() {
 }
 
 export function DevPage() {
+  const [items, setItems] = useState(transactions);
   const [target, setTarget] = useState<Transaction | null>(null);
   const [confirming, setConfirming] = useState(false);
   const askDelete = (transaction: Transaction | null) => {
     setTarget(transaction);
     setConfirming(true);
+  };
+  const confirmDelete = () => {
+    setItems((current) => current.filter(({ id }) => id !== target?.id));
+    setConfirming(false);
   };
   return (
     <Page band="sm">
@@ -519,7 +623,8 @@ export function DevPage() {
       <Forms />
       <Choices />
       <Summary />
-      <Transactions onDelete={askDelete} />
+      <AccordionDemo />
+      <Transactions items={items} onDelete={askDelete} onReset={() => setItems(transactions)} />
       <Categories />
       <Chart />
       <Overlays onConfirm={() => askDelete(null)} />
@@ -563,7 +668,7 @@ export function DevPage() {
             <Button variant="outline" className="flex-1" onClick={() => setConfirming(false)}>
               ยกเลิก
             </Button>
-            <Button variant="destructive" className="flex-1" onClick={() => setConfirming(false)}>
+            <Button variant="destructive" className="flex-1" onClick={confirmDelete}>
               ลบรายการ
             </Button>
           </>

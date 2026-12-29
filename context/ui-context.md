@@ -61,20 +61,23 @@ need at least 3:1. Check any new pair before adding it.
 
 ### Category Colors
 
-Token names: `--cat-<name>-bg` and `--cat-<name>-icon`. A category
-keeps the same color on every page.
+A person picks one of these for each category. Token names:
+`--cat-<color>-bg` and `--cat-<color>-icon`. A category keeps the
+same color on every page.
 
-| Category             | Tile      | Icon      |
-| -------------------- | --------- | --------- |
-| Food                 | `#FFE8D6` | `#934F00` |
-| Transport            | `#DAF0FF` | `#0F68A2` |
-| Shopping             | `#FFE4F0` | `#94436D` |
-| Home and bills       | `#E7EBFF` | `#545AA6` |
-| Entertainment        | `#F6E6FE` | `#7C4C92` |
-| Health               | `#D3F4F6` | `#007176` |
-| Salary               | `#DEF4E0` | `#2A7538` |
-| Extra income         | `#E9F1D7` | `#586D03` |
-| Transfer             | `#E8ECE9` | `#5A635B` |
+| Color  | Tile      | Icon      | Default for    |
+| ------ | --------- | --------- | -------------- |
+| orange | `#FFE8D6` | `#934F00` | Food           |
+| blue   | `#DAF0FF` | `#0F68A2` | Transport      |
+| pink   | `#FFE4F0` | `#94436D` | Shopping       |
+| indigo | `#E7EBFF` | `#545AA6` | Home and bills |
+| purple | `#F6E6FE` | `#7C4C92` | Entertainment  |
+| teal   | `#D3F4F6` | `#007176` | Health         |
+| green  | `#DEF4E0` | `#2A7538` | Salary         |
+| lime   | `#E9F1D7` | `#586D03` | Extra income   |
+| gray   | `#E8ECE9` | `#5A635B` | Transfers only |
+
+Red cannot be picked, because it means a problem.
 
 ### What Colors Mean
 
@@ -147,7 +150,8 @@ A test in `apps/web/src/styles.test.ts` checks this.
 - **Components**: shadcn/ui on Radix, with Tailwind CSS and the
   tokens above. They live in `apps/web/src/components/ui/`. Use
   the CLI to add new components rather than writing from scratch.
-- **Charts**: Recharts, through the shadcn/ui chart component
+- **Lists that open**: shadcn/ui Accordion
+- **Charts and progress bars**: Recharts
 - **Animation**: Motion (`motion/react`)
 
 ## Shared Components
@@ -157,11 +161,11 @@ state. Use these before making anything new, and add new shared
 components to that page.
 
 - `components/ui/`: Button, Card, Badge, Field, Input, Textarea,
-  Select, Tabs, Sheet, DropdownMenu, Progress, Skeleton
+  Select, Tabs, Accordion, Sheet, DropdownMenu, Progress, Skeleton
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
   SideNav, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
-  ChoiceChips, MultiChips, FilterButton, MoneyInput,
-  TransactionDayCard, MonthlyChart, SettingsRow, StateMessage,
+  CategorySheet, ChoiceChips, MultiChips, FilterButton,
+  OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
   ListSkeleton
 
 ## Pages
@@ -208,6 +212,12 @@ Settings, with the round `+` button in the middle.
   budget shows red and by how much.
 - Income tab: total income, then each category with its share
 - Tapping a category opens Transactions with that filter
+- An "Add category" button beside the page title opens a sheet with
+  type, name, color and icon. It starts on the type of the open tab.
+- A name can be used once per type and is at most 30 characters
+- A new expense category has no budget until one is set in Edit
+  budget
+- Settings > Manage categories uses the same sheet to edit
 
 ### 3b. Edit budget
 
@@ -267,12 +277,18 @@ Both are medium size, built with Scriptable.
 
 ### Motion
 
-- Use Motion for: expanding a row, opening sheets, the
-  active tab moving, a deleted row closing, and the budget bar
-  filling
-- 150-250ms, ease-out. No bouncing, and nothing that delays a tap.
+- **Tabs and period**: the green pill slides to the new choice, and
+  tab content slides in from the side it is on
+- **Dropdowns and selects**: slide down from their button
+- **Lists**: a row slides open, a new row slides in, and a deleted
+  row closes up
+- **Sheets**: slide up from the bottom
+- **Progress bars**: fill from the left (Recharts)
+- 150-250ms, ease-out. Progress bars may take 400ms. No bouncing,
+  and nothing that delays a tap.
 - Rows added by infinite scroll appear without animation
 - Turn movement off when the user has Reduce Motion on
+- Shared timings are in `lib/motion.ts`
 
 ## Language
 

@@ -31,24 +31,24 @@
   --state-warning: #964009;
   --state-warning-soft: #ffe9d9;
 
-  --cat-food-bg: #ffe8d6;
-  --cat-food-icon: #934f00;
-  --cat-transport-bg: #daf0ff;
-  --cat-transport-icon: #0f68a2;
-  --cat-shopping-bg: #ffe4f0;
-  --cat-shopping-icon: #94436d;
-  --cat-home-bg: #e7ebff;
-  --cat-home-icon: #545aa6;
-  --cat-fun-bg: #f6e6fe;
-  --cat-fun-icon: #7c4c92;
-  --cat-health-bg: #d3f4f6;
-  --cat-health-icon: #007176;
-  --cat-salary-bg: #def4e0;
-  --cat-salary-icon: #2a7538;
-  --cat-extra-bg: #e9f1d7;
-  --cat-extra-icon: #586d03;
-  --cat-transfer-bg: #e8ece9;
-  --cat-transfer-icon: #5a635b;
+  --cat-orange-bg: #ffe8d6;
+  --cat-orange-icon: #934f00;
+  --cat-blue-bg: #daf0ff;
+  --cat-blue-icon: #0f68a2;
+  --cat-pink-bg: #ffe4f0;
+  --cat-pink-icon: #94436d;
+  --cat-indigo-bg: #e7ebff;
+  --cat-indigo-icon: #545aa6;
+  --cat-purple-bg: #f6e6fe;
+  --cat-purple-icon: #7c4c92;
+  --cat-teal-bg: #d3f4f6;
+  --cat-teal-icon: #007176;
+  --cat-green-bg: #def4e0;
+  --cat-green-icon: #2a7538;
+  --cat-lime-bg: #e9f1d7;
+  --cat-lime-icon: #586d03;
+  --cat-gray-bg: #e8ece9;
+  --cat-gray-icon: #5a635b;
 }
 
 @theme inline {
@@ -84,24 +84,24 @@
   --color-hero-track: var(--hero-track);
   --color-hero-error: var(--hero-error);
 
-  --color-cat-food: var(--cat-food-icon);
-  --color-cat-food-soft: var(--cat-food-bg);
-  --color-cat-transport: var(--cat-transport-icon);
-  --color-cat-transport-soft: var(--cat-transport-bg);
-  --color-cat-shopping: var(--cat-shopping-icon);
-  --color-cat-shopping-soft: var(--cat-shopping-bg);
-  --color-cat-home: var(--cat-home-icon);
-  --color-cat-home-soft: var(--cat-home-bg);
-  --color-cat-fun: var(--cat-fun-icon);
-  --color-cat-fun-soft: var(--cat-fun-bg);
-  --color-cat-health: var(--cat-health-icon);
-  --color-cat-health-soft: var(--cat-health-bg);
-  --color-cat-salary: var(--cat-salary-icon);
-  --color-cat-salary-soft: var(--cat-salary-bg);
-  --color-cat-extra: var(--cat-extra-icon);
-  --color-cat-extra-soft: var(--cat-extra-bg);
-  --color-cat-transfer: var(--cat-transfer-icon);
-  --color-cat-transfer-soft: var(--cat-transfer-bg);
+  --color-cat-orange: var(--cat-orange-icon);
+  --color-cat-orange-soft: var(--cat-orange-bg);
+  --color-cat-blue: var(--cat-blue-icon);
+  --color-cat-blue-soft: var(--cat-blue-bg);
+  --color-cat-pink: var(--cat-pink-icon);
+  --color-cat-pink-soft: var(--cat-pink-bg);
+  --color-cat-indigo: var(--cat-indigo-icon);
+  --color-cat-indigo-soft: var(--cat-indigo-bg);
+  --color-cat-purple: var(--cat-purple-icon);
+  --color-cat-purple-soft: var(--cat-purple-bg);
+  --color-cat-teal: var(--cat-teal-icon);
+  --color-cat-teal-soft: var(--cat-teal-bg);
+  --color-cat-green: var(--cat-green-icon);
+  --color-cat-green-soft: var(--cat-green-bg);
+  --color-cat-lime: var(--cat-lime-icon);
+  --color-cat-lime-soft: var(--cat-lime-bg);
+  --color-cat-gray: var(--cat-gray-icon);
+  --color-cat-gray-soft: var(--cat-gray-bg);
 
   --shadow-card: 0 6px 20px rgb(24 72 46 / 0.07);
   --shadow-menu: 0 10px 28px rgb(24 72 46 / 0.18);

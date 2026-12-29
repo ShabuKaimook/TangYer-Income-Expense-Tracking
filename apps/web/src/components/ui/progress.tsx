@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion } from "motion/react";
-import { Progress as Radix } from "radix-ui";
+import { useReducedMotion } from "motion/react";
+import { Progress as ProgressPrimitive } from "radix-ui";
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { cn } from "@/lib/utils";
 
 const trackVariants = cva("overflow-hidden rounded-full", {
@@ -12,8 +13,12 @@ const trackVariants = cva("overflow-hidden rounded-full", {
 });
 
 const fill = {
-  card: { income: "bg-income", expense: "bg-expense", over: "bg-destructive" },
-  hero: { income: "bg-hero-income", expense: "bg-hero-expense", over: "bg-hero-error" },
+  card: { income: "var(--color-income)", expense: "var(--color-expense)", over: "var(--color-destructive)" },
+  hero: {
+    income: "var(--color-hero-income)",
+    expense: "var(--color-hero-expense)",
+    over: "var(--color-hero-error)",
+  },
 } as const;
 
 type ProgressProps = VariantProps<typeof trackVariants> & {
@@ -24,18 +29,37 @@ type ProgressProps = VariantProps<typeof trackVariants> & {
   className?: string;
 };
 
+/** Recharts draws the bar. Radix gives it the progress role for screen readers. */
 export function Progress({ value, label, tone = "income", size, surface, className }: ProgressProps) {
   const percent = Math.min(100, Math.max(0, value));
+  const reduced = useReducedMotion();
   return (
-    <Radix.Root value={percent} aria-label={label} className={cn(trackVariants({ size, surface }), className)}>
-      <Radix.Indicator asChild>
-        <motion.div
-          className={cn("h-full rounded-full", fill[surface ?? "card"][tone])}
-          initial={false}
-          animate={{ width: `${percent}%` }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-        />
-      </Radix.Indicator>
-    </Radix.Root>
+    <ProgressPrimitive.Root
+      data-slot="progress"
+      value={percent}
+      aria-label={label}
+      className={cn(trackVariants({ size, surface }), className)}
+    >
+      <ResponsiveContainer>
+        <BarChart
+          layout="vertical"
+          data={[{ percent }]}
+          margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+          barCategoryGap={0}
+          accessibilityLayer={false}
+        >
+          <XAxis type="number" domain={[0, 100]} hide />
+          <YAxis type="category" hide />
+          <Bar
+            dataKey="percent"
+            fill={fill[surface ?? "card"][tone]}
+            radius={99}
+            isAnimationActive={!reduced}
+            animationDuration={400}
+            animationEasing="ease-out"
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </ProgressPrimitive.Root>
   );
 }

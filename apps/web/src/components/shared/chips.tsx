@@ -1,6 +1,9 @@
 import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
 import { ToggleGroup } from "radix-ui";
-import type { Option } from "@/components/ui/select";
+import { useId } from "react";
+import type { Option } from "@/components/shared/option-select";
+import { quick } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const chip =
@@ -16,6 +19,7 @@ type SingleProps<Value extends string> = {
 
 /** Pick exactly one, such as the period. Fills the row. */
 export function ChoiceChips<Value extends string>({ label, options, value, onValueChange }: SingleProps<Value>) {
+  const pillId = useId();
   return (
     <ToggleGroup.Root
       type="single"
@@ -29,9 +33,12 @@ export function ChoiceChips<Value extends string>({ label, options, value, onVal
         <ToggleGroup.Item
           key={option.value}
           value={option.value}
-          className={cn(chip, on, "flex-1 bg-card px-1 shadow-card")}
+          className={cn(chip, "relative flex-1 bg-card px-1 shadow-card data-[state=on]:text-primary-foreground")}
         >
-          {option.label}
+          {option.value === value && (
+            <motion.span layoutId={pillId} transition={quick} className="absolute inset-0 rounded-xl bg-primary" />
+          )}
+          <span className="relative">{option.label}</span>
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>

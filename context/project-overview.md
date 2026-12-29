@@ -60,6 +60,7 @@ user sees only their own data.
 
 ### Categories and Analytics
 
+- Create categories with a name, type, color and icon
 - Expense and income tabs with the total for each category
 - 7 day, 1, 6 and 12 month views on the Summary page
 - Income, expense and net per month, plus period totals

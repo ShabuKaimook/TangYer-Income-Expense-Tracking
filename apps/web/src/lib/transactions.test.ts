@@ -5,7 +5,7 @@ import { groupByDay, type Transaction } from "@/lib/transactions";
 const make = (over: Partial<Transaction>): Transaction => ({
   id: "x",
   type: "expense",
-  category: "food",
+  category: null,
   name: "",
   note: null,
   amountSatang: 100,

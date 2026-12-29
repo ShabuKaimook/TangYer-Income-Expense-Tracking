@@ -127,9 +127,10 @@ Follow `ui-context.md` for the look.
 
 ## Session Notes
 
-- The shadcn/ui components were written by hand on Radix because
-  the registry could not be reached. `components.json` is set up, so
-  the CLI can add more.
+- Tabs, Select, Accordion and DropdownMenu are based on the official
+  shadcn/ui source. The other base components follow the same
+  structure on Radix. `components.json` is set up, so the CLI can
+  add more.
 - The `+` button does nothing until the Transactions page is built
 - UI direction is set in `ui-context.md`: green and orange, light mode
   only for v1

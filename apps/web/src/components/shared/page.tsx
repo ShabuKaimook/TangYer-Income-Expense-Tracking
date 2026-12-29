@@ -14,7 +14,7 @@ type PageProps = {
 /** One column on phones, up to 1120px wide on desktop. */
 export function Page({ band = "md", children }: PageProps) {
   return (
-    <div className="relative isolate min-h-dvh">
+    <div className="relative isolate min-h-dvh overflow-x-clip">
       <div className={cn("absolute inset-x-0 top-0 -z-10 bg-header", bands[band])} />
       <div className="pt-safe">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pt-4 pb-32 lg:px-8 lg:pt-8 lg:pb-10">

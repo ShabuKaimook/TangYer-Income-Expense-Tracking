@@ -7,6 +7,7 @@ export const text = {
   income: "รายรับ",
   expense: "รายจ่าย",
   transfer: "โอน",
+  transferBetween: "โอนระหว่างบัญชี",
   incomeShort: "รับ",
   expenseShort: "จ่าย",
 
@@ -30,6 +31,22 @@ export const text = {
 
   budgetOf: (amount: string) => `จาก ${amount}`,
   overBy: (amount: string) => `เกิน ${amount}`,
+  noBudget: "ยังไม่ตั้งงบ",
+
+  categoryForm: {
+    title: "เพิ่มหมวดหมู่",
+    editTitle: "แก้ไขหมวดหมู่",
+    open: "เพิ่มหมวด",
+    kind: "ประเภท",
+    name: "ชื่อหมวดหมู่",
+    namePlaceholder: { expense: "เช่น สัตว์เลี้ยง", income: "เช่น ขายของออนไลน์" },
+    nameMissing: "ใส่ชื่อหมวดหมู่",
+    nameTooLong: (max: number) => `ชื่อยาวได้ไม่เกิน ${max} ตัวอักษร`,
+    nameTaken: "มีหมวดหมู่ชื่อนี้แล้ว",
+    icon: "ไอคอน",
+    color: "สี",
+    save: "บันทึกหมวดหมู่",
+  },
 
   nav: {
     label: "เมนูหลัก",
