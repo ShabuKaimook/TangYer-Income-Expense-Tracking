@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { check, foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const id = () => text().primaryKey().$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
@@ -73,5 +73,32 @@ export const transactions = sqliteTable(
     index("transactions_user_category_date").on(table.userId, table.categoryId, table.slipDate),
     check("transactions_amount", sql`${table.amountSatang} > 0 AND ${table.feeSatang} >= 0`),
     check("transactions_category", sql`(${table.type} = 'transfer') = (${table.categoryId} IS NULL)`),
+  ],
+);
+
+export const budgets = sqliteTable(
+  "budgets",
+  {
+    userId: userId(),
+    /** `2026-12`. It stays in use until a later month has its own. */
+    month: text().notNull(),
+    amountSatang: integer().notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.userId, table.month] })],
+);
+
+export const categoryBudgets = sqliteTable(
+  "category_budgets",
+  {
+    userId: userId(),
+    month: text().notNull(),
+    categoryId: text()
+      .notNull()
+      .references(() => categories.id),
+    amountSatang: integer().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.month, table.categoryId] }),
+    foreignKey({ columns: [table.userId, table.month], foreignColumns: [budgets.userId, budgets.month] }).onDelete("cascade"),
   ],
 );
