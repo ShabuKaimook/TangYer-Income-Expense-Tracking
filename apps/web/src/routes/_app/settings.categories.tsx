@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { ManageCategories } from "@/features/settings/manage-categories";
 
-export const Route = createFileRoute("/_app/settings/categories")({ component: () => <ComingSoon title="จัดการหมวดหมู่" /> });
+export const Route = createFileRoute("/_app/settings/categories")({ component: ManageCategories });
