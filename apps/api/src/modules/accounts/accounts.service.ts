@@ -26,6 +26,10 @@ export const createAccountsService = (accounts: AccountsRepository) => ({
   remove: async (userId: string, id: string) => {
     if (!(await accounts.remove(userId, id))) throw notFound("Account");
   },
+  /** For an account named inside another request. */
+  requireOwn: async (userId: string, id: string) => {
+    if (!(await accounts.find(userId, id))) throw new AppError("invalid", "Unknown account");
+  },
 });
 
 export type AccountsService = ReturnType<typeof createAccountsService>;

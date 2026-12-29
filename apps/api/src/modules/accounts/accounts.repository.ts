@@ -17,6 +17,7 @@ export const createAccountsRepository = (db: Db) => {
   return {
     list: (userId: string) =>
       db.select(columns).from(accounts).where(active(userId)).orderBy(asc(accounts.createdAt), asc(accounts.id)),
+    find: (userId: string, id: string) => db.select(columns).from(accounts).where(active(userId, id)).get(),
     create: (userId: string, values: AccountValues) =>
       db.insert(accounts).values({ ...values, userId }).returning(columns).get(),
     update: (userId: string, id: string, values: AccountValues) =>

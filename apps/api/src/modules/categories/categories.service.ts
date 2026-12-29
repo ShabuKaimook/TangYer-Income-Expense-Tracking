@@ -1,6 +1,6 @@
 import { isUniqueError } from "@/db/errors";
 import { AppError, notFound } from "@/lib/errors";
-import type { CategoriesRepository, CategoryValues } from "@/modules/categories/categories.repository";
+import type { CategoriesRepository, CategoryKind, CategoryValues } from "@/modules/categories/categories.repository";
 
 const NAME_MAX = 30;
 
@@ -24,6 +24,10 @@ export const createCategoriesService = (categories: CategoriesRepository) => {
   return {
     list: categories.list,
     get,
+    /** For a category named inside another request. */
+    requireOwn: async (userId: string, id: string, kind: CategoryKind) => {
+      if ((await categories.find(userId, id))?.kind !== kind) throw new AppError("invalid", `Unknown ${kind} category`);
+    },
     create: (userId: string, values: CategoryValues) => categories.create(userId, clean(values)).catch(nameTaken),
     update: async (userId: string, id: string, values: CategoryValues) => {
       const { kind, ...rest } = clean(values);
