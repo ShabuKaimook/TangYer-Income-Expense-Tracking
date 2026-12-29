@@ -60,6 +60,8 @@ user sees only their own data.
 
 ### Categories and Analytics
 
+- Save who the user often pays or gets money from, with a category,
+  so new transactions are sorted automatically
 - Create categories with a name, type, color and icon
 - Expense and income tabs with the total for each category
 - 7 day, 1, 6 and 12 month views on the Summary page

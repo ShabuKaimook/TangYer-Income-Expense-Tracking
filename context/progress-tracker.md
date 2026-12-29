@@ -22,16 +22,18 @@ change.
 
 ## In Progress
 
-- The API, one module per pull request
+- The API, one module per pull request: setup, accounts, categories,
+  transactions, budgets, analytics, slips, payees, choice of database.
+  Merge them in this order.
 
 ## Next Up
 
 ### Phase 1: Slip reading
 
-- [ ] Project setup: Bun, Elysia, Drizzle, Turso
-- [ ] Schema and first migration
+- [x] Project setup: Bun, Elysia, Drizzle, Turso
+- [x] Schema and first migration
 - [ ] Token auth, with a seeded user, bank accounts and token
-- [ ] Image upload to private storage
+- [x] Image upload to private storage (a local folder for now)
 - [ ] AI reading with validated JSON output
 - [ ] Type detection, duplicate checks and slip status
 - [ ] Test with 10-20 real slips per bank
@@ -80,16 +82,15 @@ Follow `ui-context.md` for the look.
 - What confidence score sends a slip to `needs_review`?
 - If a new image has a `slip_ref` that is already logged, what
   status does the slip get, and what does the user see?
-- After a transaction is deleted, can its slip be uploaded
-  again? The unique image hash currently blocks it.
 
 **From building the pages**
 
-- Can the default categories be edited? `architecture.md` says no,
-  but Settings lets the user edit all of them.
-- Can a slip in review be skipped or deleted? Not built.
-- Should a transaction keep its old account after the account is
-  deleted? Editing one now asks for a new account.
+- Can a slip in review be skipped or deleted? Not built, in the app
+  or the API.
+- Should the edit form have a fee field? The API stores and counts
+  fees, but the form does not ask for one.
+- The API lets a transaction keep a deleted account. The edit form
+  still asks for a new one. Change the form?
 - How does the API match a masked account number to a slip?
 - There is no login page design, so sign out does nothing yet.
 

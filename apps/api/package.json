@@ -4,18 +4,23 @@
   "type": "module",
   "scripts": {
     "dev": "bun run --watch src/index.ts",
-    "test": "bun test",
+    "test": "bun run test:sqlite && bun run test:postgres",
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "DATABASE_URL=file:./data/dev.db drizzle-kit generate && DATABASE_URL=postgres://localhost/dev drizzle-kit generate",
     "db:migrate": "bun run src/db/migrate.ts",
-    "db:seed": "bun run src/db/seed.ts"
+    "db:seed": "bun run src/db/seed.ts",
+    "test:sqlite": "bun test",
+    "test:postgres": "TEST_DATABASE=postgres bun test",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "drizzle-orm": "^0.45.4",
-    "elysia": "^1.4.34"
+    "elysia": "^1.4.34",
+    "postgres": "^4.4.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@types/bun": "^1.5.0",
     "drizzle-kit": "^0.31.11",
     "typescript": "^7.1.2"

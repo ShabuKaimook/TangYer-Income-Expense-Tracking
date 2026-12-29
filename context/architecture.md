@@ -13,7 +13,7 @@
 | Charts        | Recharts                         | Monthly chart and progress bars             |
 | Animation     | Motion                           | Small interface animations                  |
 | Auth          | Email + password, scoped tokens  | Web sessions, Shortcut and widget access    |
-| Database      | Turso (libSQL) + Drizzle ORM     | All structured data                         |
+| Database      | SQLite, Turso or Postgres + Drizzle | All structured data. `DATABASE_URL` decides |
 | Image storage | Cloudflare R2 or similar         | Private slip images                         |
 | Slip reading  | Vision model, structured JSON    | Detects bank and extracts slip details      |
 | Upload        | iOS Shortcuts                    | Sends slip images to the API                |
@@ -29,7 +29,8 @@ There is one deploy: Elysia serves the built React files.
   service and repository
 - `apps/api/src/lib/`: AI client, image storage, date and money
   helpers. No business rules.
-- `apps/api/src/db/`: Drizzle schema and migrations
+- `apps/api/src/db/`: opens the database in `DATABASE_URL`. `sqlite/`
+  and `postgres/` each have their schema and migrations.
 - `apps/web/src/routes/`: pages and route definitions
 - `apps/web/src/features/`: UI and queries for each domain
 - `apps/web/src/components/`: `ui/` for base components, `shared/`
@@ -40,6 +41,10 @@ There is one deploy: Elysia serves the built React files.
 - `apps/web/src/lib/`: API client and shared helpers
 - `scriptable/`: widget scripts. They only display API data and
   do not calculate totals.
+
+**Built so far:** every module except login, tokens, AI reading, slip
+retry and widgets. Until the AI exists, each upload goes to
+`needs_review` with nothing filled in.
 
 Request flow: `router -> handler -> service -> repository`
 
@@ -91,6 +96,15 @@ Compare sender and receiver with the user's saved `accounts`.
 | Yes            | Yes              | `transfer`     |
 | No             | No               | `needs_review` |
 
+### Saved Names
+
+The user can save who they often pay or get money from, with a
+category: `แมคโคร` is an expense for food. When a name on a slip or in
+the form contains a saved name, that type and category are filled in.
+Spaces, capitals and Thai tone marks are ignored, and the longest
+saved name wins. The user can always change the result. The digits of
+the account are for slips and are used when the AI reads them.
+
 ### Slip Status
 
 An image added by hand is stored as a slip with status `done`. The AI
@@ -105,7 +119,7 @@ does not read it, because the user already typed the details.
 
 ## Storage Model
 
-- **Database (Turso)**: users, tokens, accounts, categories,
+- **Database (SQLite, Turso or Postgres)**: users, tokens, accounts, categories,
   slip records and AI results, transactions, budgets
 - **Object storage (private bucket)**: original slip images.
   The database stores only `image_key` and `image_hash`.
@@ -118,13 +132,17 @@ does not read it, because the user already typed the details.
 - **api_tokens**: `id`, `user_id`, `name`, `token_hash`,
   `scope`, `last_used_at`, `revoked_at`
 - **accounts**: `id`, `user_id`, `bank`, `account_masked`,
-  `account_name`
-- **categories**: `id`, `user_id` (null = default), `name`,
+  `account_name`, `deleted_at` (old transactions keep the bank)
+- **categories**: `id`, `user_id`, `name`,
   `kind` (income / expense), `icon`, `color`
-- **slips**: `id`, `user_id`, `image_key`, `image_hash`,
-  `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
-- **transactions**: `id`, `user_id`, `type`, `amount_satang`,
-  `fee_satang`, `category_id`, `counterparty`, `memo`,
+- **payees**: `id`, `user_id`, `name`, `account_masked` (null = the
+  name is enough), `category_id`, `kind`
+- **slips**: `id`, `user_id`, `image_key`, `image_type`,
+  `image_hash`, `status`, `created_at`. Added with the AI: `bank`,
+  `ai_result` (JSON), `error`.
+- **transactions** (`slip_ref` comes with the AI): `id`, `user_id`, `type`, `amount_satang`,
+  `fee_satang`, `category_id`, `account_id` (null = cash),
+  `counterparty`, `memo` (`name` and `note` in the API),
   `slip_date`, `slip_id` (null = no image), `slip_ref`,
   `created_at`, `updated_at`
 - **budgets**: `user_id`, `month` (`YYYY-MM`), `amount_satang`
@@ -136,8 +154,11 @@ does not read it, because the user already typed the details.
 - Unique `(user_id, slip_ref)` on transactions. Two family
   members can log the same slip, but one user cannot log it
   twice.
-- Unique `(user_id, image_hash)` on slips
+- Unique `(user_id, image_hash)` on slips. Deleting a transaction
+  deletes its slip and image, so it can be uploaded again.
+- Unique `slip_id` on transactions, so a slip is confirmed once
 - Unique `(user_id, kind, name)` on categories, ignoring case
+- Unique `(user_id, kind, name)` on payees, ignoring case
 - Unique `(user_id, month)` on budgets
 - Unique `(user_id, month, category_id)` on category_budgets
 - Index `(user_id, slip_date, id)` on transactions
@@ -157,25 +178,31 @@ JSON uses camelCase. Errors are always
 | GET                      | `/api/slips?status=needs_review`        | Review queue                         |
 | GET                      | `/api/slips/:id/image`                  | Slip image, owner only               |
 | POST                     | `/api/slips/:id/confirm`                | Fix fields and create a transaction  |
+| PUT                      | `/api/transactions/:id/image`           | Add or replace an image              |
 | POST                     | `/api/slips/:id/retry`                  | Run AI again                         |
-| GET, POST                | `/api/transactions`                     | List, manual add with optional image |
+| GET, POST                | `/api/transactions`                     | List with filters, manual add        |
 | GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
-| GET, POST, PATCH, DELETE | `/api/categories`                       | Categories                           |
+| GET, POST, PATCH         | `/api/categories`                       | Categories                           |
+| GET, POST, PATCH, DELETE | `/api/payees`                           | Saved names and their category       |
 | GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
 | GET                      | `/api/analytics?period=1m` (7d, 6m, 12m) | Totals by month and category         |
+| GET                      | `/api/analytics/months/:month`          | Totals of one month                  |
 | GET                      | `/api/widgets/month`                    | This month widget                    |
 | GET                      | `/api/widgets/safe-to-spend`            | Safe to spend widget (proposed)      |
 
 ### Transaction List
 
-`GET /api/transactions` accepts `month`, `category_ids`, `min`,
-`max`, `limit` (default 30) and `cursor`. It returns `items`,
-`next_cursor` and the total number of matches.
+`GET /api/transactions` accepts `month`, `categoryIds` (separated by
+commas), `minSatang`, `maxSatang`, `limit` (default 30) and `cursor`.
+It returns `items`, `nextCursor`, `total` and `dayNets`: the net of
+each whole day on the page, because a day can continue on the next
+page.
 
 - Newest first, ordered by `slip_date` then `id`
 - Uses a cursor, not page numbers, so new slips do not cause
-  repeated or skipped rows while scrolling
+  repeated or skipped rows while scrolling. The cursor holds the
+  date and id, so it still works when that row is edited or deleted.
 - `min` and `max` compare the amount without its sign
 
 ## Calculation Rules
@@ -185,6 +212,8 @@ JSON uses camelCase. Errors are always
 - Fees the user paid count as expense, including fees on
   transfers
 - Slips in `needs_review` are not counted
+- An expense category includes its own fees. Fees on transfers and
+  income are returned apart, as `otherFeesSatang`.
 - A month without its own budget uses the most recent earlier one
 - Category budgets cannot add up to more than the month's budget
 - Safe to spend today = `max(0, budget - spent) / days left in
@@ -205,8 +234,8 @@ read `userId`, so real sessions and tokens replace that one file.
   one owner
 - Only the owner can read or change their data. There is no
   sharing and no admin view.
-- Default categories (`user_id` = null) are readable by everyone
-  and editable by no one
+- Every new user gets their own copy of the default categories and
+  can edit them
 
 ## Invariants
 

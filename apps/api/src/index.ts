@@ -1,6 +1,7 @@
 import { createApp } from "@/app";
-import { createDb } from "@/db/client";
+import { openDatabase } from "@/db/open";
 import { env } from "@/env";
+import { createDiskStorage } from "@/lib/image-storage";
 
-createApp(createDb(env.databaseUrl, env.databaseAuthToken)).listen(env.port);
-console.log(`API on http://localhost:${env.port}/api`);
+createApp(openDatabase(), createDiskStorage(env.imageDir)).listen(env.port);
+console.log(`API on http://localhost:${env.port}/api (${env.databaseDialect})`);
