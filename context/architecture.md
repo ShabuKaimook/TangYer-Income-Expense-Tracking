@@ -43,6 +43,9 @@ There is one deploy: Elysia serves the built React files.
 
 Request flow: `router -> handler -> service -> repository`
 
+A module is built the other way round: repository, then service, then
+handler, then router. `apps/api/src/app.ts` puts them together.
+
 ## Slip Pipeline
 
 ```text
@@ -142,10 +145,14 @@ does not read it, because the user already typed the details.
 
 ## API
 
+JSON uses camelCase. Errors are always
+`{ "error": { "code", "message" } }`.
+
 | Method                   | Path                                    | Purpose                              |
 | ------------------------ | --------------------------------------- | ------------------------------------ |
 | POST                     | `/api/auth/login`, `/api/auth/logout`   | Web session                          |
 | GET, POST, DELETE        | `/api/tokens`                           | Shortcut and widget tokens           |
+| GET                      | `/api/me`                               | The signed-in user                   |
 | POST                     | `/api/slips`                            | Upload an image                      |
 | GET                      | `/api/slips?status=needs_review`        | Review queue                         |
 | GET                      | `/api/slips/:id/image`                  | Slip image, owner only               |
@@ -184,6 +191,11 @@ does not read it, because the user already typed the details.
   the month, including today`
 
 ## Auth and Access Model
+
+**For now:** `apps/api/src/lib/fake-auth.ts` stands in for login. Every
+request is the development user, or the user in the `x-user-id`
+header. The API refuses to start in production with it. Routers only
+read `userId`, so real sessions and tokens replace that one file.
 
 - Users sign in to the web app with email and password
 - The iOS Shortcut uses an upload-only token
