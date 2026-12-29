@@ -19,6 +19,10 @@ import { createCategoriesHandler } from "@/modules/categories/categories.handler
 import { createCategoriesRepository } from "@/modules/categories/categories.repository";
 import { createCategoriesRouter } from "@/modules/categories/categories.router";
 import { createCategoriesService } from "@/modules/categories/categories.service";
+import { createPayeesHandler } from "@/modules/payees/payees.handler";
+import { createPayeesRepository } from "@/modules/payees/payees.repository";
+import { createPayeesRouter } from "@/modules/payees/payees.router";
+import { createPayeesService } from "@/modules/payees/payees.service";
 import { createSlipImages } from "@/modules/slips/slip-images.service";
 import { createSlipsHandler } from "@/modules/slips/slips.handler";
 import { createSlipsRepository } from "@/modules/slips/slips.repository";
@@ -50,6 +54,7 @@ export const createApp = (db: Db, storage: ImageStorage) => {
   });
   const slips = createSlipsService({ slips: slipsRepository, images, transactions });
   const budgets = createBudgetsService({ budgets: createBudgetsRepository(db), categories });
+  const payees = createPayeesService({ payees: createPayeesRepository(db), categories });
   const analytics = createAnalyticsService(createAnalyticsRepository(db));
   const auth = createFakeAuth(users.exists);
 
@@ -70,7 +75,8 @@ export const createApp = (db: Db, storage: ImageStorage) => {
     .use(createTransactionsRouter(auth, createTransactionsHandler(transactions)))
     .use(createBudgetsRouter(auth, createBudgetsHandler(budgets)))
     .use(createAnalyticsRouter(auth, createAnalyticsHandler(analytics)))
-    .use(createSlipsRouter(auth, createSlipsHandler(slips)));
+    .use(createSlipsRouter(auth, createSlipsHandler(slips)))
+    .use(createPayeesRouter(auth, createPayeesHandler(payees)));
 };
 
 export type App = ReturnType<typeof createApp>;

@@ -95,6 +95,15 @@ Compare sender and receiver with the user's saved `accounts`.
 | Yes            | Yes              | `transfer`     |
 | No             | No               | `needs_review` |
 
+### Saved Names
+
+The user can save who they often pay or get money from, with a
+category: `แมคโคร` is an expense for food. When a name on a slip or in
+the form contains a saved name, that type and category are filled in.
+Spaces, capitals and Thai tone marks are ignored, and the longest
+saved name wins. The user can always change the result. The digits of
+the account are for slips and are used when the AI reads them.
+
 ### Slip Status
 
 An image added by hand is stored as a slip with status `done`. The AI
@@ -125,6 +134,8 @@ does not read it, because the user already typed the details.
   `account_name`, `deleted_at` (old transactions keep the bank)
 - **categories**: `id`, `user_id`, `name`,
   `kind` (income / expense), `icon`, `color`
+- **payees**: `id`, `user_id`, `name`, `account_masked` (null = the
+  name is enough), `category_id`, `kind`
 - **slips**: `id`, `user_id`, `image_key`, `image_type`,
   `image_hash`, `status`, `created_at`. Added with the AI: `bank`,
   `ai_result` (JSON), `error`.
@@ -146,6 +157,7 @@ does not read it, because the user already typed the details.
   deletes its slip and image, so it can be uploaded again.
 - Unique `slip_id` on transactions, so a slip is confirmed once
 - Unique `(user_id, kind, name)` on categories, ignoring case
+- Unique `(user_id, kind, name)` on payees, ignoring case
 - Unique `(user_id, month)` on budgets
 - Unique `(user_id, month, category_id)` on category_budgets
 - Index `(user_id, slip_date, id)` on transactions
@@ -171,6 +183,7 @@ JSON uses camelCase. Errors are always
 | GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
 | GET, POST, PATCH         | `/api/categories`                       | Categories                           |
+| GET, POST, PATCH, DELETE | `/api/payees`                           | Saved names and their category       |
 | GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
 | GET                      | `/api/analytics?period=1m` (7d, 6m, 12m) | Totals by month and category         |
 | GET                      | `/api/analytics/months/:month`          | Totals of one month                  |

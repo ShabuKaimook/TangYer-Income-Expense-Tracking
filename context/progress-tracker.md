@@ -23,7 +23,8 @@ change.
 ## In Progress
 
 - The API, one module per pull request: setup, accounts, categories,
-  transactions, budgets, analytics, slips. Merge them in this order.
+  transactions, budgets, analytics, slips, payees. Merge them in this
+  order.
 
 ## Next Up
 
