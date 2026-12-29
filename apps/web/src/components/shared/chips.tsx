@@ -27,7 +27,8 @@ export function ChoiceChips<Value extends string>({ label, options, value, onVal
       value={value}
       // Radix sends "" when the selected chip is tapped again. One must stay selected.
       onValueChange={(next) => next && onValueChange(next as Value)}
-      className="flex gap-2"
+      // Keeps the layers below inside this group: chip, then sliding pill, then labels.
+      className="isolate flex gap-2"
     >
       {options.map((option) => (
         <ToggleGroup.Item
@@ -36,9 +37,9 @@ export function ChoiceChips<Value extends string>({ label, options, value, onVal
           className={cn(chip, "relative flex-1 bg-card px-1 shadow-card data-[state=on]:text-primary-foreground")}
         >
           {option.value === value && (
-            <motion.span layoutId={pillId} transition={quick} className="absolute inset-0 rounded-xl bg-primary" />
+            <motion.span layoutId={pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary" />
           )}
-          <span className="relative">{option.label}</span>
+          <span className="relative z-20">{option.label}</span>
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>

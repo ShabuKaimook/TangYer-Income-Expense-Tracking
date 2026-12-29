@@ -1,13 +1,21 @@
 import { cn } from "@/lib/utils";
 
-/** A full ring with one bright part. The square box turns around its own center, so the icon stays in place. */
+/**
+ * A still ring with a bright part that runs around it.
+ * Nothing is rotated: iPhone Safari draws a small rotating box off center, which made the icon wobble.
+ */
 export function Spinner({ className }: { className?: string }) {
   return (
-    <span aria-hidden className={cn("block size-5 shrink-0 origin-center animate-spin will-change-transform", className)}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="block size-full">
-        <circle cx="12" cy="12" r="10" className="opacity-25" />
-        <path d="M12 2a10 10 0 0 1 10 10" strokeLinecap="round" />
-      </svg>
-    </span>
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      className={cn("size-5 shrink-0", className)}
+    >
+      <circle cx="12" cy="12" r="10" className="opacity-25" />
+      <circle cx="12" cy="12" r="10" pathLength="100" strokeDasharray="25 75" strokeLinecap="round" className="animate-ring" />
+    </svg>
   );
 }

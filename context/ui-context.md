@@ -280,6 +280,10 @@ Both are medium size, built with Scriptable.
 
 ### Motion
 
+- **Loading**: the ring stays still and its bright part runs around
+  it. Do not use `animate-spin`; it wobbles on iPhone.
+- **Sliding pill**: always above every choice and below every label,
+  in both directions.
 - **Tabs and period**: the green pill slides to the new choice, and
   tab content slides in from the side it is on
 - **Dropdowns and selects**: slide down from their button

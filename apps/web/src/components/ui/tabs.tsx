@@ -50,7 +50,7 @@ function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.L
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("flex gap-1 rounded-2xl bg-card p-1 shadow-card", className)}
+      className={cn("isolate flex gap-1 rounded-2xl bg-card p-1 shadow-card", className)}
       {...props}
     />
   );
@@ -70,9 +70,9 @@ function TabsTrigger({ value, className, children, ...props }: ComponentProps<ty
       {...props}
     >
       {tabs.value === value && (
-        <motion.span layoutId={tabs.pillId} transition={quick} className="absolute inset-0 rounded-xl bg-primary" />
+        <motion.span layoutId={tabs.pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary" />
       )}
-      <span className="relative">{children}</span>
+      <span className="relative z-20">{children}</span>
     </TabsPrimitive.Trigger>
   );
 }
