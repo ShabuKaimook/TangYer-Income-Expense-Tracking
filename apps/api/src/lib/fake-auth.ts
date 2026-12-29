@@ -1,5 +1,5 @@
 import { Elysia } from "elysia";
-import { env } from "@/lib/env";
+import { env } from "@/env";
 import { AppError } from "@/lib/errors";
 
 export const FAKE_USER_ID = "00000000-0000-4000-8000-000000000001";
