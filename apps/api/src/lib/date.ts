@@ -1,6 +1,3 @@
-import { type SQL, sql } from "drizzle-orm";
-import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
-
 /** Thailand has no daylight saving time, so the offset never changes. */
 const OFFSET = "+07:00";
 const OFFSET_SECONDS = 7 * 60 * 60;
@@ -19,10 +16,6 @@ export const shiftMonth = (month: string, by: number) => {
 
 export const startOfDay = (day: string) => new Date(`${day}T00:00:00${OFFSET}`);
 export const startOfMonth = (month: string) => startOfDay(`${month}-01`);
-
-/** The same keys inside a query. */
-export const dayOf = (column: SQLiteColumn): SQL<string> =>
-  sql<string>`date(${column} / 1000 + ${sql.raw(String(OFFSET_SECONDS))}, 'unixepoch')`;
 
 /** First days of the weeks of a month: 1, 8, 15, 22, and 29 when the month is longer. */
 export const weekStarts = (month: string) =>

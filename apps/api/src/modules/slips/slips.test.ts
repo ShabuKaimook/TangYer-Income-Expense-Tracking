@@ -86,3 +86,12 @@ test("another user cannot see, open, confirm or attach", async () => {
   expect((await call("POST", `/slips/${slipId}/confirm`, values, OTHER)).status).toBe(404);
   expect((await upload("PUT", `/transactions/${id}/image`, png("theirs"), OTHER)).status).toBe(404);
 });
+
+test("slips wait in the order they arrived, also within one second", async () => {
+  const sent: string[] = [];
+  for (let index = 0; index < 6; index++) {
+    sent.push((await upload("POST", "/slips", png(`order ${index}`), OTHER)).body.slipId);
+    await Bun.sleep(2);
+  }
+  expect((await toReview(OTHER)).slice(-6).map(({ id }: { id: string }) => id)).toEqual(sent);
+});

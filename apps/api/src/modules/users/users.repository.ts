@@ -1,10 +1,12 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "@/db/client";
-import { users } from "@/db/schema";
+import { first } from "@/db/first";
+import type { Database } from "@/db/database";
 
-export const createUsersRepository = (db: Db) => {
+export const createUsersRepository = ({ db, tables }: Database) => {
+  const { users } = tables;
+
   const findById = (id: string) =>
-    db.query.users.findFirst({ where: eq(users.id, id), columns: { id: true, name: true, email: true } });
+    first(db.select({ id: users.id, name: users.name, email: users.email }).from(users).where(eq(users.id, id)));
 
   return { findById };
 };

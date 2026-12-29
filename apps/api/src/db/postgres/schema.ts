@@ -1,17 +1,26 @@
 import { sql } from "drizzle-orm";
-import { check, foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  bigint,
+  check,
+  foreignKey,
+  index,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 
 const id = () =>
   text()
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID());
-const time = () => integer({ mode: "timestamp_ms" });
-const createdAt = () =>
-  time()
-    .notNull()
-    .default(sql`(unixepoch() * 1000)`);
+const time = () => timestamp({ withTimezone: true, precision: 3 });
+/** Whole satang. A normal integer stops at about 21 million baht. */
+const satang = () => bigint({ mode: "number" });
+const createdAt = () => time().notNull().defaultNow();
 
-export const users = sqliteTable("users", {
+export const users = pgTable("users", {
   id: id(),
   name: text().notNull(),
   email: text().notNull().unique(),
@@ -23,7 +32,7 @@ const userId = () =>
     .notNull()
     .references(() => users.id);
 
-export const accounts = sqliteTable(
+export const accounts = pgTable(
   "accounts",
   {
     id: id(),
@@ -38,7 +47,7 @@ export const accounts = sqliteTable(
   (table) => [index("accounts_user").on(table.userId)],
 );
 
-export const categories = sqliteTable(
+export const categories = pgTable(
   "categories",
   {
     id: id(),
@@ -53,7 +62,7 @@ export const categories = sqliteTable(
 );
 
 /** One uploaded image. A slip in review has no transaction until the user confirms it. */
-export const slips = sqliteTable(
+export const slips = pgTable(
   "slips",
   {
     id: id(),
@@ -70,15 +79,15 @@ export const slips = sqliteTable(
   ],
 );
 
-export const transactions = sqliteTable(
+export const transactions = pgTable(
   "transactions",
   {
     id: id(),
     userId: userId(),
     type: text({ enum: ["expense", "income", "transfer"] }).notNull(),
     /** Always positive. The type decides the sign. */
-    amountSatang: integer().notNull(),
-    feeSatang: integer().notNull().default(0),
+    amountSatang: satang().notNull(),
+    feeSatang: satang().notNull().default(0),
     /** null for transfers. */
     categoryId: text().references(() => categories.id),
     /** null means cash. */
@@ -100,18 +109,18 @@ export const transactions = sqliteTable(
   ],
 );
 
-export const budgets = sqliteTable(
+export const budgets = pgTable(
   "budgets",
   {
     userId: userId(),
     /** `2026-12`. It stays in use until a later month has its own. */
     month: text().notNull(),
-    amountSatang: integer().notNull(),
+    amountSatang: satang().notNull(),
   },
   (table) => [primaryKey({ columns: [table.userId, table.month] })],
 );
 
-export const categoryBudgets = sqliteTable(
+export const categoryBudgets = pgTable(
   "category_budgets",
   {
     userId: userId(),
@@ -119,7 +128,7 @@ export const categoryBudgets = sqliteTable(
     categoryId: text()
       .notNull()
       .references(() => categories.id),
-    amountSatang: integer().notNull(),
+    amountSatang: satang().notNull(),
   },
   (table) => [
     primaryKey({ columns: [table.userId, table.month, table.categoryId] }),
@@ -130,7 +139,7 @@ export const categoryBudgets = sqliteTable(
 );
 
 /** Who the user often pays or gets money from, and the category it always belongs to. */
-export const payees = sqliteTable(
+export const payees = pgTable(
   "payees",
   {
     id: id(),

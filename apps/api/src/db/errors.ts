@@ -1,6 +1,6 @@
-/** Drizzle wraps the database error, so the code is looked up through its causes. */
-export const isUniqueError = (error: unknown): boolean => {
-  if (!(error instanceof Error)) return false;
-  if (/UNIQUE constraint failed/.test(error.message)) return true;
-  return isUniqueError(error.cause);
-};
+/** SQLite says "UNIQUE constraint failed", and Postgres "violates unique constraint". */
+const UNIQUE = /unique constraint failed|violates unique constraint/i;
+
+/** Drizzle wraps the database error, so its causes are checked too. */
+export const isUniqueError = (error: unknown): boolean =>
+  error instanceof Error && (UNIQUE.test(error.message) || isUniqueError(error.cause));

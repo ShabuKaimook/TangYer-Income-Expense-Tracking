@@ -1,8 +1,7 @@
 import { beforeEach, expect, test } from "bun:test";
-import { budgets } from "@/db/schema";
 import { createTestApp, OTHER } from "../../../test/app";
 
-const { db, call } = await createTestApp();
+const { database, call } = await createTestApp();
 const all = (await call("GET", "/categories")).body as { id: string; kind: string }[];
 const food = all[0]!.id;
 const transport = all[1]!.id;
@@ -18,7 +17,7 @@ const get = async (month: string, userId?: string) =>
   (await call("GET", `/budgets/${month}`, undefined, userId)).body.budget;
 
 beforeEach(async () => {
-  await db.delete(budgets);
+  await database.db.delete(database.tables.budgets);
 });
 
 test("a budget stays in use until a later month has its own", async () => {
