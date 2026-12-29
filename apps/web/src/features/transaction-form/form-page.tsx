@@ -18,7 +18,7 @@ export const useGoBack = () => {
   return () => (canGoBack ? router.history.back() : void navigate({ to: "/", replace: true }));
 };
 
-export function FormPage({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+export const FormPage = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => {
   const goBack = useGoBack();
   return (
     <Page band="xs">
@@ -28,7 +28,7 @@ export function FormPage({ title, action, children }: { title: string; action?: 
       </div>
     </Page>
   );
-}
+};
 
 const FieldSkeleton = () => (
   <div className="flex flex-col gap-1.5">

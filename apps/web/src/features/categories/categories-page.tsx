@@ -9,7 +9,7 @@ import { text } from "@/lib/text";
 
 type CategoriesPageProps = { kind: CategoryKind; onKindChange: (kind: CategoryKind) => void };
 
-export function CategoriesPage({ kind, onKindChange }: CategoriesPageProps) {
+export const CategoriesPage = ({ kind, onKindChange }: CategoriesPageProps) => {
   const month = monthKey(new Date());
   return (
     <Page>
@@ -28,4 +28,4 @@ export function CategoriesPage({ kind, onKindChange }: CategoriesPageProps) {
       </Tabs>
     </Page>
   );
-}
+};

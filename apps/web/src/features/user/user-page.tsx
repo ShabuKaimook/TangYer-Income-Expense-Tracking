@@ -22,7 +22,7 @@ function FormSkeleton({ fields }: { fields: number }) {
   );
 }
 
-export function UserPage() {
+export const UserPage = () => {
   const user = useUser();
   return (
     <SettingsSubPage title={text.settingsPage.user.title}>
@@ -41,4 +41,4 @@ export function UserPage() {
       )}
     </SettingsSubPage>
   );
-}
+};

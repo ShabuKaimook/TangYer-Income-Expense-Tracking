@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { BudgetBar, SummaryCard } from "@/components/shared/summary-card";
+import { SummaryCard } from "@/components/shared/summary-card";
+import { BudgetBar } from "@/components/shared/summary-bars";
 import { Button } from "@/components/ui/button";
 import { formatMonth } from "@/lib/date";
 import { formatBaht } from "@/lib/money";

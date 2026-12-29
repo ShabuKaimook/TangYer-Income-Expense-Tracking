@@ -1,32 +1,10 @@
 import type { ReactNode } from "react";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { Progress } from "@/components/ui/progress";
-import { categoryColors, type CategoryLook, categoryIcons } from "@/lib/categories";
+import type { CategoryLook } from "@/lib/categories";
 import { formatBaht, percentOf } from "@/lib/money";
 import { text } from "@/lib/text";
 import { cn } from "@/lib/utils";
-
-const tiles = {
-  sm: "size-8 rounded-lg [&_svg]:size-4",
-  md: "size-10 rounded-xl [&_svg]:size-5",
-  lg: "size-16 rounded-2xl [&_svg]:size-8",
-} as const;
-
-type CategoryIconProps = { look: Pick<CategoryLook, "icon" | "color">; size?: keyof typeof tiles };
-
-export function CategoryIcon({ look, size = "md" }: CategoryIconProps) {
-  const { icon: Icon } = categoryIcons[look.icon];
-  return (
-    <span
-      className={cn(
-        "flex shrink-0 items-center justify-center transition-colors",
-        tiles[size],
-        categoryColors[look.color].tile,
-      )}
-    >
-      <Icon aria-hidden />
-    </span>
-  );
-}
 
 type CategoryRowProps = {
   category: CategoryLook;

@@ -2,12 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CategoriesPage } from "@/features/categories/categories-page";
 import { parseCategoriesSearch } from "@/features/categories/search";
 
-export const Route = createFileRoute("/_app/categories/")({
-  validateSearch: parseCategoriesSearch,
-  component: CategoriesRoute,
-});
-
-function CategoriesRoute() {
+const CategoriesRoute = () => {
   const { tab = "expense" } = Route.useSearch();
   const navigate = Route.useNavigate();
   return (
@@ -18,4 +13,9 @@ function CategoriesRoute() {
       }
     />
   );
-}
+};
+
+export const Route = createFileRoute("/_app/categories/")({
+  validateSearch: parseCategoriesSearch,
+  component: CategoriesRoute,
+});

@@ -2,7 +2,8 @@ import { Landmark, LogOut, Plus, SearchX, Tag, Trash2, TriangleAlert } from "luc
 import { AnimatePresence, motion } from "motion/react";
 import { type ReactNode, useState } from "react";
 import { BottomNav, SideNav } from "@/components/shared/app-nav";
-import { CategoryField, CategoryIcon, CategoryRow } from "@/components/shared/category";
+import { CategoryField, CategoryRow } from "@/components/shared/category";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { CategorySheet } from "@/components/shared/category-form";
 import { MonthPicker } from "@/components/shared/month-picker";
 import { ChoiceChips, FilterButton, MultiChips } from "@/components/shared/chips";
@@ -12,7 +13,8 @@ import { OptionSelect } from "@/components/shared/option-select";
 import { Page, PageHeader } from "@/components/shared/page";
 import { SettingsRow } from "@/components/shared/settings-row";
 import { ListSkeleton, StateMessage } from "@/components/shared/states";
-import { BudgetBar, IncomeExpenseBars, SummaryCard, SummaryStat } from "@/components/shared/summary-card";
+import { SummaryCard, SummaryStat } from "@/components/shared/summary-card";
+import { BudgetBar, IncomeExpenseBars } from "@/components/shared/summary-bars";
 import { TransactionList } from "@/components/shared/transaction-list";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -598,7 +600,7 @@ function States() {
   );
 }
 
-export function DevPage() {
+export const DevPage = () => {
   const [items, setItems] = useState(transactions);
   const [target, setTarget] = useState<Transaction | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -688,4 +690,4 @@ export function DevPage() {
       />
     </Page>
   );
-}
+};

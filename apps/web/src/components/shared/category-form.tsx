@@ -1,6 +1,6 @@
 import { ToggleGroup } from "radix-ui";
 import { type FormEvent, useId, useState } from "react";
-import { CategoryIcon } from "@/components/shared/category";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";

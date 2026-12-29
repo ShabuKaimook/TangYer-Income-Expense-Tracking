@@ -2,7 +2,8 @@ import { type FormEvent, type KeyboardEvent, useId, useRef, useState } from "rea
 import { CategoryField } from "@/components/shared/category";
 import { MoneyInput } from "@/components/shared/money-input";
 import { SectionLabel } from "@/components/shared/page";
-import { BudgetBar, SummaryCard } from "@/components/shared/summary-card";
+import { SummaryCard } from "@/components/shared/summary-card";
+import { BudgetBar } from "@/components/shared/summary-bars";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { type BudgetCheck, checkBudget, toBudget, toDraft } from "@/features/budgets/draft";

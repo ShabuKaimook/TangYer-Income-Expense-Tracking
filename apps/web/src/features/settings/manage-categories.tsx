@@ -1,6 +1,6 @@
 import { ChevronRight, Plus, Tag } from "lucide-react";
 import { useState } from "react";
-import { CategoryIcon } from "@/components/shared/category";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { CategorySheet, type CategoryValues } from "@/components/shared/category-form";
 import { ListSkeleton, StateMessage } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ function CategoryList({ items, onEdit }: { items: Category[]; onEdit: (category:
   );
 }
 
-export function ManageCategories() {
+export const ManageCategories = () => {
   const categories = useCategories();
   const save = useSaveCategory();
   const [kind, setKind] = useState<CategoryKind>("expense");
@@ -110,4 +110,4 @@ export function ManageCategories() {
       />
     </SettingsSubPage>
   );
-}
+};

@@ -1,5 +1,6 @@
 import { IncomeExpenseChart } from "@/components/shared/income-expense-chart";
-import { IncomeExpenseBars, SummaryCard } from "@/components/shared/summary-card";
+import { SummaryCard } from "@/components/shared/summary-card";
+import { IncomeExpenseBars } from "@/components/shared/summary-bars";
 import { Card, CardTitle } from "@/components/ui/card";
 import { periodDays, visibleBar } from "@/features/analytics/period";
 import type { Period, PeriodTotals } from "@/features/analytics/types";

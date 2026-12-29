@@ -18,7 +18,7 @@ import { text } from "@/lib/text";
 const t = text.settingsPage.tokens;
 
 /** The Shortcut page (upload) and the widget page (read) differ only in their words. */
-export function ConnectionPage({ scope }: { scope: TokenScope }) {
+export const ConnectionPage = ({ scope }: { scope: TokenScope }) => {
   const words = t[scope];
   const tokens = useTokens();
   const revoke = useRevokeToken();
@@ -78,4 +78,4 @@ export function ConnectionPage({ scope }: { scope: TokenScope }) {
       />
     </SettingsSubPage>
   );
-}
+};

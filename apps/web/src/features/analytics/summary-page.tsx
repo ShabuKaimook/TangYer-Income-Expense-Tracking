@@ -62,7 +62,7 @@ function FailedPeriod({ retrying, onRetry }: { retrying: boolean; onRetry: () =>
 
 type SummaryPageProps = { search: SummarySearch; onSearchChange: (search: SummarySearch) => void };
 
-export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
+export const SummaryPage = ({ search, onSearchChange }: SummaryPageProps) => {
   const { period, type } = readSummarySearch(search);
   const { totals, stale, failed, retrying, retry } = useLatestTotals(period);
   const [chosenBar, setChosenBar] = useState<string | null>(null);
@@ -113,4 +113,4 @@ export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
       {content()}
     </Page>
   );
-}
+};

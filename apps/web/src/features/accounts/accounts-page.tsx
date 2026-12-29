@@ -15,7 +15,7 @@ import { text } from "@/lib/text";
 
 const t = text.settingsPage.accounts;
 
-export function AccountsPage() {
+export const AccountsPage = () => {
   const accounts = useAccounts();
   const save = useSaveAccount();
   const remove = useDeleteAccount();
@@ -91,4 +91,4 @@ export function AccountsPage() {
       />
     </SettingsSubPage>
   );
-}
+};

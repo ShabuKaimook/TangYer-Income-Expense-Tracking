@@ -8,7 +8,7 @@ import { useFormOptions } from "@/features/transaction-form/use-form-options";
 import { useCreateTransaction } from "@/features/transactions/queries";
 import { text } from "@/lib/text";
 
-export function NewTransactionPage() {
+export const NewTransactionPage = () => {
   const options = useFormOptions();
   const create = useCreateTransaction();
   const navigate = useNavigate();
@@ -35,4 +35,4 @@ export function NewTransactionPage() {
       )}
     </FormPage>
   );
-}
+};

@@ -38,7 +38,7 @@ function Group({ title, loading, children }: { title: string; loading: boolean; 
   );
 }
 
-export function SettingsMenu() {
+export const SettingsMenu = () => {
   const navigate = useNavigate();
   const accounts = useAccounts();
   const categories = useCategories();
@@ -115,4 +115,4 @@ export function SettingsMenu() {
       />
     </Page>
   );
-}
+};

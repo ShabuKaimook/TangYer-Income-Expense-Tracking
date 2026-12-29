@@ -17,7 +17,7 @@ const t = text.transactionForm;
 const isNotFound = (error: unknown) => error instanceof Error && "code" in error && error.code === "not_found";
 
 /** Give it `key={id}`, so another transaction starts over. */
-export function EditTransactionPage({ id }: { id: string }) {
+export const EditTransactionPage = ({ id }: { id: string }) => {
   const transaction = useTransaction(id);
   const options = useFormOptions();
   const update = useUpdateTransaction(id);
@@ -65,4 +65,4 @@ export function EditTransactionPage({ id }: { id: string }) {
   };
 
   return <FormPage title={t.editTitle}>{body()}</FormPage>;
-}
+};

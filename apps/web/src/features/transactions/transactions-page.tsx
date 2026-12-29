@@ -12,7 +12,7 @@ import { monthKey } from "@/lib/date";
 import { text } from "@/lib/text";
 import type { Transaction } from "@/lib/transactions";
 
-export function TransactionsPage({ search }: { search: TransactionSearch }) {
+export const TransactionsPage = ({ search }: { search: TransactionSearch }) => {
   const navigate = useNavigate();
   const list = useRef<HTMLElement>(null);
   const [target, setTarget] = useState<Transaction | null>(null);
@@ -59,4 +59,4 @@ export function TransactionsPage({ search }: { search: TransactionSearch }) {
       <SlipSheet open={sheet === "slip"} onOpenChange={(open) => !open && setSheet(null)} transaction={target} />
     </Page>
   );
-}
+};

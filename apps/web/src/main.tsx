@@ -7,7 +7,8 @@ import { routeTree } from "@/routeTree.gen";
 import "@/styles.css";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
-const router = createRouter({ routeTree, scrollRestoration: true });
+// Each page is its own file (`autoCodeSplitting`). It starts loading when a link is touched or hovered.
+const router = createRouter({ routeTree, scrollRestoration: true, defaultPreload: "intent" });
 
 declare module "@tanstack/react-router" {
   interface Register {

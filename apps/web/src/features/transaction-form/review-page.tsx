@@ -16,7 +16,7 @@ import { text } from "@/lib/text";
 
 const t = text.transactionForm;
 
-export function ReviewPage() {
+export const ReviewPage = () => {
   const slips = useSlipsToReview();
   const options = useFormOptions();
   const confirm = useConfirmSlip();
@@ -98,4 +98,4 @@ export function ReviewPage() {
       </div>
     </FormPage>
   );
-}
+};

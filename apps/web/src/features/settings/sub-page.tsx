@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Page, PageHeader } from "@/components/shared/page";
 
 /** Every page under Settings: one readable column and a way back. */
-export function SettingsSubPage({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+export const SettingsSubPage = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => {
   const navigate = useNavigate();
   return (
     <Page band="md">
@@ -13,4 +13,4 @@ export function SettingsSubPage({ title, action, children }: { title: string; ac
       </div>
     </Page>
   );
-}
+};

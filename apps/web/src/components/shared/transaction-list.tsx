@@ -1,7 +1,7 @@
 import { Ellipsis, Pencil, ReceiptText, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef } from "react";
-import { CategoryIcon } from "@/components/shared/category";
+import { CategoryIcon } from "@/components/shared/category-icon";
 import { SectionLabel } from "@/components/shared/page";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";

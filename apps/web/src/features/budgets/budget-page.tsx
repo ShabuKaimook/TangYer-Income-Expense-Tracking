@@ -15,7 +15,7 @@ import { text } from "@/lib/text";
 
 const copy = text.budgetPage;
 
-export function BudgetPage() {
+export const BudgetPage = () => {
   const navigate = useNavigate();
   const [month] = useState(() => monthKey(new Date()));
   return (
@@ -24,7 +24,7 @@ export function BudgetPage() {
       <BudgetContent month={month} onSaved={() => navigate({ to: "/categories", replace: true })} />
     </Page>
   );
-}
+};
 
 function BudgetContent({ month, onSaved }: { month: string; onSaved: () => void }) {
   const budget = useBudget(month);

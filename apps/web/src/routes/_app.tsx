@@ -3,9 +3,7 @@ import { useEffect, useState } from "react";
 import { BottomNav, SideNav } from "@/components/shared/app-nav";
 import { AddSheet } from "@/features/slips/add-sheet";
 
-export const Route = createFileRoute("/_app")({ component: AppLayout });
-
-function AppLayout() {
+const AppLayout = () => {
   const pathname = useLocation({ select: (location) => location.pathname });
   const [adding, setAdding] = useState(false);
   // Also covers the browser's back button, which no link in the sheet can see.
@@ -26,4 +24,6 @@ function AppLayout() {
       <AddSheet open={adding} onOpenChange={setAdding} />
     </div>
   );
-}
+};
+
+export const Route = createFileRoute("/_app")({ component: AppLayout });
