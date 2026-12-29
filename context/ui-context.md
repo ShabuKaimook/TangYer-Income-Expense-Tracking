@@ -163,10 +163,10 @@ state. Use these before making anything new, and add new shared
 components to that page.
 
 - `components/ui/`: Button, Card, Badge, Field, Input, Textarea,
-  Select, Tabs, Accordion, Sheet, DropdownMenu, Progress, Skeleton,
+  Select, Tabs, Accordion, Drawer, Dialog, DropdownMenu, Progress, Skeleton,
   Spinner
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
-  SideNav, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
+  SideNav, Sheet, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
   CategorySheet, ChoiceChips, MultiChips, FilterButton,
   OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
   ListSkeleton
@@ -285,9 +285,12 @@ Both are medium size, built with Scriptable.
 - **Dropdowns and selects**: slide down from their button
 - **Lists**: a row slides open, a new row slides in, and a deleted
   row closes up
-- **Sheets**: slide up from the bottom
+- **Sheets**: on phones, the shadcn/ui Drawer slides fully up from
+  the bottom and back down, without fading, and can be dragged down
+  to close. From `md` up it is a centered dialog.
 - **Progress bars**: fill from the left (Recharts)
-- 150-250ms, ease-out. Progress bars may take 400ms. No bouncing,
+- 150-250ms, ease-out. Progress bars may take 400ms and
+  the drawer 500ms. No bouncing,
   and nothing that delays a tap.
 - Rows added by infinite scroll appear without animation
 - Turn movement off when the user has Reduce Motion on

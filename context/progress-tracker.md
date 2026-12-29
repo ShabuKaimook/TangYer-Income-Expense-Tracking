@@ -127,7 +127,7 @@ Follow `ui-context.md` for the look.
 
 ## Session Notes
 
-- Tabs, Select, Accordion and DropdownMenu are based on the official
+- Tabs, Select, Accordion, DropdownMenu, Drawer and Dialog are based on the official
   shadcn/ui source. The other base components follow the same
   structure on Radix. `components.json` is set up, so the CLI can
   add more.

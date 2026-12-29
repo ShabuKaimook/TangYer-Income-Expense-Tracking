@@ -4,7 +4,7 @@ import { CategoryIcon } from "@/components/shared/category";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Sheet } from "@/components/ui/sheet";
+import { Sheet } from "@/components/shared/sheet";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   type Category,

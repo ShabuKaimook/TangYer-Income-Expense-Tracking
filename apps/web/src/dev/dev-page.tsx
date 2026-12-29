@@ -20,7 +20,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
-import { Sheet } from "@/components/ui/sheet";
+import { Sheet } from "@/components/shared/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { months, now, sampleCategories, transactions } from "@/dev/sample-data";
 import { type Category, categoryColors, type CategoryKind, pickableColors } from "@/lib/categories";
