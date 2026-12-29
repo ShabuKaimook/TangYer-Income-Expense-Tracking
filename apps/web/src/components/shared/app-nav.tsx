@@ -59,7 +59,7 @@ export function SideNav({ onAdd }: NavProps) {
           key={to}
           to={to}
           activeOptions={{ exact: to === "/" }}
-          className={`flex h-12 items-center gap-3 rounded-xl px-3 text-base text-muted-foreground transition-colors hover:bg-secondary aria-[current=page]:bg-primary aria-[current=page]:font-semibold aria-[current=page]:text-primary-foreground ${focus}`}
+          className={`flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground ${focus}`}
         >
           <Icon className="size-5" aria-hidden />
           {label}

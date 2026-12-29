@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 /** Every size is at least 44px tall, so it is easy to tap. */
@@ -57,7 +57,7 @@ export function Button({
   }
   return (
     <button type={type} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
-      {loading && <LoaderCircle className="animate-spin" aria-hidden />}
+      {loading && <Spinner />}
       {children}
     </button>
   );

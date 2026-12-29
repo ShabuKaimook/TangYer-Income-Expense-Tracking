@@ -64,7 +64,7 @@ function TabsTrigger({ value, className, children, ...props }: ComponentProps<ty
       data-value={value}
       value={value}
       className={cn(
-        "relative inline-flex h-11 min-w-0 flex-1 items-center justify-center rounded-xl px-3 text-base whitespace-nowrap text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:font-semibold data-[state=active]:text-primary-foreground",
+        "relative inline-flex h-11 min-w-0 flex-1 items-center justify-center rounded-xl px-3 text-base font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-primary-foreground",
         className,
       )}
       {...props}

@@ -95,6 +95,8 @@ Red cannot be picked, because it means a problem.
 - Expenses are not red. Most rows are expenses, and red is kept
   for real problems.
 - Never use color alone to show meaning
+- Selecting something never changes its font weight, so nothing
+  changes size
 - Use one filled green button per screen at most, not counting
   the center `+` button
 
@@ -161,7 +163,8 @@ state. Use these before making anything new, and add new shared
 components to that page.
 
 - `components/ui/`: Button, Card, Badge, Field, Input, Textarea,
-  Select, Tabs, Accordion, Sheet, DropdownMenu, Progress, Skeleton
+  Select, Tabs, Accordion, Sheet, DropdownMenu, Progress, Skeleton,
+  Spinner
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
   SideNav, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
   CategorySheet, ChoiceChips, MultiChips, FilterButton,

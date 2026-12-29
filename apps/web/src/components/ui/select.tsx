@@ -59,7 +59,7 @@ function SelectItem({ className, children, ...props }: ComponentProps<typeof Sel
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "flex h-11 items-center justify-between gap-3 rounded-xl px-3 text-base outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-[state=checked]:font-medium",
+        "flex h-11 items-center justify-between gap-3 rounded-xl px-3 text-base outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent",
         className,
       )}
       {...props}
