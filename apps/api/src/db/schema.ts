@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 const id = () => text().primaryKey().$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
@@ -14,3 +14,23 @@ export const users = sqliteTable("users", {
   email: text().notNull().unique(),
   createdAt: createdAt(),
 });
+
+const userId = () =>
+  text()
+    .notNull()
+    .references(() => users.id);
+
+export const accounts = sqliteTable(
+  "accounts",
+  {
+    id: id(),
+    userId: userId(),
+    bank: text().notNull(),
+    accountMasked: text().notNull(),
+    accountName: text().notNull(),
+    /** Kept after a delete, so old transactions still know their bank. */
+    deletedAt: time(),
+    createdAt: createdAt(),
+  },
+  (table) => [index("accounts_user").on(table.userId)],
+);

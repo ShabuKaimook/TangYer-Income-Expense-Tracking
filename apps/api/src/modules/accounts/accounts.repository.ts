@@ -1,0 +1,29 @@
+import { and, asc, eq, isNull } from "drizzle-orm";
+import type { Db } from "@/db/client";
+import { accounts } from "@/db/schema";
+
+export type AccountValues = Pick<typeof accounts.$inferInsert, "bank" | "accountMasked" | "accountName">;
+
+const columns = {
+  id: accounts.id,
+  bank: accounts.bank,
+  accountMasked: accounts.accountMasked,
+  accountName: accounts.accountName,
+};
+
+export const createAccountsRepository = (db: Db) => {
+  const active = (userId: string, id?: string) =>
+    and(eq(accounts.userId, userId), isNull(accounts.deletedAt), id === undefined ? undefined : eq(accounts.id, id));
+  return {
+    list: (userId: string) =>
+      db.select(columns).from(accounts).where(active(userId)).orderBy(asc(accounts.createdAt), asc(accounts.id)),
+    create: (userId: string, values: AccountValues) =>
+      db.insert(accounts).values({ ...values, userId }).returning(columns).get(),
+    update: (userId: string, id: string, values: AccountValues) =>
+      db.update(accounts).set(values).where(active(userId, id)).returning(columns).get(),
+    remove: (userId: string, id: string) =>
+      db.update(accounts).set({ deletedAt: new Date() }).where(active(userId, id)).returning({ id: accounts.id }).get(),
+  };
+};
+
+export type AccountsRepository = ReturnType<typeof createAccountsRepository>;
