@@ -34,6 +34,13 @@ Follow these steps for every task, in order:
 6. **Finish.** Update `progress-tracker.md`. Merge into `dev`
    only after the user approves.
 
+### Backend Rules
+
+- Build a module in this order: repository, service, handler, router
+- One pull request into `dev` for each API module
+- Test through HTTP with a real temporary database, and always test
+  that a second user cannot read or change the data
+
 ### Frontend Rules
 
 - Use `impeccable` for all UI work: new pages, components,

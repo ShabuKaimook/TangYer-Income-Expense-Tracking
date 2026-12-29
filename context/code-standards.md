@@ -19,6 +19,36 @@
   writing them twice
 - Name money values with their unit, such as `amountSatang`
 
+## Functions
+
+- Write every function as a `const` arrow function, in the API and the
+  web app: helpers, hooks, components and the shadcn/ui files too
+- A helper that only one function needs is a `const` inside it
+- Repositories, services and handlers are a `create…` function. Each
+  action is a `const` inside it, and the last line returns them:
+
+```ts
+export const createAccountsService = (repo: AccountsRepository) => {
+  const list = (userId: string) => repo.list(userId);
+
+  const remove = async (userId: string, id: string) => {
+    const removed = await repo.remove(userId, id);
+    if (!removed) throw notFound("Account");
+  };
+
+  return { list, remove };
+};
+```
+
+## Environment Variables
+
+- Each app has one `src/env.ts` that reads, checks and exports `env`:
+  `apps/api/src/env.ts` and `apps/web/src/env.ts`
+- Nothing else uses `process.env` or `import.meta.env`
+- Add every new variable to that app's `.env.example`
+- Everyone can read `VITE_` variables in the browser. Never put a
+  secret in one.
+
 ## Elysia
 
 - Follow `router -> handler -> service -> repository`
@@ -42,7 +72,6 @@
   TanStack Router
 - Use `useInfiniteQuery` for the transaction list, 30 per page
 - Every page handles loading, empty and error states
-- Write each page as a `const`: `export const SummaryPage = () => …`
 - Each route file loads as its own chunk (`autoCodeSplitting`). Keep
   Recharts out of components that the Transactions page uses.
 - Use Motion for animation and Recharts for charts. Do not add
