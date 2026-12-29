@@ -49,6 +49,24 @@ export const categories = sqliteTable(
   (table) => [uniqueIndex("categories_user_kind_name").on(table.userId, table.kind, sql`lower(${table.name})`)],
 );
 
+/** One uploaded image. A slip in review has no transaction until the user confirms it. */
+export const slips = sqliteTable(
+  "slips",
+  {
+    id: id(),
+    userId: userId(),
+    imageKey: text().notNull(),
+    imageType: text().notNull(),
+    imageHash: text().notNull(),
+    status: text({ enum: ["needs_review", "done"] }).notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    uniqueIndex("slips_user_hash").on(table.userId, table.imageHash),
+    index("slips_user_status").on(table.userId, table.status, table.createdAt),
+  ],
+);
+
 export const transactions = sqliteTable(
   "transactions",
   {
@@ -65,10 +83,13 @@ export const transactions = sqliteTable(
     counterparty: text().notNull(),
     memo: text(),
     slipDate: time().notNull(),
+    /** null when there is no image. */
+    slipId: text().references(() => slips.id),
     createdAt: createdAt(),
     updatedAt: createdAt(),
   },
   (table) => [
+    uniqueIndex("transactions_slip").on(table.slipId),
     index("transactions_user_date").on(table.userId, table.slipDate, table.id),
     index("transactions_user_category_date").on(table.userId, table.categoryId, table.slipDate),
     check("transactions_amount", sql`${table.amountSatang} > 0 AND ${table.feeSatang} >= 0`),
