@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { NewTransactionPage } from "@/features/transaction-form/new-page";
 
-export const Route = createFileRoute("/_app/transactions/new")({ component: () => <ComingSoon title="เพิ่มรายการ" /> });
+export const Route = createFileRoute("/_app/transactions/new")({ component: NewTransactionPage });
