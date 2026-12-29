@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, inArray, lt, lte, or, type SQL, sql } from "drizzle-orm";
 import type { Db } from "@/db/client";
-import { accounts, categories, transactions } from "@/db/schema";
+import { accounts, categories, slips, transactions } from "@/db/schema";
 import { dayKey, dayOf, shiftDay, shiftMonth, startOfDay, startOfMonth } from "@/lib/date";
 
 export type TransactionType = "expense" | "income" | "transfer";
@@ -45,6 +45,7 @@ const columns = {
   name: transactions.counterparty,
   note: transactions.memo,
   slipDate: transactions.slipDate,
+  slipId: transactions.slipId,
   createdAt: transactions.createdAt,
 };
 
@@ -58,6 +59,9 @@ const toRow = ({ name, note, ...values }: TransactionValues) => ({ ...values, co
 
 export const createTransactionsRepository = (db: Db) => {
   const mine = (userId: string, id: string) => and(eq(transactions.userId, userId), eq(transactions.id, id));
+
+  const markDone = (userId: string, slipId: string) =>
+    db.update(slips).set({ status: "done" }).where(and(eq(slips.userId, userId), eq(slips.id, slipId)));
 
   const matches = (userId: string, { month, categoryIds, minSatang, maxSatang }: TransactionFilters) =>
     and(
@@ -114,9 +118,20 @@ export const createTransactionsRepository = (db: Db) => {
 
     find: (userId: string, id: string) => select(mine(userId, id)).get(),
 
-    create: async (userId: string, values: TransactionValues) => {
-      const { id } = await db.insert(transactions).values({ ...toRow(values), userId }).returning({ id: transactions.id }).get();
+    /** With a slip, that slip is done in the same step, so it is never left in review by a failure. */
+    create: async (userId: string, values: TransactionValues, slipId: string | null = null) => {
+      const id = crypto.randomUUID();
+      const insert = db.insert(transactions).values({ ...toRow(values), id, userId, slipId });
+      if (slipId === null) await insert;
+      else await db.batch([insert, markDone(userId, slipId)]);
       return id;
+    },
+
+    setSlip: async (userId: string, id: string, slipId: string) => {
+      await db.batch([
+        db.update(transactions).set({ slipId, updatedAt: new Date() }).where(mine(userId, id)),
+        markDone(userId, slipId),
+      ]);
     },
 
     update: async (userId: string, id: string, values: TransactionValues) => {
@@ -124,7 +139,7 @@ export const createTransactionsRepository = (db: Db) => {
     },
 
     remove: (userId: string, id: string) =>
-      db.delete(transactions).where(mine(userId, id)).returning({ id: transactions.id }).get(),
+      db.delete(transactions).where(mine(userId, id)).returning({ slipId: transactions.slipId }).get(),
   };
 };
 

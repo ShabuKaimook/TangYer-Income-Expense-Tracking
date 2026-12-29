@@ -2,6 +2,7 @@ import { Elysia } from "elysia";
 import type { Db } from "@/db/client";
 import { AppError, statusOf } from "@/lib/errors";
 import { createFakeAuth } from "@/lib/fake-auth";
+import type { ImageStorage } from "@/lib/image-storage";
 import { createAccountsHandler } from "@/modules/accounts/accounts.handler";
 import { createAccountsRepository } from "@/modules/accounts/accounts.repository";
 import { createAccountsRouter } from "@/modules/accounts/accounts.router";
@@ -18,6 +19,11 @@ import { createCategoriesHandler } from "@/modules/categories/categories.handler
 import { createCategoriesRepository } from "@/modules/categories/categories.repository";
 import { createCategoriesRouter } from "@/modules/categories/categories.router";
 import { createCategoriesService } from "@/modules/categories/categories.service";
+import { createSlipImages } from "@/modules/slips/slip-images.service";
+import { createSlipsHandler } from "@/modules/slips/slips.handler";
+import { createSlipsRepository } from "@/modules/slips/slips.repository";
+import { createSlipsRouter } from "@/modules/slips/slips.router";
+import { createSlipsService } from "@/modules/slips/slips.service";
 import { createTransactionsHandler } from "@/modules/transactions/transactions.handler";
 import { createTransactionsRepository } from "@/modules/transactions/transactions.repository";
 import { createTransactionsRouter } from "@/modules/transactions/transactions.router";
@@ -30,11 +36,19 @@ import { createUsersService } from "@/modules/users/users.service";
 const errorBody = (code: string, message: string) => ({ error: { code, message } });
 
 /** Builds every module: repository, then service, then handler, then router. */
-export const createApp = (db: Db) => {
+export const createApp = (db: Db, storage: ImageStorage) => {
   const users = createUsersService(createUsersRepository(db));
   const accounts = createAccountsService(createAccountsRepository(db));
   const categories = createCategoriesService(createCategoriesRepository(db));
-  const transactions = createTransactionsService({ transactions: createTransactionsRepository(db), accounts, categories });
+  const slipsRepository = createSlipsRepository(db);
+  const images = createSlipImages(slipsRepository, storage);
+  const transactions = createTransactionsService({
+    transactions: createTransactionsRepository(db),
+    accounts,
+    categories,
+    images,
+  });
+  const slips = createSlipsService({ slips: slipsRepository, images, transactions });
   const budgets = createBudgetsService({ budgets: createBudgetsRepository(db), categories });
   const analytics = createAnalyticsService(createAnalyticsRepository(db));
   const auth = createFakeAuth(users.exists);
@@ -55,7 +69,8 @@ export const createApp = (db: Db) => {
     .use(createCategoriesRouter(auth, createCategoriesHandler(categories)))
     .use(createTransactionsRouter(auth, createTransactionsHandler(transactions)))
     .use(createBudgetsRouter(auth, createBudgetsHandler(budgets)))
-    .use(createAnalyticsRouter(auth, createAnalyticsHandler(analytics)));
+    .use(createAnalyticsRouter(auth, createAnalyticsHandler(analytics)))
+    .use(createSlipsRouter(auth, createSlipsHandler(slips)));
 };
 
 export type App = ReturnType<typeof createApp>;
