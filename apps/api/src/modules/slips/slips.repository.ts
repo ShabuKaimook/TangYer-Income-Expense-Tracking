@@ -31,7 +31,7 @@ export const createSlipsRepository = ({ db, tables }: Database) => {
     (await db.$count(slips, and(eq(slips.userId, userId), eq(slips.imageHash, imageHash)))) > 0;
 
   const create = async (userId: string, values: SlipValues) => {
-    await db.insert(slips).values({ ...values, userId });
+    await db.insert(slips).values({ ...values, userId, createdAt: new Date() });
   };
 
   const remove = (userId: string, id: string) =>

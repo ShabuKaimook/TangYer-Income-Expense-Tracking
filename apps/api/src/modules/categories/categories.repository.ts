@@ -31,7 +31,7 @@ export const createCategoriesRepository = ({ db, tables }: Database) => {
     first(
       db
         .insert(categories)
-        .values({ ...values, userId })
+        .values({ ...values, userId, createdAt: new Date() })
         .returning(columns),
     );
 

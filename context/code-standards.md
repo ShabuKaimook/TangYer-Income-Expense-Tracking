@@ -120,6 +120,8 @@ export const createAccountsService = (repo: AccountsRepository) => {
   schema or a driver. Use `first()` for one row, `runAll` to save
   several things at once, and `dayOf` to group by day. Other raw SQL
   must work in both.
+- Send `createdAt: new Date()` with every new row. The default in
+  SQLite only counts whole seconds, which mixes up the order.
 - `bun run test` runs every API test on both databases
 - Never commit real slips or secrets to the repository
 

@@ -6,12 +6,11 @@ const id = () =>
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
-/** The app sends the time, because the database's own clock only counts seconds here. */
+/** This default only counts whole seconds, so repositories send `createdAt` themselves. */
 const createdAt = () =>
   time()
     .notNull()
-    .default(sql`(unixepoch() * 1000)`)
-    .$defaultFn(() => new Date());
+    .default(sql`(unixepoch() * 1000)`);
 
 export const users = sqliteTable("users", {
   id: id(),

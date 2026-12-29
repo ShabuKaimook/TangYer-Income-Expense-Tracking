@@ -36,7 +36,7 @@ export const createPayeesRepository = ({ db, tables }: Database) => {
 
   const create = async (userId: string, row: PayeeRow) => {
     const id = crypto.randomUUID();
-    await db.insert(payees).values({ ...row, id, userId });
+    await db.insert(payees).values({ ...row, id, userId, createdAt: new Date() });
     return id;
   };
 

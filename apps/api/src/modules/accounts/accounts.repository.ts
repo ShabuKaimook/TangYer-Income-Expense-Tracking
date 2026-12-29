@@ -26,7 +26,7 @@ export const createAccountsRepository = ({ db, tables }: Database) => {
     first(
       db
         .insert(accounts)
-        .values({ ...values, userId })
+        .values({ ...values, userId, createdAt: new Date() })
         .returning(columns),
     );
 

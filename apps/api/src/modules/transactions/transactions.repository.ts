@@ -125,8 +125,9 @@ export const createTransactionsRepository = ({ db, tables, runAll, dayOf }: Data
   /** With a slip, that slip is done in the same step, so it is never left in review by a failure. */
   const create = async (userId: string, values: TransactionValues, slipId: string | null = null) => {
     const id = crypto.randomUUID();
+    const now = new Date();
     await runAll((db) => [
-      db.insert(transactions).values({ ...toRow(values), id, userId, slipId }),
+      db.insert(transactions).values({ ...toRow(values), id, userId, slipId, createdAt: now, updatedAt: now }),
       ...(slipId === null ? [] : [markDone(db, userId, slipId)]),
     ]);
     return id;

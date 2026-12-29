@@ -18,11 +18,7 @@ const id = () =>
 const time = () => timestamp({ withTimezone: true, precision: 3 });
 /** Whole satang. A normal integer stops at about 21 million baht. */
 const satang = () => bigint({ mode: "number" });
-const createdAt = () =>
-  time()
-    .notNull()
-    .defaultNow()
-    .$defaultFn(() => new Date());
+const createdAt = () => time().notNull().defaultNow();
 
 export const users = pgTable("users", {
   id: id(),
