@@ -1,7 +1,10 @@
 import { sql } from "drizzle-orm";
 import { check, foreignKey, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
-const id = () => text().primaryKey().$defaultFn(() => crypto.randomUUID());
+const id = () =>
+  text()
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID());
 const time = () => integer({ mode: "timestamp_ms" });
 const createdAt = () =>
   time()
@@ -99,6 +102,8 @@ export const categoryBudgets = sqliteTable(
   },
   (table) => [
     primaryKey({ columns: [table.userId, table.month, table.categoryId] }),
-    foreignKey({ columns: [table.userId, table.month], foreignColumns: [budgets.userId, budgets.month] }).onDelete("cascade"),
+    foreignKey({ columns: [table.userId, table.month], foreignColumns: [budgets.userId, budgets.month] }).onDelete(
+      "cascade",
+    ),
   ],
 );

@@ -12,18 +12,30 @@ export const toValues = ({ slipDate, ...rest }: WithBody["body"]): TransactionVa
   return { ...rest, slipDate: date };
 };
 
-export const createTransactionsHandler = (transactions: TransactionsService) => ({
-  list: ({ userId, query }: WithUser & { query: typeof listQuery.static }) => {
+export const createTransactionsHandler = (transactions: TransactionsService) => {
+  const list = ({ userId, query }: WithUser & { query: typeof listQuery.static }) => {
     const { cursor, limit = 30, categoryIds, ...filters } = query;
-    return transactions.list(userId, { ...filters, categoryIds: categoryIds?.split(",").filter(Boolean) }, cursor, limit);
-  },
-  get: ({ userId, params }: WithId) => transactions.get(userId, params.id),
-  create: ({ userId, body }: WithUser & WithBody) => transactions.create(userId, toValues(body)),
-  update: ({ userId, params, body }: WithId & WithBody) => transactions.update(userId, params.id, toValues(body)),
-  remove: async ({ userId, params }: WithId) => {
+    return transactions.list(
+      userId,
+      { ...filters, categoryIds: categoryIds?.split(",").filter(Boolean) },
+      cursor,
+      limit,
+    );
+  };
+
+  const get = ({ userId, params }: WithId) => transactions.get(userId, params.id);
+
+  const create = ({ userId, body }: WithUser & WithBody) => transactions.create(userId, toValues(body));
+
+  const update = ({ userId, params, body }: WithId & WithBody) =>
+    transactions.update(userId, params.id, toValues(body));
+
+  const remove = async ({ userId, params }: WithId) => {
     await transactions.remove(userId, params.id);
     return new Response(null, { status: 204 });
-  },
-});
+  };
+
+  return { list, get, create, update, remove };
+};
 
 export type TransactionsHandler = ReturnType<typeof createTransactionsHandler>;

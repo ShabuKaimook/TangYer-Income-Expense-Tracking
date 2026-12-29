@@ -30,7 +30,11 @@ export const createApp = (db: Db) => {
   const users = createUsersService(createUsersRepository(db));
   const accounts = createAccountsService(createAccountsRepository(db));
   const categories = createCategoriesService(createCategoriesRepository(db));
-  const transactions = createTransactionsService({ transactions: createTransactionsRepository(db), accounts, categories });
+  const transactions = createTransactionsService({
+    transactions: createTransactionsRepository(db),
+    accounts,
+    categories,
+  });
   const budgets = createBudgetsService({ budgets: createBudgetsRepository(db), categories });
   const auth = createFakeAuth(users.exists);
 

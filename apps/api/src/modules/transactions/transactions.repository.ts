@@ -77,55 +77,62 @@ export const createTransactionsRepository = (db: Db) => {
       .leftJoin(accounts, eq(accounts.id, transactions.accountId))
       .where(where);
 
-  return {
-    /** Newest first. */
-    page: (userId: string, filters: TransactionFilters, after: Position | null, limit: number) =>
-      select(
+  /** Newest first. */
+  const page = (userId: string, filters: TransactionFilters, after: Position | null, limit: number) =>
+    select(
+      and(
+        matches(userId, filters),
+        after
+          ? or(
+              lt(transactions.slipDate, after.slipDate),
+              and(eq(transactions.slipDate, after.slipDate), lt(transactions.id, after.id)),
+            )
+          : undefined,
+      ),
+    )
+      .orderBy(desc(transactions.slipDate), desc(transactions.id))
+      .limit(limit);
+
+  const count = (userId: string, filters: TransactionFilters) => db.$count(transactions, matches(userId, filters));
+
+  /** Net of each whole day from one row's day to another's, both included. */
+  const dayNets = (userId: string, filters: TransactionFilters, from: Date, to: Date) => {
+    const day = dayOf(transactions.slipDate);
+    return db
+      .select({ day, netSatang: net })
+      .from(transactions)
+      .where(
         and(
           matches(userId, filters),
-          after
-            ? or(
-                lt(transactions.slipDate, after.slipDate),
-                and(eq(transactions.slipDate, after.slipDate), lt(transactions.id, after.id)),
-              )
-            : undefined,
+          gte(transactions.slipDate, startOfDay(dayKey(from))),
+          lt(transactions.slipDate, startOfDay(shiftDay(dayKey(to), 1))),
         ),
       )
-        .orderBy(desc(transactions.slipDate), desc(transactions.id))
-        .limit(limit),
-
-    count: (userId: string, filters: TransactionFilters) => db.$count(transactions, matches(userId, filters)),
-
-    /** Net of each whole day from one row's day to another's, both included. */
-    dayNets: (userId: string, filters: TransactionFilters, from: Date, to: Date) => {
-      const day = dayOf(transactions.slipDate);
-      return db
-        .select({ day, netSatang: net })
-        .from(transactions)
-        .where(
-          and(
-            matches(userId, filters),
-            gte(transactions.slipDate, startOfDay(dayKey(from))),
-            lt(transactions.slipDate, startOfDay(shiftDay(dayKey(to), 1))),
-          ),
-        )
-        .groupBy(day);
-    },
-
-    find: (userId: string, id: string) => select(mine(userId, id)).get(),
-
-    create: async (userId: string, values: TransactionValues) => {
-      const { id } = await db.insert(transactions).values({ ...toRow(values), userId }).returning({ id: transactions.id }).get();
-      return id;
-    },
-
-    update: async (userId: string, id: string, values: TransactionValues) => {
-      await db.update(transactions).set({ ...toRow(values), updatedAt: new Date() }).where(mine(userId, id));
-    },
-
-    remove: (userId: string, id: string) =>
-      db.delete(transactions).where(mine(userId, id)).returning({ id: transactions.id }).get(),
+      .groupBy(day);
   };
+
+  const find = (userId: string, id: string) => select(mine(userId, id)).get();
+
+  const create = async (userId: string, values: TransactionValues) => {
+    const { id } = await db
+      .insert(transactions)
+      .values({ ...toRow(values), userId })
+      .returning({ id: transactions.id })
+      .get();
+    return id;
+  };
+
+  const update = async (userId: string, id: string, values: TransactionValues) => {
+    await db
+      .update(transactions)
+      .set({ ...toRow(values), updatedAt: new Date() })
+      .where(mine(userId, id));
+  };
+
+  const remove = (userId: string, id: string) =>
+    db.delete(transactions).where(mine(userId, id)).returning({ id: transactions.id }).get();
+
+  return { page, count, dayNets, find, create, update, remove };
 };
 
 export type TransactionsRepository = ReturnType<typeof createTransactionsRepository>;
