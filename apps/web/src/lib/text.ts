@@ -213,7 +213,7 @@ export const text = {
     netOfMonth: (month: string) => `คงเหลือสุทธิ ${month}`,
     netOfLatest: (period: string) => `คงเหลือสุทธิ ${period}ล่าสุด`,
     dateRange: (from: string, to: string) => `${from} – ${to}`,
-    monthly: "รายเดือน",
+    chart: { "7d": "รายวัน", "1m": "รายสัปดาห์", "6m": "รายเดือน", "12m": "รายเดือน" },
     kind: "ประเภท",
     byCategory: "แยกตามหมวด เรียงจากมากไปน้อย",
     empty: "ไม่มีรายรับหรือรายจ่ายในช่วงนี้",

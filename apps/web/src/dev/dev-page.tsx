@@ -7,7 +7,7 @@ import { CategorySheet } from "@/components/shared/category-form";
 import { MonthPicker } from "@/components/shared/month-picker";
 import { ChoiceChips, FilterButton, MultiChips } from "@/components/shared/chips";
 import { MoneyInput } from "@/components/shared/money-input";
-import { MonthlyChart } from "@/components/shared/monthly-chart";
+import { IncomeExpenseChart } from "@/components/shared/income-expense-chart";
 import { OptionSelect } from "@/components/shared/option-select";
 import { Page, PageHeader } from "@/components/shared/page";
 import { SettingsRow } from "@/components/shared/settings-row";
@@ -514,16 +514,16 @@ function Chart() {
   return (
     <Section id="chart" note="กดเดือนเพื่อดูยอด">
       <Columns>
-        <Example name="<MonthlyChart months={6 เดือน} />">
+        <Example name="<IncomeExpenseChart bars={6 เดือน} />">
           <Card className="flex flex-col gap-3 p-4">
             <CardTitle>รายเดือน</CardTitle>
-            <MonthlyChart months={months.slice(-6)} selected={selected} onSelect={setSelected} />
+            <IncomeExpenseChart bars={months.slice(-6)} selected={selected} onSelect={setSelected} />
           </Card>
         </Example>
-        <Example name="<MonthlyChart months={12 เดือน} />">
+        <Example name="<IncomeExpenseChart bars={12 เดือน} />">
           <Card className="flex flex-col gap-3 p-4">
             <CardTitle>รายเดือน</CardTitle>
-            <MonthlyChart months={months} selected={selected} onSelect={setSelected} />
+            <IncomeExpenseChart bars={months} selected={selected} onSelect={setSelected} />
           </Card>
         </Example>
       </Columns>

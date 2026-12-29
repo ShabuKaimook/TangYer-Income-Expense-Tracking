@@ -1,4 +1,4 @@
-import type { MonthTotal } from "@/components/shared/monthly-chart";
+import type { ChartBar } from "@/components/shared/income-expense-chart";
 import type { Category } from "@/lib/categories";
 import type { Transaction } from "@/lib/transactions";
 
@@ -41,9 +41,10 @@ const labels = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค."
 const income = [25000, 25000, 27000, 25000, 25000, 26500, 25000, 28000, 25000, 25000, 27200, 28500];
 const expense = [17200, 16450, 18900, 21300, 17650, 16980, 18240, 19760, 17420, 20110, 18890, 18133];
 
-export const months: MonthTotal[] = labels.map((label, index) => ({
-  month: `2026-${String(index + 1).padStart(2, "0")}`,
+export const months: ChartBar[] = labels.map((label, index) => ({
+  key: `2026-${String(index + 1).padStart(2, "0")}`,
   label,
+  name: `${label} 2569`,
   incomeSatang: (income[index] ?? 0) * 100,
   expenseSatang: (expense[index] ?? 0) * 100,
 }));

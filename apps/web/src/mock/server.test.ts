@@ -55,3 +55,15 @@ test("months and inputs use Bangkok time", () => {
   const iso = fromDateInputs("2027-01-01", "00:30");
   expect([toDateInput(iso), toTimeInput(iso)]).toEqual(["2027-01-01", "00:30"]);
 });
+
+test("the bars add up to the period's totals", async () => {
+  const count = { "7d": [7], "1m": [4, 5], "6m": [6], "12m": [12] } as const;
+  for (const period of ["7d", "1m", "6m", "12m"] as const) {
+    const { bars, incomeSatang, expenseSatang } = await analytics.period(period);
+    expect(count[period] as readonly number[]).toContain(bars.length);
+    expect(bars.reduce((total, bar) => total + bar.incomeSatang, 0)).toBe(incomeSatang);
+    expect(bars.reduce((total, bar) => total + bar.expenseSatang, 0)).toBe(expenseSatang);
+  }
+  const [week, whole] = [await analytics.period("1m"), await analytics.month(month)];
+  expect(week.expenseSatang).toBe(whole.expenseSatang);
+});

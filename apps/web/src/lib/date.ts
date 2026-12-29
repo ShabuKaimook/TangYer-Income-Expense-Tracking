@@ -33,7 +33,7 @@ export const formatDayLabel = (iso: string, now: Date) => {
   if (key === dayKey(now)) return `${text.today} ${day}`;
   if (key === dayKey(new Date(now.getTime() - DAY_MS))) return `${text.yesterday} ${day}`;
   // Browsers disagree on Thai short weekdays, so the names are ours.
-  return `${text.weekdays[new Date(key).getUTCDay()]} ${day}`;
+  return `${formatWeekday(key)} ${day}`;
 };
 
 /** `2026-12`, for the month in Bangkok. */
@@ -61,3 +61,14 @@ export const formatMonthName = (month: string) => monthNameFormat.format(noon(mo
 export const toDateInput = (iso: string) => dayKey(new Date(iso));
 export const toTimeInput = (iso: string) => timeFormat.format(new Date(iso));
 export const fromDateInputs = (date: string, time: string) => `${date}T${time}:00+07:00`;
+
+/** Days 1-7, 8-14, 15-21, 22-28, and 29 to the end when the month is longer. */
+export const weeksOfMonth = (month: string) => {
+  const last = new Date(noon(shiftMonth(month, 1)).getTime() - 15 * DAY_MS).getUTCDate();
+  return [1, 8, 15, 22, 29]
+    .filter((from) => from <= last)
+    .map((from) => ({ from, to: Math.min(from + 6, last), key: `${month}-${String(from).padStart(2, "0")}` }));
+};
+
+/** `อ.` */
+export const formatWeekday = (day: string) => text.weekdays[new Date(day).getUTCDay()] ?? "";

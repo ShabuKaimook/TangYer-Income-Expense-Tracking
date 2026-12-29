@@ -31,6 +31,6 @@ export const periodDays = (period: Period, now: Date) => ({
   to: dayKey(now),
 });
 
-/** Keeps the chosen month while it is on the chart. Otherwise the newest one. `months` is oldest first. */
-export const visibleMonth = (months: readonly { month: string }[], chosen: string | null) =>
-  months.find(({ month }) => month === chosen)?.month ?? months.at(-1)?.month ?? null;
+/** Keeps the chosen bar while it is on the chart. Otherwise the newest one that has started. `bars` is oldest first. */
+export const visibleBar = (bars: readonly { key: string }[], chosen: string | null, now: Date) =>
+  (bars.find(({ key }) => key === chosen) ?? bars.findLast(({ key }) => key <= dayKey(now)))?.key ?? null;

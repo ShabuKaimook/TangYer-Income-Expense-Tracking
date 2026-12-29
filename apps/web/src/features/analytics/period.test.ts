@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { parseSummarySearch, periodDays, readSummarySearch, visibleMonth } from "@/features/analytics/period";
+import { parseSummarySearch, periodDays, readSummarySearch, visibleBar } from "@/features/analytics/period";
+import { weeksOfMonth } from "@/lib/date";
 
 test("the URL leaves out defaults and invalid values", () => {
   expect(parseSummarySearch({ period: "6m", type: "expense" })).toEqual({});
@@ -17,10 +18,18 @@ test("a period covers whole days in Bangkok", () => {
   expect(periodDays("12m", now)).toEqual({ from: "2026-02-01", to: "2027-01-01" });
 });
 
-test("the chosen month stays while the chart has it", () => {
-  const months = [{ month: "2026-11" }, { month: "2026-12" }];
-  expect(visibleMonth(months, null)).toBe("2026-12");
-  expect(visibleMonth(months, "2026-11")).toBe("2026-11");
-  expect(visibleMonth(months, "2026-01")).toBe("2026-12");
-  expect(visibleMonth([], "2026-01")).toBeNull();
+test("the chosen bar stays while the chart has it, and the newest one is not in the future", () => {
+  const now = new Date("2026-12-16T12:00:00+07:00");
+  const months = [{ key: "2026-11" }, { key: "2026-12" }];
+  expect(visibleBar(months, null, now)).toBe("2026-12");
+  expect(visibleBar(months, "2026-11", now)).toBe("2026-11");
+  expect(visibleBar(months, "2026-01", now)).toBe("2026-12");
+  expect(visibleBar(weeksOfMonth("2026-12"), "2026-11", now)).toBe("2026-12-15");
+  expect(visibleBar([], null, now)).toBeNull();
+});
+
+test("a month has 4 or 5 weeks", () => {
+  expect(weeksOfMonth("2027-02").map(({ from, to }) => [from, to])).toEqual([[1, 7], [8, 14], [15, 21], [22, 28]]);
+  expect(weeksOfMonth("2028-02").at(-1)).toEqual({ from: 29, to: 29, key: "2028-02-29" });
+  expect(weeksOfMonth("2026-12").at(-1)).toEqual({ from: 29, to: 31, key: "2026-12-29" });
 });

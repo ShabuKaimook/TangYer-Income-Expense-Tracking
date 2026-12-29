@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /** Same blocks as the loaded page. The list announces the loading. */
-export function SummarySkeleton({ showChart }: { showChart: boolean }) {
+export function SummarySkeleton() {
   return (
     <>
       <div className="flex flex-col gap-4">
@@ -14,14 +14,12 @@ export function SummarySkeleton({ showChart }: { showChart: boolean }) {
           <Skeleton className="mt-auto h-4" />
           <Skeleton className="mt-3 h-4" />
         </Card>
-        {showChart && (
-          <Card className="flex flex-col gap-3 p-4">
-            <Skeleton className="h-7 w-24" />
-            <Skeleton className="h-5 w-28" />
-            <Skeleton className="h-44" />
-            <Skeleton className="mt-3 h-5" />
-          </Card>
-        )}
+        <Card className="flex flex-col gap-3 p-4">
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="h-5 w-28" />
+          <Skeleton className="h-44" />
+          <Skeleton className="mt-3 h-5" />
+        </Card>
       </div>
       <div className="flex flex-col gap-4">
         <Card className="p-1">

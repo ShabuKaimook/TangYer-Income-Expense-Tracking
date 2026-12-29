@@ -37,9 +37,9 @@ export function ChoiceChips<Value extends string>({ label, options, value, onVal
           className={cn(chip, "relative flex-1 bg-card px-1 shadow-card data-[state=on]:text-primary-foreground")}
         >
           {option.value === value && (
-            <motion.span layoutId={pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary" />
+            <motion.span layoutId={pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary will-change-transform" />
           )}
-          <span className="relative z-20">{option.label}</span>
+          <span className="relative z-20 will-change-transform">{option.label}</span>
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>

@@ -7,7 +7,7 @@ import type { TransactionFilters, TransactionPage } from "@/features/transaction
 import type { User } from "@/features/user/types";
 import { slipImage } from "@/dev/sample-data";
 import { type Category, type CategoryKind, checkCategoryName } from "@/lib/categories";
-import { dayKey, formatMonthName, monthKey, recentMonths } from "@/lib/date";
+import { dayKey, formatDayLabel, formatMonth, formatMonthName, formatWeekday, monthKey, recentMonths, weeksOfMonth } from "@/lib/date";
 import type { Transaction, TransactionInput } from "@/lib/transactions";
 import { createData } from "@/mock/data";
 
@@ -160,27 +160,40 @@ const totalsOf = (items: Transaction[]) => {
 };
 
 const inMonth = (month: string) => data.transactions.filter(({ slipDate }) => monthKey(new Date(slipDate)) === month);
-const monthCounts = { "1m": 1, "6m": 6, "12m": 12 } as const;
+/** Both days included. */
+const onDays = (from: string, to: string) =>
+  data.transactions.filter(({ slipDate }) => {
+    const day = dayKey(new Date(slipDate));
+    return day >= from && day <= to;
+  });
+const monthCounts = { "6m": 6, "12m": 12 } as const;
 
 export const analytics = {
   month: (month: string) => answer("analytics.month", (): MonthTotals => ({ month, ...totalsOf(inMonth(month)) })),
   period: (period: Period) =>
     answer("analytics.period", (): PeriodTotals => {
       const now = new Date();
-      if (period === "7d") {
-        const first = dayKey(new Date(now.getTime() - 6 * 86_400_000));
-        const items = data.transactions.filter(({ slipDate }) => dayKey(new Date(slipDate)) >= first);
-        return { period, ...totalsOf(items), months: [] };
-      }
-      const months = recentMonths(now, monthCounts[period]).reverse();
-      return {
-        period,
-        ...totalsOf(months.flatMap(inMonth)),
-        months: months.map((month) => {
-          const items = inMonth(month);
-          return { month, label: formatMonthName(month), incomeSatang: sum(items, "income"), expenseSatang: sum(items, "expense") };
-        }),
-      };
+      const bar = (key: string, label: string, name: string, items: Transaction[]) => ({
+        items,
+        bar: { key, label, name, incomeSatang: sum(items, "income"), expenseSatang: sum(items, "expense") },
+      });
+      const groups =
+        period === "7d"
+          ? Array.from({ length: 7 }, (_, index) => {
+              const date = new Date(now.getTime() - (6 - index) * 86_400_000);
+              const key = dayKey(date);
+              return bar(key, formatWeekday(key), formatDayLabel(date.toISOString(), now), onDays(key, key));
+            })
+          : period === "1m"
+            ? weeksOfMonth(monthKey(now)).map(({ key, from, to }) => {
+                const month = monthKey(now);
+                const label = `${from}-${to}`;
+                return bar(key, label, `${label} ${formatMonthName(month)}`, onDays(key, `${month}-${to.toString().padStart(2, "0")}`));
+              })
+            : recentMonths(now, monthCounts[period])
+                .reverse()
+                .map((month) => bar(month, formatMonthName(month), formatMonth(month), inMonth(month)));
+      return { period, ...totalsOf(groups.flatMap(({ items }) => items)), bars: groups.map((group) => group.bar) };
     }),
 };
 

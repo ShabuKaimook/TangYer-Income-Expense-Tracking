@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChartColumn, TriangleAlert } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { ChoiceChips } from "@/components/shared/chips";
+import { OptionSelect } from "@/components/shared/option-select";
 import { Page, PageHeader } from "@/components/shared/page";
 import { StateMessage } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
@@ -65,7 +65,7 @@ type SummaryPageProps = { search: SummarySearch; onSearchChange: (search: Summar
 export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
   const { period, type } = readSummarySearch(search);
   const { totals, stale, failed, retrying, retry } = useLatestTotals(period);
-  const [chosenMonth, setChosenMonth] = useState<string | null>(null);
+  const [chosenBar, setChosenBar] = useState<string | null>(null);
   const change = (next: Partial<ReturnType<typeof readSummarySearch>>) =>
     onSearchChange(parseSummarySearch({ period, type, ...next }));
 
@@ -74,7 +74,7 @@ export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
     if (!totals) {
       return (
         <Columns>
-          <SummarySkeleton showChart={period === "6m" || period === "12m"} />
+          <SummarySkeleton />
         </Columns>
       );
     }
@@ -83,9 +83,9 @@ export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
       <Columns dimmed={stale}>
         <PeriodSummary
           totals={totals}
-          showChart={!empty && totals.months.length > 1}
-          chosenMonth={chosenMonth}
-          onChooseMonth={setChosenMonth}
+          showChart={!empty}
+          chosenBar={chosenBar}
+          onChooseBar={setChosenBar}
         />
         {empty ? (
           <EmptyPeriod />
@@ -98,15 +98,18 @@ export function SummaryPage({ search, onSearchChange }: SummaryPageProps) {
 
   return (
     <Page>
-      <PageHeader title={words.title} />
-      <div className="lg:max-w-md">
-        <ChoiceChips
-          label={words.period}
-          options={periodOptions}
-          value={period}
-          onValueChange={(next) => change({ period: next })}
-        />
-      </div>
+      <PageHeader
+        title={words.title}
+        action={
+          <OptionSelect
+            aria-label={words.period}
+            options={periodOptions}
+            value={period}
+            onValueChange={(next) => change({ period: next })}
+            className="w-32 shrink-0"
+          />
+        }
+      />
       {content()}
     </Page>
   );

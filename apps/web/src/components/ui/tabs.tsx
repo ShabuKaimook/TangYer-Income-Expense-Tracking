@@ -69,10 +69,11 @@ function TabsTrigger({ value, className, children, ...props }: ComponentProps<ty
       )}
       {...props}
     >
+      {/* The pill and the label always have their own layers. If Safari adds them only for the slide, the text jumps 1px. */}
       {tabs.value === value && (
-        <motion.span layoutId={tabs.pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary" />
+        <motion.span layoutId={tabs.pillId} transition={quick} className="absolute inset-0 z-10 rounded-xl bg-primary will-change-transform" />
       )}
-      <span className="relative z-20">{children}</span>
+      <span className="relative z-20 will-change-transform">{children}</span>
     </TabsPrimitive.Trigger>
   );
 }
