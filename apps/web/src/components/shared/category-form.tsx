@@ -27,6 +27,11 @@ const t = text.categoryForm;
 const pick =
   "flex h-11 items-center justify-center rounded-xl transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
+const looks = {
+  expense: { icon: "bag", color: "blue" },
+  income: { icon: "cash", color: "green" },
+} as const satisfies Record<CategoryKind, Pick<CategoryValues, "icon" | "color">>;
+
 type CategoryFormProps = {
   id: string;
   initial: CategoryValues;
@@ -44,6 +49,13 @@ function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormPr
   const set = (change: Partial<CategoryValues>) => setValues((current) => ({ ...current, ...change }));
   const error = checkCategoryName(values.name, values.kind, existing, ownId);
 
+  /** Follows the new type's look, unless the person already chose their own. */
+  const setKind = (kind: CategoryKind) => {
+    const { icon, color } = looks[values.kind];
+    const untouched = !ownId && values.icon === icon && values.color === color;
+    set({ kind, ...(untouched && looks[kind]) });
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setTried(true);
@@ -52,7 +64,7 @@ function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormPr
 
   return (
     <form id={id} onSubmit={submit} noValidate className="flex flex-col gap-5">
-      <Tabs value={values.kind} onValueChange={(kind) => set({ kind: kind as CategoryKind })}>
+      <Tabs value={values.kind} onValueChange={(kind) => setKind(kind as CategoryKind)}>
         <TabsList aria-label={t.kind} className="bg-secondary shadow-none">
           <TabsTrigger value="expense">{text.expense}</TabsTrigger>
           <TabsTrigger value="income">{text.income}</TabsTrigger>
@@ -131,8 +143,7 @@ function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormPr
 const blank = (kind: CategoryKind): CategoryValues => ({
   kind,
   name: "",
-  icon: kind === "expense" ? "bag" : "cash",
-  color: kind === "expense" ? "blue" : "green",
+  ...looks[kind],
 });
 
 type CategorySheetProps = {
@@ -144,11 +155,13 @@ type CategorySheetProps = {
   category?: Category;
   existing: readonly Category[];
   saving?: boolean;
+  /** Why saving failed. The form keeps what the person typed. */
+  error?: string;
   onSave: (values: CategoryValues) => void;
 };
 
 /** Create or edit a category. The form starts fresh each time it opens. */
-export function CategorySheet({ open, onOpenChange, kind, category, existing, saving, onSave }: CategorySheetProps) {
+export function CategorySheet({ open, onOpenChange, kind, category, existing, saving, error, onSave }: CategorySheetProps) {
   const formId = useId();
   return (
     <Sheet
@@ -168,6 +181,15 @@ export function CategorySheet({ open, onOpenChange, kind, category, existing, sa
         existing={existing}
         onSubmit={onSave}
       />
+      {error && (
+        <p
+          role="alert"
+          ref={(node) => node?.scrollIntoView({ block: "nearest" })}
+          className="mt-5 rounded-xl bg-destructive-soft px-4 py-3 text-destructive"
+        >
+          {error}
+        </p>
+      )}
     </Sheet>
   );
 }

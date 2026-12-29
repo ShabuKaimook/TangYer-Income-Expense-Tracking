@@ -63,7 +63,7 @@ export function CategoryRow({ category, amountSatang, compare }: CategoryRowProp
             tone={over ? "over" : "income"}
             label={`${category.name} ${detail}`}
           />
-          <span className={cn("shrink-0 text-sm", over ? "text-destructive" : "text-muted-foreground")}>{detail}</span>
+          <span className={cn("shrink-0 text-sm", "totalSatang" in compare && "w-10 text-right", over ? "text-destructive" : "text-muted-foreground")}>{detail}</span>
         </div>
       </div>
     </div>

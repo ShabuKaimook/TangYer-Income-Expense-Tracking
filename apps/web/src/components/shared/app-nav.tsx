@@ -18,7 +18,7 @@ function BottomLink({ to, label, icon: Icon }: (typeof links)[number]) {
   return (
     <Link
       to={to}
-      activeOptions={{ exact: to === "/" }}
+      activeOptions={{ exact: to === "/", includeSearch: false }}
       className={`flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium text-muted-foreground transition-colors aria-[current=page]:text-primary ${focus}`}
     >
       <Icon className="size-6" aria-hidden />
@@ -58,7 +58,7 @@ export function SideNav({ onAdd }: NavProps) {
         <Link
           key={to}
           to={to}
-          activeOptions={{ exact: to === "/" }}
+          activeOptions={{ exact: to === "/", includeSearch: false }}
           className={`flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-secondary aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground ${focus}`}
         >
           <Icon className="size-5" aria-hidden />
