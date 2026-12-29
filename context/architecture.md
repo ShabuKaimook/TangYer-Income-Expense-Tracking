@@ -1,0 +1,201 @@
+# Architecture Context
+
+## Stack
+
+| Layer         | Technology                       | Role                                        |
+| ------------- | -------------------------------- | ------------------------------------------- |
+| Runtime       | Bun + TypeScript                 | Runs the API and tooling                    |
+| API           | Elysia                           | REST API, also serves the built web app     |
+| Web           | React (Vite)                     | Web app                                     |
+| Routing       | TanStack Router                  | Web routes                                  |
+| Server state  | TanStack Query                   | Fetching, caching and mutations             |
+| UI            | Tailwind CSS + shadcn/ui (Radix) | Styling and components                      |
+| Charts        | Recharts                         | Monthly income and expense chart            |
+| Animation     | Motion                           | Small interface animations                  |
+| Auth          | Email + password, scoped tokens  | Web sessions, Shortcut and widget access    |
+| Database      | Turso (libSQL) + Drizzle ORM     | All structured data                         |
+| Image storage | Cloudflare R2 or similar         | Private slip images                         |
+| Slip reading  | Vision model, structured JSON    | Detects bank and extracts slip details      |
+| Upload        | iOS Shortcuts                    | Sends slip images to the API                |
+| Widgets       | Scriptable (JavaScript)          | iPhone/iPad Home Screen widgets             |
+
+There is one deploy: Elysia serves the built React files.
+
+## System Boundaries
+
+- `apps/api/src/modules/`: one folder per domain (`auth`,
+  `slips`, `transactions`, `accounts`, `categories`, `budgets`,
+  `analytics`, `widgets`), each with its own router, handler,
+  service and repository
+- `apps/api/src/lib/`: AI client, image storage, date and money
+  helpers. No business rules.
+- `apps/api/src/db/`: Drizzle schema and migrations
+- `apps/web/src/routes/`: pages and route definitions
+- `apps/web/src/features/`: UI and queries for each domain
+- `apps/web/src/lib/`: API client and shared helpers
+- `scriptable/`: widget scripts. They only display API data and
+  do not calculate totals.
+
+Request flow: `router -> handler -> service -> repository`
+
+## Slip Pipeline
+
+```text
+POST /api/slips
+  -> check token
+  -> hash image, stop if this user already uploaded it
+  -> save image to storage, create slip (processing)
+  -> AI reads image and returns JSON
+  -> validate and normalize
+  -> decide type (income / expense / transfer)
+  -> check slip_ref for duplicates
+  -> save transaction, or mark slip needs_review
+```
+
+### AI Output
+
+```json
+{
+  "bank": "KBANK",
+  "amount": "70.00",
+  "fee": "0.00",
+  "sender": { "name": "...", "bank": "KBANK", "account_masked": "xxx-x-x1234-x" },
+  "receiver": { "name": "...", "bank": "SCB", "account_masked": "xxx-x-x5678-x" },
+  "slip_date": "2026-12-27T08:15:00+07:00",
+  "slip_ref": "...",
+  "memo": null,
+  "category": "food",
+  "confidence": 0.94
+}
+```
+
+Anything not visible on the slip is `null`. The AI must not
+guess.
+
+### Transaction Type
+
+Compare sender and receiver with the user's saved `accounts`.
+
+| Sender is mine | Receiver is mine | Result         |
+| -------------- | ---------------- | -------------- |
+| Yes            | No               | `expense`      |
+| No             | Yes              | `income`       |
+| Yes            | Yes              | `transfer`     |
+| No             | No               | `needs_review` |
+
+### Slip Status
+
+- `processing`: image saved, AI not finished
+- `done`: transaction created
+- `needs_review`: low confidence, missing amount or date, or
+  unclear type. No transaction exists until the user confirms.
+- `failed`: AI or validation error. The image is kept so the
+  slip can be retried.
+
+## Storage Model
+
+- **Database (Turso)**: users, tokens, accounts, categories,
+  slip records and AI results, transactions, budgets
+- **Object storage (private bucket)**: original slip images.
+  The database stores only `image_key` and `image_hash`.
+- **Keychain (iPhone, through Scriptable)**: the widget token
+
+### Tables
+
+- **users**: `id`, `name`, `email` (unique), `password_hash`,
+  `created_at`
+- **api_tokens**: `id`, `user_id`, `name`, `token_hash`,
+  `scope`, `last_used_at`, `revoked_at`
+- **accounts**: `id`, `user_id`, `bank`, `account_masked`,
+  `account_name`
+- **categories**: `id`, `user_id` (null = default), `name`,
+  `kind` (income / expense), `icon`
+- **slips**: `id`, `user_id`, `image_key`, `image_hash`,
+  `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
+- **transactions**: `id`, `user_id`, `type`, `amount_satang`,
+  `fee_satang`, `category_id`, `counterparty`, `memo`,
+  `slip_date`, `slip_id` (null = manual), `slip_ref`,
+  `created_at`, `updated_at`
+- **budgets**: `user_id`, `month` (`YYYY-MM`), `amount_satang`
+
+### Constraints and Indexes
+
+- Unique `(user_id, slip_ref)` on transactions. Two family
+  members can log the same slip, but one user cannot log it
+  twice.
+- Unique `(user_id, image_hash)` on slips
+- Unique `(user_id, month)` on budgets
+- Index `(user_id, slip_date, id)` on transactions
+- Index `(user_id, category_id, slip_date)` on transactions
+
+## API
+
+| Method                   | Path                                    | Purpose                              |
+| ------------------------ | --------------------------------------- | ------------------------------------ |
+| POST                     | `/api/auth/login`, `/api/auth/logout`   | Web session                          |
+| GET, POST, DELETE        | `/api/tokens`                           | Shortcut and widget tokens           |
+| POST                     | `/api/slips`                            | Upload an image                      |
+| GET                      | `/api/slips?status=needs_review`        | Review queue                         |
+| GET                      | `/api/slips/:id/image`                  | Slip image, owner only               |
+| POST                     | `/api/slips/:id/confirm`                | Fix fields and create a transaction  |
+| POST                     | `/api/slips/:id/retry`                  | Run AI again                         |
+| GET, POST                | `/api/transactions`                     | List with filters, manual add        |
+| GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
+| GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
+| GET, POST, PATCH, DELETE | `/api/categories`                       | Categories                           |
+| GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
+| GET                      | `/api/analytics?months=1` (or 6, 12)    | Totals by month and category         |
+| GET                      | `/api/widgets/month`                    | This month widget                    |
+| GET                      | `/api/widgets/safe-to-spend`            | Safe to spend widget (proposed)      |
+
+### Transaction List
+
+`GET /api/transactions` accepts `month`, `category_ids`, `min`,
+`max`, `limit` (default 30) and `cursor`. It returns `items`,
+`next_cursor` and the total number of matches.
+
+- Newest first, ordered by `slip_date` then `id`
+- Uses a cursor, not page numbers, so new slips do not cause
+  repeated or skipped rows while scrolling
+- `min` and `max` compare the amount without its sign
+
+## Calculation Rules
+
+- Net = income - expense
+- Transfers never count as income or expense
+- Fees the user paid count as expense, including fees on
+  transfers
+- Slips in `needs_review` are not counted
+- Safe to spend today = `max(0, budget - spent) / days left in
+  the month, including today`
+
+## Auth and Access Model
+
+- Users sign in to the web app with email and password
+- The iOS Shortcut uses an upload-only token
+- Widgets use a read-only token
+- Each user has their own tokens and can revoke them one by one
+- Every slip, transaction, account, budget and token has exactly
+  one owner
+- Only the owner can read or change their data. There is no
+  sharing and no admin view.
+- Default categories (`user_id` = null) are readable by everyone
+  and editable by no one
+
+## Invariants
+
+1. Every query on user data filters by a `user_id` taken from
+   the session or token, never from the request body or URL
+2. Money is stored and calculated as integer satang, never as
+   floats
+3. A slip with an uncertain amount, date or type never creates a
+   transaction without user confirmation
+4. The slip image is saved before the AI runs, so a failed read
+   can always be retried
+5. Slip images are never public and never stored in the database
+6. Dates are stored in Gregorian years (2569 or 69 becomes
+   2026), and days and months are grouped in `Asia/Bangkok`
+7. Passwords and tokens are stored only as hashes. A new token
+   is shown once.
+8. Totals are calculated in the API, never separately in the web
+   app or widgets

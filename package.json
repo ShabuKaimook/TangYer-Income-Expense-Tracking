@@ -1,0 +1,11 @@
+{
+  "name": "slip-tracker",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "test": "bun run --cwd apps/web test",
+    "typecheck": "bun run --cwd apps/web typecheck"
+  }
+}

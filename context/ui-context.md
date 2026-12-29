@@ -1,0 +1,255 @@
+# UI Context
+
+## Theme
+
+Light mode only for v1. The look is soft, rounded and friendly: a
+mint band behind the page title, borderless white cards with a
+light shadow, a calm green for actions and orange as the second
+color. Numbers are the most important thing on every screen, so
+they are the largest and clearest text.
+
+Style reference (for the mood only, do not copy its screens or
+assets): https://dribbble.com/shots/19771541-Jobie-Job-Finder-App
+
+Designed for phones first, then adapted for desktop.
+
+## Colors
+
+All components must use these tokens. No hardcoded hex values.
+
+| Role                     | CSS Variable           | Value     |
+| ------------------------ | ---------------------- | --------- |
+| Page background          | `--bg-base`            | `#F7FAF9` |
+| Mint band behind header  | `--bg-header`          | `#E1F0E6` |
+| Surface                  | `--bg-surface`         | `#FFFFFF` |
+| Unselected option        | `--bg-option`          | `#EDF4EF` |
+| Bar track, dividers      | `--bg-track`           | `#E9EFEB` |
+| Primary text             | `--text-primary`       | `#17241C` |
+| Muted text               | `--text-muted`         | `#5B665F` |
+| Text on green            | `--text-on-accent`     | `#FFFFFF` |
+| Primary green            | `--accent-primary`     | `#2E8552` |
+| Primary green, pressed   | `--accent-hover`       | `#237144` |
+| Fresh green, bars only   | `--accent-fresh`       | `#34A45E` |
+| Orange, expense bars     | `--accent-orange`      | `#E36A23` |
+| Income bar on summary    | `--hero-income`        | `#C9F5CF` |
+| Expense bar on summary   | `--hero-expense`       | `#FFB98F` |
+| Bar track on summary     | `--hero-track`         | `#1A5B36` |
+| Over-budget bar, summary | `--hero-error`         | `#FFDAD4` |
+| Input border             | `--border-strong`      | `#7F8B84` |
+| Error                    | `--state-error`        | `#C52C2A` |
+| Error background         | `--state-error-soft`   | `#FFEBEA` |
+| Success                  | `--state-success`      | `#2E8552` |
+| Warning                  | `--state-warning`      | `#964009` |
+| Warning background       | `--state-warning-soft` | `#FFE9D9` |
+
+Text needs at least 4.5:1 contrast. Icons, bars and input borders
+need at least 3:1. Check any new pair before adding it.
+
+### One Job per Color
+
+- **Green** (`--accent-primary`): the summary card, buttons,
+  income text, and whatever is selected (filled green with white
+  text). In the bottom bar, only the active icon and label turn
+  green.
+- **Fresh green** (`--accent-fresh`): progress and chart bars only.
+  It is too light for white text.
+- **Orange**: expenses in charts, and slips waiting for review
+- **Mint**: only the band behind the page header
+- **Category colors**: only on the category icon tile
+- Red is only for over budget, errors and delete
+- Do not use a darker green for large areas
+
+### Category Colors
+
+Token names: `--cat-<name>-bg` and `--cat-<name>-icon`. A category
+keeps the same color on every page.
+
+| Category             | Tile      | Icon      |
+| -------------------- | --------- | --------- |
+| Food                 | `#FFE8D6` | `#934F00` |
+| Transport            | `#DAF0FF` | `#0F68A2` |
+| Shopping             | `#FFE4F0` | `#94436D` |
+| Home and bills       | `#E7EBFF` | `#545AA6` |
+| Entertainment        | `#F6E6FE` | `#7C4C92` |
+| Health               | `#D3F4F6` | `#007176` |
+| Salary               | `#DEF4E0` | `#2A7538` |
+| Extra income         | `#E9F1D7` | `#586D03` |
+| Transfer             | `#E8ECE9` | `#5A635B` |
+
+### What Colors Mean
+
+| Meaning                                | Color                     | Also shown by |
+| -------------------------------------- | ------------------------- | ------------- |
+| Main action                            | `--accent-primary`        | Shape, label  |
+| Selected tab, period or filter         | `--accent-primary`        | Shape, label  |
+| Income                                 | `--accent-primary`        | `+` sign      |
+| Expense                                | `--text-primary`          | `-` sign      |
+| Transfer                               | `--text-muted`            | Transfer icon |
+| Needs review                           | Warning tokens            | Label         |
+| Over budget, negative net, failed slip | `--state-error`           | Label or sign |
+| Delete                                 | `--state-error`           | Label         |
+
+- Expenses are not red. Most rows are expenses, and red is kept
+  for real problems.
+- Never use color alone to show meaning
+- Use one filled green button per screen at most, not counting
+  the center `+` button
+
+## Typography
+
+| Role      | Font                | Variable      |
+| --------- | ------------------- | ------------- |
+| UI text   | Prompt              | `--font-sans` |
+| Code/mono | System monospace    | `--font-mono` |
+
+- Self-host the font with `@fontsource/prompt`. Load
+  the Thai and Latin subsets in weights 400, 500 and 600.
+
+| Use                   | Size | Weight |
+| --------------------- | ---- | ------ |
+| Main amount           | 32px | 600    |
+| Page title            | 22px | 600    |
+| Card title            | 17px | 600    |
+| Body, inputs, rows    | 16px | 400    |
+| Labels, dates, badges | 13px | 500    |
+
+- Nothing smaller than 13px, except tab bar labels at 12px
+- Inputs are at least 16px, so iPhone does not zoom in on focus
+- Line height is at least 1.5 for body text, so Thai vowels and
+  tone marks are not cut off
+
+### Numbers and Dates
+
+- Amounts: `฿19,403`. Show satang only when it is not zero, such
+  as `฿70.50`.
+- Put the sign before the currency: `+฿6,612`, `-฿70`
+- Align amounts to the right in lists
+- Dates show Buddhist years in Thai, such as `27 ธ.ค. 2569`.
+  Stored data stays Gregorian.
+
+## Border Radius
+
+| Context           | Class          |
+| ----------------- | -------------- |
+| Inline / small UI | `rounded-lg`   |
+| Buttons, inputs   | `rounded-xl`   |
+| Cards / panels    | `rounded-[18px]` |
+| Modals / overlays | `rounded-3xl`  |
+| Badges, `+` button | `rounded-full` |
+
+## Component Library
+
+- **Components**: shadcn/ui on Radix, with Tailwind CSS and the
+  tokens above. They live in `apps/web/src/components/ui/`. Use
+  the CLI to add new components rather than writing from scratch.
+- **Charts**: Recharts, through the shadcn/ui chart component
+- **Animation**: Motion (`motion/react`)
+
+## Pages
+
+Reference design (visual source for these pages and widgets):
+https://claude.ai/artifact/2FpgWmhHmr1oT9SzvhPATT
+
+The bottom bar has three tabs, Transactions, Categories and
+Settings, with a round `+` button beside them.
+
+### 1. Transactions
+
+- Opens on the current month with the green summary card: net,
+  income and expense
+- Loads 30 transactions first, then 30 more near the end of the
+  list (infinite scroll)
+- Rows are grouped by day. Each row shows the date (in the day
+  header), category icon, name, note and amount.
+- The `v` button expands the row: full date, category, bank, note,
+  logged date and slip image. Tap the image to enlarge it. Only
+  one row is open at a time.
+- The `...` button opens a menu: Edit and Delete. Delete always
+  asks for confirmation.
+- Filter buttons: month, category (more than one) and amount
+  (minimum and maximum). Each opens a bottom sheet with a button
+  that shows how many results match.
+- A "needs review" badge shows how many slips are waiting
+
+### 2. Edit
+
+- Type (expense, income, transfer), amount, name, category, slip
+  date, time, own account and note, with the slip image beside the
+  amount
+- Transfers have no category
+- The same form is used to add a transaction by hand and to
+  confirm a slip that needs review
+
+### 3. Categories
+
+- Tabs: Expense and Income
+- Period: 1, 6 or 12 months
+- 1 month, Expense tab: the budget card (left, spent, budget and an
+  edit button) above the category list
+- Income tab: total income instead of the budget card
+- 6 and 12 months: total, monthly average and a Recharts bar chart
+  of income and expense by month. Tap a month to see its amounts.
+- Categories are sorted from highest, each with its amount, share
+  and bar. Tapping one opens Transactions with that filter.
+
+### 4. Settings
+
+- **Money**: my bank accounts, manage categories
+- **iPhone**: Shortcut connection and widget connection, each with
+  its token and last use
+- **Account**: email and password, sign out
+
+## Widgets
+
+Both are medium size, built with Scriptable.
+
+1. **This month**: net, income, expense, 3 latest transactions and
+   the budget bar
+2. **Safe to spend today**: the daily amount, budget left, days
+   left and the top 3 spending categories
+
+## Layout Patterns
+
+- **Phone**: one column with 16px side padding and a fixed bottom
+  bar
+- **`+` button**: opens a bottom sheet with "Upload slip" and
+  "Add manually"
+- **Desktop (1024px and wider)**: left sidebar instead of the
+  bottom bar, and content up to 1120px wide
+- **Filters, forms and confirmations**: bottom sheet on phones,
+  popover or centered modal on desktop
+- Cards have no border and a light shadow:
+  `0 6px 20px rgba(24, 72, 46, 0.07)`. Menus use a stronger one.
+- The bottom bar is flat white and the full width of the screen.
+  The `+` button floats over its top edge.
+- Touch targets are at least 44px
+- Leave room for the iPhone notch and home bar
+- Loading uses skeletons. Empty pages say what to do next.
+
+### Charts
+
+- Income vs expense per month: paired bars, `--accent-fresh`
+  for income and `--accent-orange` for expense, with a legend
+- Categories: horizontal bars in one green, sorted from highest,
+  with the amount on each bar. No pie charts.
+
+### Motion
+
+- Use Motion for: expanding a row, opening sheets and menus, the
+  active tab moving, a deleted row closing, and the budget bar
+  filling
+- 150-250ms, ease-out. No bouncing, and nothing that delays a tap.
+- Rows added by infinite scroll appear without animation
+- Turn movement off when the user has Reduce Motion on
+
+## Language
+
+Thai is the default app language (assumed, not confirmed). Keep
+all UI text in one place so another language can be added later.
+
+## Icons
+
+Lucide React. Stroke-based icons only. Sizes: `h-4 w-4` for
+inline, `h-5 w-5` for buttons and categories, `h-6 w-6` for the
+tab bar. Icon-only buttons need an `aria-label`. No emoji as
+icons.
