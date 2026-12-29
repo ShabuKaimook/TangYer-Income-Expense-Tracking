@@ -1,4 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { EditTransactionPage } from "@/features/transaction-form/edit-page";
 
-export const Route = createFileRoute("/_app/transactions/$id")({ component: () => <ComingSoon title="แก้ไขรายการ" /> });
+export const Route = createFileRoute("/_app/transactions/$id")({ component: EditRoute });
+
+function EditRoute() {
+  const { id } = Route.useParams();
+  return <EditTransactionPage key={id} id={id} />;
+}
