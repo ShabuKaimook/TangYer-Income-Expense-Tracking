@@ -6,7 +6,15 @@ const { call, upload, readImage, imageFolder } = await createTestApp();
 const food = (await call("GET", "/categories")).body[0].id as string;
 const HEADER = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const png = (content: string) => new Blob([new Uint8Array(HEADER), content], { type: "image/png" });
-const values = { type: "expense", amountSatang: 5500, categoryId: food, accountId: null, name: "ร้านอาหาร", note: null, slipDate: "2026-11-10T12:00:00+07:00" };
+const values = {
+  type: "expense",
+  amountSatang: 5500,
+  categoryId: food,
+  accountId: null,
+  name: "ร้านอาหาร",
+  note: null,
+  slipDate: "2026-11-10T12:00:00+07:00",
+};
 const toReview = async (userId?: string) => (await call("GET", "/slips?status=needs_review", undefined, userId)).body;
 const files = () => readdirSync(`${imageFolder}/${ME}`);
 
@@ -31,7 +39,9 @@ test("an uploaded slip waits for review and counts only after it is confirmed", 
 test("confirming twice at once makes one transaction", async () => {
   const { slipId } = (await upload("POST", "/slips", png("twice"))).body;
   const before = (await call("GET", "/transactions")).body.total;
-  const statuses = await Promise.all([1, 2].map(async () => (await call("POST", `/slips/${slipId}/confirm`, values)).status));
+  const statuses = await Promise.all(
+    [1, 2].map(async () => (await call("POST", `/slips/${slipId}/confirm`, values)).status),
+  );
   expect(statuses.sort()).toEqual([200, 409]);
   expect((await call("GET", "/transactions")).body.total).toBe(before + 1);
 });
@@ -39,7 +49,10 @@ test("confirming twice at once makes one transaction", async () => {
 test("blocks the same image for one user, but not for another", async () => {
   expect((await upload("POST", "/slips", png("same"))).status).toBe(200);
   const count = files().length;
-  expect(await upload("POST", "/slips", png("same"))).toMatchObject({ status: 409, body: { error: { code: "conflict" } } });
+  expect(await upload("POST", "/slips", png("same"))).toMatchObject({
+    status: 409,
+    body: { error: { code: "conflict" } },
+  });
   expect(files()).toHaveLength(count);
   expect((await upload("POST", "/slips", png("same"), OTHER)).status).toBe(200);
 });

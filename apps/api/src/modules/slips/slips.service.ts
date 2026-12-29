@@ -16,20 +16,26 @@ type Needs = {
   transactions: Pick<TransactionsService, "create">;
 };
 
-export const createSlipsService = ({ slips, images, transactions }: Needs) => ({
-  listToReview: async (userId: string) => (await slips.listToReview(userId)).map((slip) => ({ ...slip, ...unread })),
-  upload: async (userId: string, image: Blob) => ({
+export const createSlipsService = ({ slips, images, transactions }: Needs) => {
+  const listToReview = async (userId: string) =>
+    (await slips.listToReview(userId)).map((slip) => ({ ...slip, ...unread }));
+
+  const upload = async (userId: string, image: Blob) => ({
     status: "needs_review" as const,
     slipId: await images.add(userId, image),
-  }),
-  readImage: images.read,
+  });
+
+  const readImage = images.read;
+
   /** The user's values become a transaction. Until then the slip counts nowhere. */
-  confirm: async (userId: string, id: string, values: TransactionValues) => {
+  const confirm = async (userId: string, id: string, values: TransactionValues) => {
     const slip = await slips.find(userId, id);
     if (!slip) throw notFound("Slip");
     if (slip.status !== "needs_review") throw new AppError("conflict", "This slip was already confirmed");
     return transactions.create(userId, values, id);
-  },
-});
+  };
+
+  return { listToReview, upload, readImage, confirm };
+};
 
 export type SlipsService = ReturnType<typeof createSlipsService>;

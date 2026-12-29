@@ -1,6 +1,6 @@
 import { createApp } from "@/app";
 import { createDb } from "@/db/client";
-import { env } from "@/lib/env";
+import { env } from "@/env";
 import { createDiskStorage } from "@/lib/image-storage";
 
 createApp(createDb(env.databaseUrl, env.databaseAuthToken), createDiskStorage(env.imageDir)).listen(env.port);

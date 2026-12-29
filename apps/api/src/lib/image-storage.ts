@@ -9,15 +9,19 @@ export type ImageStorage = {
   remove: (key: string) => Promise<void>;
 };
 
-export const createDiskStorage = (folder: string): ImageStorage => ({
-  put: async (key, bytes) => {
+export const createDiskStorage = (folder: string): ImageStorage => {
+  const put = async (key: string, bytes: Uint8Array) => {
     const path = join(folder, key);
     await mkdir(dirname(path), { recursive: true });
     await Bun.write(path, bytes);
-  },
-  get: async (key) => {
+  };
+
+  const get = async (key: string) => {
     const file = Bun.file(join(folder, key));
     return (await file.exists()) ? file.bytes() : null;
-  },
-  remove: (key) => rm(join(folder, key), { force: true }),
-});
+  };
+
+  const remove = (key: string) => rm(join(folder, key), { force: true });
+
+  return { put, get, remove };
+};

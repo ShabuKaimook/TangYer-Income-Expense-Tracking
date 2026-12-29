@@ -14,22 +14,28 @@ const clean = (values: AccountValues): AccountValues => {
   return { bank, accountMasked, accountName };
 };
 
-export const createAccountsService = (accounts: AccountsRepository) => ({
-  list: accounts.list,
-  create: (userId: string, values: AccountValues) => accounts.create(userId, clean(values)),
-  update: async (userId: string, id: string, values: AccountValues) => {
-    const account = await accounts.update(userId, id, clean(values));
+export const createAccountsService = (repo: AccountsRepository) => {
+  const list = repo.list;
+
+  const create = (userId: string, values: AccountValues) => repo.create(userId, clean(values));
+
+  const update = async (userId: string, id: string, values: AccountValues) => {
+    const account = await repo.update(userId, id, clean(values));
     if (!account) throw notFound("Account");
     return account;
-  },
+  };
+
   /** Old transactions keep the bank of a deleted account. */
-  remove: async (userId: string, id: string) => {
-    if (!(await accounts.remove(userId, id))) throw notFound("Account");
-  },
+  const remove = async (userId: string, id: string) => {
+    if (!(await repo.remove(userId, id))) throw notFound("Account");
+  };
+
   /** For an account named inside another request. */
-  requireOwn: async (userId: string, id: string) => {
-    if (!(await accounts.find(userId, id))) throw new AppError("invalid", "Unknown account");
-  },
-});
+  const requireOwn = async (userId: string, id: string) => {
+    if (!(await repo.find(userId, id))) throw new AppError("invalid", "Unknown account");
+  };
+
+  return { list, create, update, remove, requireOwn };
+};
 
 export type AccountsService = ReturnType<typeof createAccountsService>;

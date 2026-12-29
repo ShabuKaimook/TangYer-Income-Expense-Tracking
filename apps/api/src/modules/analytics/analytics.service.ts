@@ -14,17 +14,21 @@ const barStarts = (period: Period, now: Date) => {
   return Array.from({ length: count }, (_, index) => `${shiftMonth(month, index + 1 - count)}-01`);
 };
 
-const sum = <Key extends string>(rows: Record<Key, number>[], key: Key) => rows.reduce((total, row) => total + row[key], 0);
+const sum = <Key extends string>(rows: Record<Key, number>[], key: Key) =>
+  rows.reduce((total, row) => total + row[key], 0);
 
-export const createAnalyticsService = (analytics: AnalyticsRepository, now = () => new Date()) => {
+export const createAnalyticsService = (repo: AnalyticsRepository, now = () => new Date()) => {
   const load = async (userId: string, range: DayRange) => {
     const [days, categories] = await Promise.all([
-      analytics.totalsByDay(userId, range),
-      analytics.totalsByCategory(userId, range),
+      repo.totalsByDay(userId, range),
+      repo.totalsByCategory(userId, range),
     ]);
     const incomeSatang = sum(days, "incomeSatang");
     const expenseSatang = sum(days, "expenseSatang");
-    const inCategories = sum(categories.filter(({ category }) => category.kind === "expense"), "amountSatang");
+    const inCategories = sum(
+      categories.filter(({ category }) => category.kind === "expense"),
+      "amountSatang",
+    );
     return {
       days,
       totals: {
@@ -38,28 +42,29 @@ export const createAnalyticsService = (analytics: AnalyticsRepository, now = () 
     };
   };
 
-  return {
-    month: async (userId: string, month: string) => {
-      const { totals } = await load(userId, { from: `${month}-01`, to: `${shiftMonth(month, 1)}-01` });
-      return { month, ...totals };
-    },
-    period: async (userId: string, period: Period) => {
-      const today = now();
-      const starts = barStarts(period, today);
-      const end = period === "7d" ? shiftDay(dayKey(today), 1) : `${shiftMonth(monthKey(today), 1)}-01`;
-      const { days, totals } = await load(userId, { from: starts[0] ?? end, to: end });
-      const bars = starts.map((start, index) => {
-        const next = starts[index + 1] ?? end;
-        const inside = days.filter(({ day }) => day >= start && day < next);
-        return {
-          key: period === "6m" || period === "12m" ? start.slice(0, 7) : start,
-          incomeSatang: sum(inside, "incomeSatang"),
-          expenseSatang: sum(inside, "expenseSatang"),
-        };
-      });
-      return { period, ...totals, bars };
-    },
+  const month = async (userId: string, month: string) => {
+    const { totals } = await load(userId, { from: `${month}-01`, to: `${shiftMonth(month, 1)}-01` });
+    return { month, ...totals };
   };
+
+  const period = async (userId: string, period: Period) => {
+    const today = now();
+    const starts = barStarts(period, today);
+    const end = period === "7d" ? shiftDay(dayKey(today), 1) : `${shiftMonth(monthKey(today), 1)}-01`;
+    const { days, totals } = await load(userId, { from: starts[0] ?? end, to: end });
+    const bars = starts.map((start, index) => {
+      const next = starts[index + 1] ?? end;
+      const inside = days.filter(({ day }) => day >= start && day < next);
+      return {
+        key: period === "6m" || period === "12m" ? start.slice(0, 7) : start,
+        incomeSatang: sum(inside, "incomeSatang"),
+        expenseSatang: sum(inside, "expenseSatang"),
+      };
+    });
+    return { period, ...totals, bars };
+  };
+
+  return { month, period };
 };
 
 export type AnalyticsService = ReturnType<typeof createAnalyticsService>;
