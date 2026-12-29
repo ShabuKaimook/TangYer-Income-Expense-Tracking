@@ -5,7 +5,7 @@ import { text } from "@/lib/text";
 type BudgetBarProps = { usedSatang: number; totalSatang: number; startLabel: string; endLabel: string };
 
 /** How much of a budget is used. Turns pink when it is over. */
-export function BudgetBar({ usedSatang, totalSatang, startLabel, endLabel }: BudgetBarProps) {
+export const BudgetBar = ({ usedSatang, totalSatang, startLabel, endLabel }: BudgetBarProps) => {
   return (
     <div className="flex flex-col gap-2 text-sm">
       <Progress
@@ -21,10 +21,10 @@ export function BudgetBar({ usedSatang, totalSatang, startLabel, endLabel }: Bud
       </div>
     </div>
   );
-}
+};
 
 /** Income and expense on the same scale. */
-export function IncomeExpenseBars({ incomeSatang, expenseSatang }: { incomeSatang: number; expenseSatang: number }) {
+export const IncomeExpenseBars = ({ incomeSatang, expenseSatang }: { incomeSatang: number; expenseSatang: number }) => {
   const most = Math.max(incomeSatang, expenseSatang);
   const rows = [
     { label: text.incomeShort, amount: incomeSatang, tone: "income" },
@@ -41,4 +41,4 @@ export function IncomeExpenseBars({ incomeSatang, expenseSatang }: { incomeSatan
       ))}
     </div>
   );
-}
+};

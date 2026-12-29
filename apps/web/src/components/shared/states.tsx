@@ -15,7 +15,7 @@ type MessageProps = {
 };
 
 /** For empty and error states. */
-export function StateMessage({ icon: Icon, title, description, action, tone = "neutral" }: MessageProps) {
+export const StateMessage = ({ icon: Icon, title, description, action, tone = "neutral" }: MessageProps) => {
   const error = tone === "error";
   return (
     <div role={error ? "alert" : undefined} className="flex flex-col items-center gap-1 px-6 py-10 text-center">
@@ -32,10 +32,10 @@ export function StateMessage({ icon: Icon, title, description, action, tone = "n
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
-}
+};
 
 /** Same shape as a list of rows, so nothing jumps when the data arrives. */
-export function ListSkeleton({ rows = 3 }: { rows?: number }) {
+export const ListSkeleton = ({ rows = 3 }: { rows?: number }) => {
   return (
     <Card role="status" aria-label={text.loading} className="divide-y">
       {Array.from({ length: rows }, (_, index) => (
@@ -50,4 +50,4 @@ export function ListSkeleton({ rows = 3 }: { rows?: number }) {
       ))}
     </Card>
   );
-}
+};

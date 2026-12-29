@@ -11,7 +11,7 @@ type FieldProps = {
   children: ReactNode;
 };
 
-export function Field({ label, hint, error, className, children }: FieldProps) {
+export const Field = ({ label, hint, error, className, children }: FieldProps) => {
   const id = useId();
   const message = error ?? hint;
   return (
@@ -33,4 +33,4 @@ export function Field({ label, hint, error, className, children }: FieldProps) {
       )}
     </div>
   );
-}
+};

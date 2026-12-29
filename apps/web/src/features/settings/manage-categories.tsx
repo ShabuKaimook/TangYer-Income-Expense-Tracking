@@ -14,7 +14,7 @@ import { text } from "@/lib/text";
 
 const t = text.settingsPage;
 
-function CategoryList({ items, onEdit }: { items: Category[]; onEdit: (category: Category) => void }) {
+const CategoryList = ({ items, onEdit }: { items: Category[]; onEdit: (category: Category) => void }) => {
   if (items.length === 0) {
     return (
       <Card>
@@ -39,7 +39,7 @@ function CategoryList({ items, onEdit }: { items: Category[]; onEdit: (category:
       ))}
     </Card>
   );
-}
+};
 
 export const ManageCategories = () => {
   const categories = useCategories();

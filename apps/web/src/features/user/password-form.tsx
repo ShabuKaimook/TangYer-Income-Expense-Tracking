@@ -12,7 +12,7 @@ import { text } from "@/lib/text";
 const t = text.settingsPage.user;
 const blank: PasswordDraft = { current: "", next: "", confirm: "" };
 
-export function PasswordForm({ email }: { email: string }) {
+export const PasswordForm = ({ email }: { email: string }) => {
   const update = useUpdatePassword();
   const forget = useForget();
   const [draft, setDraft] = useState(blank);
@@ -79,4 +79,4 @@ export function PasswordForm({ email }: { email: string }) {
       </form>
     </Card>
   );
-}
+};

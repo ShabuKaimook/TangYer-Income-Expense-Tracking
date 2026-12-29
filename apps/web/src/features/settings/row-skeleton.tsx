@@ -4,7 +4,7 @@ import { text } from "@/lib/text";
 import { cn } from "@/lib/utils";
 
 /** Same shape as SettingsRow, or taller rows with a third line. */
-export function RowSkeleton({ rows = 2, lines = 2 }: { rows?: number; lines?: 2 | 3 }) {
+export const RowSkeleton = ({ rows = 2, lines = 2 }: { rows?: number; lines?: 2 | 3 }) => {
   return (
     <Card role="status" aria-label={text.loading} className="divide-y">
       {Array.from({ length: rows }, (_, index) => (
@@ -19,4 +19,4 @@ export function RowSkeleton({ rows = 2, lines = 2 }: { rows?: number; lines?: 2 
       ))}
     </Card>
   );
-}
+};

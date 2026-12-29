@@ -12,7 +12,7 @@ type PageProps = {
 };
 
 /** One column on phones, up to 1120px wide on desktop. */
-export function Page({ band = "md", children }: PageProps) {
+export const Page = ({ band = "md", children }: PageProps) => {
   return (
     <div className="relative isolate min-h-dvh overflow-x-clip">
       <div className={cn("absolute inset-x-0 top-0 -z-10 bg-header", bands[band])} />
@@ -23,7 +23,7 @@ export function Page({ band = "md", children }: PageProps) {
       </div>
     </div>
   );
-}
+};
 
 type PageHeaderProps = {
   title: string;
@@ -31,7 +31,7 @@ type PageHeaderProps = {
   action?: ReactNode;
 };
 
-export function PageHeader({ title, onBack, action }: PageHeaderProps) {
+export const PageHeader = ({ title, onBack, action }: PageHeaderProps) => {
   return (
     <header className="flex min-h-11 items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-1">
@@ -50,14 +50,14 @@ export function PageHeader({ title, onBack, action }: PageHeaderProps) {
       {action}
     </header>
   );
-}
+};
 
 /** Small heading above a card or a list. */
-export function SectionLabel({ children, end }: { children: ReactNode; end?: ReactNode }) {
+export const SectionLabel = ({ children, end }: { children: ReactNode; end?: ReactNode }) => {
   return (
     <div className="flex items-baseline justify-between gap-3 px-1 pb-2 text-sm font-medium text-muted-foreground">
       <h2>{children}</h2>
       {end}
     </div>
   );
-}
+};

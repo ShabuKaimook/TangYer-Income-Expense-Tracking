@@ -23,7 +23,7 @@ type CategoryListProps = {
 };
 
 /** Each row opens Transactions filtered to that category. */
-export function CategoryList({ kind, month, rows, totalSatang, compare }: CategoryListProps) {
+export const CategoryList = ({ kind, month, rows, totalSatang, compare }: CategoryListProps) => {
   const collapse = useCollapse();
   if (rows.length === 0)
     return (
@@ -54,4 +54,4 @@ export function CategoryList({ kind, month, rows, totalSatang, compare }: Catego
       </Card>
     </section>
   );
-}
+};

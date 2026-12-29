@@ -3,11 +3,11 @@ import type { ComponentProps } from "react";
 import { Drawer as DrawerPrimitive } from "vaul";
 import { cn } from "@/lib/utils";
 
-function Drawer(props: ComponentProps<typeof DrawerPrimitive.Root>) {
+const Drawer = (props: ComponentProps<typeof DrawerPrimitive.Root>) => {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />;
-}
+};
 
-function DrawerContent({ className, children, ...props }: ComponentProps<typeof DrawerPrimitive.Content>) {
+const DrawerContent = ({ className, children, ...props }: ComponentProps<typeof DrawerPrimitive.Content>) => {
   return (
     <DrawerPrimitive.Portal>
       <DrawerPrimitive.Overlay
@@ -27,7 +27,7 @@ function DrawerContent({ className, children, ...props }: ComponentProps<typeof 
       </DrawerPrimitive.Content>
     </DrawerPrimitive.Portal>
   );
-}
+};
 
 const DrawerClose = DrawerPrimitive.Close;
 const DrawerTitle = DrawerPrimitive.Title;

@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 /** Same blocks as the loaded page. The list announces the loading. */
-export function SummarySkeleton() {
+export const SummarySkeleton = () => {
   return (
     <>
       <div className="flex flex-col gap-4">
@@ -32,4 +32,4 @@ export function SummarySkeleton() {
       </div>
     </>
   );
-}
+};

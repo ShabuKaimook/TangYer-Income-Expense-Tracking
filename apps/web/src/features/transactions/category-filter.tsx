@@ -14,7 +14,7 @@ const labelFor = (ids: string[], categories: Category[] = []) => {
   return only ? only.name : text.transactionsPage.categoryCount(ids.length);
 };
 
-function CategoryChoices({ value, onValueChange }: { value: string[]; onValueChange: (value: string[]) => void }) {
+const CategoryChoices = ({ value, onValueChange }: { value: string[]; onValueChange: (value: string[]) => void }) => {
   const { data, isError, isFetching, refetch } = useCategories();
   if (isError && !data) {
     return (
@@ -53,9 +53,9 @@ function CategoryChoices({ value, onValueChange }: { value: string[]; onValueCha
       ))}
     </div>
   );
-}
+};
 
-export function CategoryFilter({ search, onChange }: FilterProps) {
+export const CategoryFilter = ({ search, onChange }: FilterProps) => {
   const applied = search.categories ?? [];
   const { data } = useCategories();
   const [open, setOpen] = useState(false);
@@ -81,4 +81,4 @@ export function CategoryFilter({ search, onChange }: FilterProps) {
       </FilterSheet>
     </>
   );
-}
+};

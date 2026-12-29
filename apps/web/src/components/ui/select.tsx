@@ -7,15 +7,15 @@ import { controlClass } from "@/components/ui/input";
 import { quick } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
+const Select = (props: ComponentProps<typeof SelectPrimitive.Root>) => {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
-}
+};
 
-function SelectValue(props: ComponentProps<typeof SelectPrimitive.Value>) {
+const SelectValue = (props: ComponentProps<typeof SelectPrimitive.Value>) => {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
-}
+};
 
-function SelectTrigger({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Trigger>) {
+const SelectTrigger = ({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Trigger>) => {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -32,9 +32,9 @@ function SelectTrigger({ className, children, ...props }: ComponentProps<typeof 
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
-}
+};
 
-function SelectContent({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Content>) {
+const SelectContent = ({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Content>) => {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content data-slot="select-content" position="popper" sideOffset={6} asChild {...props}>
@@ -52,9 +52,9 @@ function SelectContent({ className, children, ...props }: ComponentProps<typeof 
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   );
-}
+};
 
-function SelectItem({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Item>) {
+const SelectItem = ({ className, children, ...props }: ComponentProps<typeof SelectPrimitive.Item>) => {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -70,6 +70,6 @@ function SelectItem({ className, children, ...props }: ComponentProps<typeof Sel
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
-}
+};
 
 export { Select, SelectContent, SelectItem, SelectTrigger, SelectValue };

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * It has its own layer, so each frame repaints only this icon and not the whole page.
  * Safari can also shift that layer by about a pixel, so the ring keeps clear of the edges to avoid being cut.
  */
-export function Spinner({ className }: { className?: string }) {
+export const Spinner = ({ className }: { className?: string }) => {
   return (
     <svg
       aria-hidden
@@ -20,4 +20,4 @@ export function Spinner({ className }: { className?: string }) {
       <circle cx="12" cy="12" r="8.5" pathLength="100" strokeDasharray="25 75" strokeLinecap="round" className="animate-ring" />
     </svg>
   );
-}
+};

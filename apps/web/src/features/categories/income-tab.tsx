@@ -10,7 +10,7 @@ import { text } from "@/lib/text";
 
 const t = text.categoriesPage;
 
-export function IncomeTab({ month }: { month: string }) {
+export const IncomeTab = ({ month }: { month: string }) => {
   const categories = useCategories();
   const totals = useMonthTotals(month);
   if (!categories.data || !totals.data) return <TabFallback queries={[categories, totals]} />;
@@ -34,4 +34,4 @@ export function IncomeTab({ month }: { month: string }) {
       />
     </TabLayout>
   );
-}
+};

@@ -6,7 +6,7 @@ import { text } from "@/lib/text";
 const t = text.transactionForm;
 
 /** As tall as the amount and its label beside it. Tap to enlarge. */
-export function SlipImage({ url }: { url: string }) {
+export const SlipImage = ({ url }: { url: string }) => {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -27,4 +27,4 @@ export function SlipImage({ url }: { url: string }) {
       </Sheet>
     </>
   );
-}
+};

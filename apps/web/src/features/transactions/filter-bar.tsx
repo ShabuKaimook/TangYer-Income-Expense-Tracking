@@ -3,7 +3,7 @@ import { CategoryFilter } from "@/features/transactions/category-filter";
 import { type FilterProps, MonthFilter } from "@/features/transactions/month-filter";
 import { text } from "@/lib/text";
 
-export function FilterBar(props: FilterProps) {
+export const FilterBar = (props: FilterProps) => {
   return (
     // Each button is as wide as its label needs. The month is short and always shown in full.
     <div role="group" aria-label={text.transactionsPage.filters} className="flex gap-2">
@@ -18,4 +18,4 @@ export function FilterBar(props: FilterProps) {
       </div>
     </div>
   );
-}
+};

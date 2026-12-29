@@ -14,14 +14,14 @@ type OptionSelectProps<Value extends string> = Omit<
 };
 
 /** The shadcn Select for a plain list of options. Works inside Field. */
-export function OptionSelect<Value extends string>({
+export const OptionSelect = <Value extends string>({
   options,
   value,
   onValueChange,
   placeholder,
   disabled,
   ...props
-}: OptionSelectProps<Value>) {
+}: OptionSelectProps<Value>) => {
   return (
     <Select value={value ?? ""} onValueChange={(next) => onValueChange(next as Value)} disabled={disabled}>
       <SelectTrigger {...props}>
@@ -36,4 +36,4 @@ export function OptionSelect<Value extends string>({
       </SelectContent>
     </Select>
   );
-}
+};

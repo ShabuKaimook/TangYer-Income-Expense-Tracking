@@ -18,7 +18,7 @@ type SingleProps<Value extends string> = {
 };
 
 /** Pick exactly one, such as the period. Fills the row. */
-export function ChoiceChips<Value extends string>({ label, options, value, onValueChange }: SingleProps<Value>) {
+export const ChoiceChips = <Value extends string>({ label, options, value, onValueChange }: SingleProps<Value>) => {
   const pillId = useId();
   return (
     <ToggleGroup.Root
@@ -44,7 +44,7 @@ export function ChoiceChips<Value extends string>({ label, options, value, onVal
       ))}
     </ToggleGroup.Root>
   );
-}
+};
 
 type MultiProps<Value extends string> = {
   label: string;
@@ -54,7 +54,7 @@ type MultiProps<Value extends string> = {
 };
 
 /** Pick any number, such as category filters. Wraps to more lines. */
-export function MultiChips<Value extends string>({ label, options, value, onValueChange }: MultiProps<Value>) {
+export const MultiChips = <Value extends string>({ label, options, value, onValueChange }: MultiProps<Value>) => {
   return (
     <ToggleGroup.Root
       type="multiple"
@@ -70,10 +70,10 @@ export function MultiChips<Value extends string>({ label, options, value, onValu
       ))}
     </ToggleGroup.Root>
   );
-}
+};
 
 /** Opens a filter sheet. Turns green while the filter is in use. */
-export function FilterButton({ label, active = false, onClick }: { label: string; active?: boolean; onClick: () => void }) {
+export const FilterButton = ({ label, active = false, onClick }: { label: string; active?: boolean; onClick: () => void }) => {
   return (
     <button
       type="button"
@@ -86,4 +86,4 @@ export function FilterButton({ label, active = false, onClick }: { label: string
       <ChevronDown className="size-4 shrink-0" aria-hidden />
     </button>
   );
-}
+};

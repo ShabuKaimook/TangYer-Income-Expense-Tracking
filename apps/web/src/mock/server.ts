@@ -5,6 +5,7 @@ import type { Slip } from "@/features/slips/types";
 import type { NewToken, Token, TokenScope } from "@/features/tokens/types";
 import type { TransactionFilters, TransactionPage } from "@/features/transactions/types";
 import type { User } from "@/features/user/types";
+import { env } from "@/env";
 import { slipImage } from "@/dev/sample-data";
 import { type Category, type CategoryKind, checkCategoryName } from "@/lib/categories";
 import { dayKey, formatDayLabel, formatMonth, formatMonthName, formatWeekday, monthKey, recentMonths, weeksOfMonth } from "@/lib/date";
@@ -37,7 +38,7 @@ export const mockControl = {
     data[name].length = 0;
   },
 };
-if (import.meta.env?.DEV && typeof window !== "undefined") Object.assign(window, { mock: mockControl });
+if (env.isDev && typeof window !== "undefined") Object.assign(window, { mock: mockControl });
 
 const answer = async <T>(name: string, make: () => T, delay = 250): Promise<T> => {
   await new Promise((resolve) => setTimeout(resolve, delay));

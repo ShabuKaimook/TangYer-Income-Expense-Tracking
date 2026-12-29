@@ -24,7 +24,7 @@ type TransactionFeedProps = {
 };
 
 /** Give it a new `key` for other filters, so the next list does not animate from the last one. */
-export function TransactionFeed({ filters, now, narrowed, onClearFilters, ...actions }: TransactionFeedProps) {
+export const TransactionFeed = ({ filters, now, narrowed, onClearFilters, ...actions }: TransactionFeedProps) => {
   const { data, isError, isFetching, isRefetchError, refetch, ...more } = useTransactions(filters);
 
   useStillAppend(data?.pages.length ?? 0);
@@ -108,4 +108,4 @@ export function TransactionFeed({ filters, now, narrowed, onClearFilters, ...act
       />
     </>
   );
-}
+};

@@ -6,7 +6,7 @@ import { useCategories } from "@/features/categories/queries";
 import { categoryRows } from "@/features/categories/rows";
 import { TabFallback, TabLayout } from "@/features/categories/tab-layout";
 
-export function ExpenseTab({ month }: { month: string }) {
+export const ExpenseTab = ({ month }: { month: string }) => {
   const categories = useCategories();
   const totals = useMonthTotals(month);
   const budget = useBudget(month);
@@ -29,4 +29,4 @@ export function ExpenseTab({ month }: { month: string }) {
       />
     </TabLayout>
   );
-}
+};

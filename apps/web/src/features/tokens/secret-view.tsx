@@ -7,7 +7,7 @@ import { text } from "@/lib/text";
 const t = text.settingsPage.tokens;
 
 /** `secret` is null once the sheet starts to close. */
-export function SecretView({ secret, onDone }: { secret: string | null; onDone: () => void }) {
+export const SecretView = ({ secret, onDone }: { secret: string | null; onDone: () => void }) => {
   const code = useRef<HTMLElement>(null);
   const [copy, setCopy] = useState<"idle" | "done" | "failed">("idle");
 
@@ -52,4 +52,4 @@ export function SecretView({ secret, onDone }: { secret: string | null; onDone: 
       </div>
     </div>
   );
-}
+};

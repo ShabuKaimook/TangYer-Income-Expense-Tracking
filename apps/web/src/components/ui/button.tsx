@@ -36,7 +36,7 @@ type ButtonProps = ComponentProps<"button"> &
     loading?: boolean;
   };
 
-export function Button({
+export const Button = ({
   className,
   variant,
   size,
@@ -48,7 +48,7 @@ export function Button({
   onClick,
   children,
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   const classes = cn(buttonVariants({ variant, size, block }), className);
   if (asChild) {
     return (
@@ -69,4 +69,4 @@ export function Button({
       {children}
     </button>
   );
-}
+};

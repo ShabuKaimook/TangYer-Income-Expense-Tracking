@@ -6,7 +6,7 @@ import { text } from "@/lib/text";
 
 const t = text.settingsPage;
 
-export function LoadError({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
+export const LoadError = ({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) => {
   return (
     <Card>
       <StateMessage
@@ -22,22 +22,22 @@ export function LoadError({ onRetry, retrying }: { onRetry: () => void; retrying
       />
     </Card>
   );
-}
+};
 
 /** Why the last save did not work, next to its button. */
-export function SaveError({ children }: { children: string }) {
+export const SaveError = ({ children }: { children: string }) => {
   return (
     <p role="alert" className="rounded-xl bg-destructive-soft px-4 py-3 text-sm text-destructive">
       {children}
     </p>
   );
-}
+};
 
-export function SaveSuccess({ children }: { children: string }) {
+export const SaveSuccess = ({ children }: { children: string }) => {
   return (
     <p role="status" className="flex items-center gap-2 text-sm text-primary">
       <CircleCheck aria-hidden className="size-4 shrink-0" />
       {children}
     </p>
   );
-}
+};

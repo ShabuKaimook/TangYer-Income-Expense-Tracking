@@ -15,11 +15,11 @@ const badgeVariants = cva("inline-flex items-center gap-1 rounded-full font-medi
   defaultVariants: { variant: "neutral", size: "sm" },
 });
 
-export function Badge({
+export const Badge = ({
   className,
   variant,
   size,
   ...props
-}: ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+}: ComponentProps<"span"> & VariantProps<typeof badgeVariants>) => {
   return <span className={cn(badgeVariants({ variant, size }), className)} {...props} />;
-}
+};

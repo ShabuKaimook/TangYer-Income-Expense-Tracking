@@ -14,7 +14,7 @@ const t = text.settingsPage.tokens;
 
 type NameFormProps = { pending: boolean; failed: boolean; onSubmit: (name: string) => void };
 
-function NameForm({ pending, failed, onSubmit }: NameFormProps) {
+const NameForm = ({ pending, failed, onSubmit }: NameFormProps) => {
   const [name, setName] = useState("");
   const [tried, setTried] = useState(false);
   const clean = name.trim();
@@ -40,12 +40,12 @@ function NameForm({ pending, failed, onSubmit }: NameFormProps) {
       </Button>
     </form>
   );
-}
+};
 
 type CreateTokenSheetProps = { open: boolean; onOpenChange: (open: boolean) => void; scope: TokenScope };
 
 /** Asks for a name, then shows the secret once. The secret lives only here and is cleared when the sheet closes. */
-export function CreateTokenSheet({ open, onOpenChange, scope }: CreateTokenSheetProps) {
+export const CreateTokenSheet = ({ open, onOpenChange, scope }: CreateTokenSheetProps) => {
   const create = useCreateToken();
   const forget = useForget();
   const [step, setStep] = useState<"name" | "secret">("name");
@@ -87,4 +87,4 @@ export function CreateTokenSheet({ open, onOpenChange, scope }: CreateTokenSheet
       )}
     </Sheet>
   );
-}
+};

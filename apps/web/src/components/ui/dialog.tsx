@@ -9,15 +9,15 @@ const OpenContext = createContext(false);
 
 type DialogProps = ComponentProps<typeof DialogPrimitive.Root> & { open: boolean };
 
-function Dialog({ open, ...props }: DialogProps) {
+const Dialog = ({ open, ...props }: DialogProps) => {
   return (
     <OpenContext value={open}>
       <DialogPrimitive.Root data-slot="dialog" open={open} {...props} />
     </OpenContext>
   );
-}
+};
 
-function DialogContent({ className, children, ...props }: ComponentProps<typeof DialogPrimitive.Content>) {
+const DialogContent = ({ className, children, ...props }: ComponentProps<typeof DialogPrimitive.Content>) => {
   const open = use(OpenContext);
   return (
     <AnimatePresence>
@@ -52,7 +52,7 @@ function DialogContent({ className, children, ...props }: ComponentProps<typeof 
       )}
     </AnimatePresence>
   );
-}
+};
 
 const DialogClose = DialogPrimitive.Close;
 const DialogTitle = DialogPrimitive.Title;

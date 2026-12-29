@@ -14,7 +14,7 @@ export type FilterProps = {
 };
 
 /** Only one month can be chosen, so a tap uses it right away. */
-export function MonthFilter({ search, currentMonth, onChange }: FilterProps) {
+export const MonthFilter = ({ search, currentMonth, onChange }: FilterProps) => {
   const applied = search.month ?? currentMonth;
   const [open, setOpen] = useState(false);
   const pick = (month: string) => {
@@ -38,4 +38,4 @@ export function MonthFilter({ search, currentMonth, onChange }: FilterProps) {
       </Sheet>
     </>
   );
-}
+};

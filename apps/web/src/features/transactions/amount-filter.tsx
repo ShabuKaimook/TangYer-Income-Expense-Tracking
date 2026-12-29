@@ -7,7 +7,7 @@ import { amountLabel, isRangeValid } from "@/features/transactions/filters";
 import type { FilterProps } from "@/features/transactions/month-filter";
 import { text } from "@/lib/text";
 
-export function AmountFilter({ search, onChange }: FilterProps) {
+export const AmountFilter = ({ search, onChange }: FilterProps) => {
   const [open, setOpen] = useState(false);
   const [min, setMin] = useState<number | null>(null);
   const [max, setMax] = useState<number | null>(null);
@@ -43,4 +43,4 @@ export function AmountFilter({ search, onChange }: FilterProps) {
       </FilterSheet>
     </>
   );
-}
+};

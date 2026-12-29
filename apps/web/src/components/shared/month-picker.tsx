@@ -18,7 +18,7 @@ type MonthPickerProps = {
 };
 
 /** One year at a time, with arrows to change the year. */
-export function MonthPicker({ value, max, onSelect }: MonthPickerProps) {
+export const MonthPicker = ({ value, max, onSelect }: MonthPickerProps) => {
   // direction 0 means the year has not changed yet, so the first view does not move.
   const [{ year, direction }, setView] = useState({ year: yearOf(value), direction: 0 });
   const move = (by: 1 | -1) => setView((view) => ({ year: view.year + by, direction: by }));
@@ -66,4 +66,4 @@ export function MonthPicker({ value, max, onSelect }: MonthPickerProps) {
       </div>
     </div>
   );
-}
+};

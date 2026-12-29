@@ -24,7 +24,7 @@ const compareWith = (amount: number, compare: CategoryRowProps["compare"]) => {
   return { percent: percentOf(amount, budget), detail: text.budgetOf(formatBaht(budget)), over: false };
 };
 
-export function CategoryRow({ category, amountSatang, compare }: CategoryRowProps) {
+export const CategoryRow = ({ category, amountSatang, compare }: CategoryRowProps) => {
   const { percent, detail, over } = compareWith(amountSatang, compare);
   return (
     <div className="flex items-center gap-3 px-3 py-3">
@@ -46,12 +46,12 @@ export function CategoryRow({ category, amountSatang, compare }: CategoryRowProp
       </div>
     </div>
   );
-}
+};
 
 type CategoryFieldProps = { category: CategoryLook; detail: string; error?: boolean; children: ReactNode };
 
 /** A category with a control on the right, such as its budget input. */
-export function CategoryField({ category, detail, error = false, children }: CategoryFieldProps) {
+export const CategoryField = ({ category, detail, error = false, children }: CategoryFieldProps) => {
   return (
     <div className="flex items-center gap-3 px-3 py-2.5">
       <CategoryIcon look={category} />
@@ -62,4 +62,4 @@ export function CategoryField({ category, detail, error = false, children }: Cat
       <div className="w-28 shrink-0">{children}</div>
     </div>
   );
-}
+};

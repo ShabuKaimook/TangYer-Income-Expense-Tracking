@@ -7,7 +7,7 @@ import { text } from "@/lib/text";
 
 const t = text.settingsPage.tokens;
 
-export function TokenRow({ token, now, onRevoke }: { token: Token; now: Date; onRevoke: () => void }) {
+export const TokenRow = ({ token, now, onRevoke }: { token: Token; now: Date; onRevoke: () => void }) => {
   return (
     <li className="flex min-h-16 items-center gap-3 py-2 pr-2 pl-4">
       <KeyRound aria-hidden className="size-5 shrink-0 text-primary" />
@@ -27,4 +27,4 @@ export function TokenRow({ token, now, onRevoke }: { token: Token; now: Date; on
       </Button>
     </li>
   );
-}
+};

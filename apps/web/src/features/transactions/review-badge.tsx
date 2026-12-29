@@ -4,7 +4,7 @@ import { useSlipsToReview } from "@/features/slips/queries";
 import { text } from "@/lib/text";
 
 /** Hidden when nothing waits. */
-export function ReviewBadge() {
+export const ReviewBadge = () => {
   const { data } = useSlipsToReview();
   if (!data?.length) return null;
   return (
@@ -17,4 +17,4 @@ export function ReviewBadge() {
       </Badge>
     </Link>
   );
-}
+};

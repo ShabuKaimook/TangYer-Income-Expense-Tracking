@@ -26,7 +26,7 @@ export const BudgetPage = () => {
   );
 };
 
-function BudgetContent({ month, onSaved }: { month: string; onSaved: () => void }) {
+const BudgetContent = ({ month, onSaved }: { month: string; onSaved: () => void }) => {
   const budget = useBudget(month);
   const categories = useCategories();
   const totals = useMonthTotals(month);
@@ -68,4 +68,4 @@ function BudgetContent({ month, onSaved }: { month: string; onSaved: () => void 
       </div>
     </div>
   );
-}
+};

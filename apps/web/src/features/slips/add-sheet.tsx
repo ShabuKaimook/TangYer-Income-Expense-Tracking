@@ -11,7 +11,7 @@ import { text } from "@/lib/text";
 type AddSheetProps = { open: boolean; onOpenChange: (open: boolean) => void };
 
 /** Opened by the `+` button. Closing it does not stop an upload; opening it again shows how it went. */
-export function AddSheet({ open, onOpenChange }: AddSheetProps) {
+export const AddSheet = ({ open, onOpenChange }: AddSheetProps) => {
   const upload = useUploadSlip();
   const input = useRef<HTMLInputElement>(null);
   const page = text.transactionsPage;
@@ -80,4 +80,4 @@ export function AddSheet({ open, onOpenChange }: AddSheetProps) {
       {upload.isSuccess ? done : choose}
     </Sheet>
   );
-}
+};

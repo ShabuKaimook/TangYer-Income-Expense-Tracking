@@ -7,7 +7,7 @@ import { PasswordForm } from "@/features/user/password-form";
 import { useUser } from "@/features/user/queries";
 import { text } from "@/lib/text";
 
-function FormSkeleton({ fields }: { fields: number }) {
+const FormSkeleton = ({ fields }: { fields: number }) => {
   return (
     <Card className="flex flex-col gap-4 p-4">
       <Skeleton className="h-7 w-32" />
@@ -20,7 +20,7 @@ function FormSkeleton({ fields }: { fields: number }) {
       <Skeleton className="h-12" />
     </Card>
   );
-}
+};
 
 export const UserPage = () => {
   const user = useUser();

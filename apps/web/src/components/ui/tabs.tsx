@@ -19,7 +19,7 @@ type TabsProps = Omit<ComponentProps<typeof TabsPrimitive.Root>, "value" | "defa
   onValueChange: (value: string) => void;
 };
 
-function Tabs({ value, onValueChange, className, ...props }: TabsProps) {
+const Tabs = ({ value, onValueChange, className, ...props }: TabsProps) => {
   const pillId = useId();
   const root = useRef<HTMLDivElement>(null);
   const [direction, setDirection] = useState<TabsState["direction"]>(0);
@@ -44,9 +44,9 @@ function Tabs({ value, onValueChange, className, ...props }: TabsProps) {
       />
     </TabsContext>
   );
-}
+};
 
-function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
+const TabsList = ({ className, ...props }: ComponentProps<typeof TabsPrimitive.List>) => {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
@@ -54,9 +54,9 @@ function TabsList({ className, ...props }: ComponentProps<typeof TabsPrimitive.L
       {...props}
     />
   );
-}
+};
 
-function TabsTrigger({ value, className, children, ...props }: ComponentProps<typeof TabsPrimitive.Trigger>) {
+const TabsTrigger = ({ value, className, children, ...props }: ComponentProps<typeof TabsPrimitive.Trigger>) => {
   const tabs = useTabs();
   return (
     <TabsPrimitive.Trigger
@@ -76,9 +76,9 @@ function TabsTrigger({ value, className, children, ...props }: ComponentProps<ty
       <span className="relative z-20 will-change-transform">{children}</span>
     </TabsPrimitive.Trigger>
   );
-}
+};
 
-function TabsContent({ className, children, ...props }: ComponentProps<typeof TabsPrimitive.Content>) {
+const TabsContent = ({ className, children, ...props }: ComponentProps<typeof TabsPrimitive.Content>) => {
   const { direction } = useTabs();
   return (
     <TabsPrimitive.Content data-slot="tabs-content" className={cn("outline-none", className)} {...props}>
@@ -92,6 +92,6 @@ function TabsContent({ className, children, ...props }: ComponentProps<typeof Ta
       </motion.div>
     </TabsPrimitive.Content>
   );
-}
+};
 
 export { Tabs, TabsContent, TabsList, TabsTrigger };
