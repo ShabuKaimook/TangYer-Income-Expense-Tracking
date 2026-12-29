@@ -63,7 +63,25 @@ export const text = {
   },
 
   budgetPage: {
-    title: "แก้ไขงบ",
+    title: (month: string) => `งบ ${month}`,
+    month: "งบทั้งเดือน (บาท)",
+    firstTime: "ยังไม่เคยตั้งงบ ใส่งบทั้งเดือนก่อน แล้วค่อยแบ่งให้แต่ละหมวด",
+    assigned: (amount: string) => `แบ่งแล้ว ${amount}`,
+    unassigned: (amount: string) => `ยังไม่แบ่ง ${amount}`,
+    allAssigned: "แบ่งครบแล้ว",
+    over: (amount: string) => `เกินงบ ${amount}`,
+    split: "แบ่งให้หมวดรายจ่าย",
+    categoryBudget: (name: string) => `งบ${name} (บาท)`,
+    spent: (amount: string) => `ใช้ไป ${amount}`,
+    overspent: (amount: string) => `ใช้ไป ${amount} เกินงบ`,
+    staysInUse: "ใช้งบนี้ทุกเดือนจนกว่าจะแก้ใหม่",
+    save: "บันทึกงบ",
+    monthMissing: "ใส่งบทั้งเดือนให้มากกว่า 0 บาท",
+    overError: (amount: string) => `แบ่งเกินงบ ${amount} ลดงบบางหมวด หรือเพิ่มงบทั้งเดือน`,
+    saveFailed: "บันทึกงบไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง",
+    loadFailed: "โหลดงบไม่สำเร็จ",
+    loadFailedHint: "เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง",
+    retry: "ลองอีกครั้ง",
   },
 
   summaryPage: {
