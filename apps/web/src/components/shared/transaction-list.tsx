@@ -1,17 +1,10 @@
-import { Ellipsis, Pencil, ReceiptText, Trash2 } from "lucide-react";
+import { ReceiptText } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useRef } from "react";
 import { CategoryIcon } from "@/components/shared/category-icon";
+import { RowMenu } from "@/components/shared/row-menu";
 import { SectionLabel } from "@/components/shared/page";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { formatDate, formatDateTime, formatDayLabel } from "@/lib/date";
 import { formatBaht } from "@/lib/money";
 import { useCollapse } from "@/lib/motion";
@@ -81,42 +74,7 @@ type TransactionActions = {
   onViewSlip: (transaction: Transaction) => void;
 };
 
-const TransactionMenu = ({ transaction, onEdit, onDelete }: Omit<TransactionActions, "onViewSlip"> & { transaction: Transaction }) => {
-  // Runs after the menu gives focus back to its button, so a sheet opened by the action can return focus there too.
-  const afterMenu = useRef<(() => void) | null>(null);
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={text.optionsFor(`${lookOf(transaction).name} ${formatBaht(transaction.amountSatang)}`)}
-          className="text-muted-foreground"
-        >
-          <Ellipsis />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        onCloseAutoFocus={() => {
-          const action = afterMenu.current;
-          afterMenu.current = null;
-          if (action) queueMicrotask(action);
-        }}
-      >
-        <DropdownMenuItem onSelect={() => (afterMenu.current = () => onEdit(transaction))}>
-          <Pencil />
-          {text.edit}
-        </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive" onSelect={() => (afterMenu.current = () => onDelete(transaction))}>
-          <Trash2 />
-          {text.delete}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-};
-
-const TransactionRow = ({ transaction, onViewSlip, ...actions }: TransactionActions & { transaction: Transaction }) => {
+const TransactionRow = ({ transaction, onViewSlip, onEdit, onDelete }: TransactionActions & { transaction: Transaction }) => {
   const look = lookOf(transaction);
   return (
     <AccordionItem value={transaction.id}>
@@ -129,7 +87,11 @@ const TransactionRow = ({ transaction, onViewSlip, ...actions }: TransactionActi
           </span>
           <TransactionAmount transaction={transaction} />
         </AccordionTrigger>
-        <TransactionMenu transaction={transaction} {...actions} />
+        <RowMenu
+          name={`${look.name} ${formatBaht(transaction.amountSatang)}`}
+          onEdit={() => onEdit(transaction)}
+          onDelete={() => onDelete(transaction)}
+        />
       </div>
       <AccordionContent>
         <TransactionDetails transaction={transaction} onViewSlip={() => onViewSlip(transaction)} />

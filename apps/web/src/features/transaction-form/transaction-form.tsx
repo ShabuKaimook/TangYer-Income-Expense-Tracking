@@ -7,14 +7,16 @@ import { Field } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
 import type { Account } from "@/features/accounts/types";
 import type { Slip } from "@/features/slips/types";
+import { autoFill, type Filled } from "@/features/transaction-form/auto-fill";
 import { CASH, changeType, type Draft, type FieldName, fieldOrder, readDraft } from "@/features/transaction-form/draft";
+import type { Payee } from "@/features/payees/types";
 import { SlipImage } from "@/features/transaction-form/slip-image";
 import { TypeField } from "@/features/transaction-form/type-field";
 import type { Category } from "@/lib/categories";
 import { dayKey } from "@/lib/date";
 import { useCollapse } from "@/lib/motion";
 import { text } from "@/lib/text";
-import type { TransactionInput } from "@/lib/transactions";
+import type { TransactionInput, TransactionType } from "@/lib/transactions";
 
 const t = text.transactionForm;
 
@@ -28,6 +30,10 @@ type TransactionFormProps = {
   initial: Draft;
   categories: readonly Category[];
   accounts: readonly Account[];
+  /** Saved names that fill in the type and category. */
+  payees: readonly Payee[];
+  /** The type is only a starting value, so a saved name may change it. */
+  typeIsDefault?: boolean;
   slipImageUrl?: string | null;
   /** What the AI could not read. */
   unread?: Slip["missing"];
@@ -45,6 +51,8 @@ export const TransactionForm = ({
   initial,
   categories,
   accounts,
+  payees,
+  typeIsDefault = false,
   slipImageUrl,
   unread = [],
   deletedBank,
@@ -54,11 +62,26 @@ export const TransactionForm = ({
   onSave,
   children,
 }: TransactionFormProps) => {
-  const [draft, setDraft] = useState(initial);
+  const [typeLocked, setTypeLocked] = useState(initial.type !== null && !typeIsDefault);
+  const [{ draft, filledBy }, setFilled] = useState<Filled>(() =>
+    autoFill({ draft: initial, filledBy: null }, payees, typeLocked),
+  );
   const [tried, setTried] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const collapse = useCollapse();
-  const set = (change: Partial<Draft>) => setDraft((current) => ({ ...current, ...change }));
+  const set = (change: Partial<Draft>) =>
+    setFilled((current) => ({ ...current, draft: { ...current.draft, ...change } }));
+
+  const changeName = (name: string) =>
+    setFilled((current) => autoFill({ ...current, draft: { ...current.draft, name } }, payees, typeLocked));
+
+  const pickType = (next: TransactionType) => {
+    setTypeLocked(true);
+    setFilled((current) => autoFill({ draft: changeType(current.draft, next, categories), filledBy: null }, payees, true));
+  };
+
+  const pickCategory = (categoryId: string) =>
+    setFilled((current) => ({ draft: { ...current.draft, categoryId }, filledBy: null }));
 
   const now = new Date();
   const { type } = draft;
@@ -87,7 +110,7 @@ export const TransactionForm = ({
     <form ref={form} onSubmit={submit} noValidate className="flex flex-col gap-4 [&_[data-field]]:scroll-mb-36">
       <TypeField
         value={type}
-        onValueChange={(next) => setDraft((current) => changeType(current, next, categories))}
+        onValueChange={pickType}
         hint={missing("type") || undefined}
         error={errors.type}
       />
@@ -111,7 +134,7 @@ export const TransactionForm = ({
           <Input
             data-field="name"
             value={draft.name}
-            onChange={(event) => set({ name: event.target.value })}
+            onChange={(event) => changeName(event.target.value)}
             placeholder={type ? t.partyExample[type] : undefined}
             autoComplete="off"
           />
@@ -121,12 +144,12 @@ export const TransactionForm = ({
             // The room on each side keeps the focus ring from being cut off.
             <motion.div key="category" {...collapse} className="-mx-1 -mb-1 overflow-hidden px-1">
               <div className="pt-4 pb-1">
-                <Field label={t.category} error={errors.category}>
+                <Field label={t.category} hint={filledBy ? t.filledBy(filledBy.name) : undefined} error={errors.category}>
                   <OptionSelect
                     data-field="category"
                     options={categories.filter(({ kind }) => kind === type).map(({ id, name }) => ({ value: id, label: name }))}
                     value={draft.categoryId ?? undefined}
-                    onValueChange={(categoryId) => categoryId && set({ categoryId })}
+                    onValueChange={(categoryId) => categoryId && pickCategory(categoryId)}
                     placeholder={type ? t.pickCategory : t.pickTypeFirst}
                     disabled={!type}
                   />
