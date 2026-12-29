@@ -85,8 +85,6 @@ Follow `ui-context.md` for the look.
 
 **From building the pages**
 
-- Can the default categories be edited? `architecture.md` says no,
-  but Settings lets the user edit all of them.
 - Can a slip in review be skipped or deleted? Not built.
 - Should a transaction keep its old account after the account is
   deleted? Editing one now asks for a new account.
