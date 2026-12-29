@@ -30,7 +30,7 @@ type ProgressProps = VariantProps<typeof trackVariants> & {
 };
 
 /** Recharts draws the bar. Radix gives it the progress role for screen readers. */
-export function Progress({ value, label, tone = "income", size, surface, className }: ProgressProps) {
+export const Progress = ({ value, label, tone = "income", size, surface, className }: ProgressProps) => {
   const percent = Math.min(100, Math.max(0, value));
   const reduced = useReducedMotion();
   return (
@@ -62,4 +62,4 @@ export function Progress({ value, label, tone = "income", size, surface, classNa
       </ResponsiveContainer>
     </ProgressPrimitive.Root>
   );
-}
+};

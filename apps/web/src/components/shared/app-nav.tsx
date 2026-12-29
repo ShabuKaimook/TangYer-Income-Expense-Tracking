@@ -14,7 +14,7 @@ type NavProps = { onAdd: () => void };
 
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-function BottomLink({ to, label, icon: Icon }: (typeof links)[number]) {
+const BottomLink = ({ to, label, icon: Icon }: (typeof links)[number]) => {
   return (
     <Link
       to={to}
@@ -25,10 +25,10 @@ function BottomLink({ to, label, icon: Icon }: (typeof links)[number]) {
       {label}
     </Link>
   );
-}
+};
 
 /** Phones: a flat bar with the add button floating over its top edge. */
-export function BottomNav({ onAdd }: NavProps) {
+export const BottomNav = ({ onAdd }: NavProps) => {
   return (
     <nav aria-label={text.nav.label} className="bg-card pb-safe shadow-menu">
       <div className="mx-auto grid max-w-lg grid-cols-5 items-center px-2 pt-2 pb-3">
@@ -47,10 +47,10 @@ export function BottomNav({ onAdd }: NavProps) {
       </div>
     </nav>
   );
-}
+};
 
 /** Desktop: a sidebar with the same links. */
-export function SideNav({ onAdd }: NavProps) {
+export const SideNav = ({ onAdd }: NavProps) => {
   return (
     <nav aria-label={text.nav.label} className="flex h-full w-60 flex-col gap-1 bg-card p-4 shadow-card">
       <p className="px-3 pt-2 pb-5 text-xl font-semibold">Slip Tracker</p>
@@ -71,4 +71,4 @@ export function SideNav({ onAdd }: NavProps) {
       </Button>
     </nav>
   );
-}
+};

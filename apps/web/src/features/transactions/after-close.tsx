@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** Put this inside a sheet. Runs once the sheet has fully slid away and tried to give focus back. */
-export function AfterClose({ run }: { run: () => void }) {
+export const AfterClose = ({ run }: { run: () => void }) => {
   const latest = useRef(run);
   const mounted = useRef(false);
   useEffect(() => {
@@ -16,4 +16,4 @@ export function AfterClose({ run }: { run: () => void }) {
     };
   }, []);
   return null;
-}
+};

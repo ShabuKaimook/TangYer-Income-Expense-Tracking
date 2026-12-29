@@ -26,7 +26,7 @@ type PeriodSummaryProps = {
 };
 
 /** Net, income and expense, then a chart by day, week or month. */
-export function PeriodSummary({ totals, showChart, chosenBar, onChooseBar }: PeriodSummaryProps) {
+export const PeriodSummary = ({ totals, showChart, chosenBar, onChooseBar }: PeriodSummaryProps) => {
   const { period, netSatang, incomeSatang, expenseSatang, bars } = totals;
   const now = new Date();
   const selected = visibleBar(bars, chosenBar, now);
@@ -44,4 +44,4 @@ export function PeriodSummary({ totals, showChart, chosenBar, onChooseBar }: Per
       )}
     </div>
   );
-}
+};

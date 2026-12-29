@@ -12,7 +12,7 @@ type MoneyInputProps = Omit<ComponentProps<"input">, "value" | "defaultValue" | 
 };
 
 /** Shows baht, stores satang. Adds commas when the person leaves the field. */
-export function MoneyInput({ valueSatang, onValueChange, size = "md", className, onBlur, ...props }: MoneyInputProps) {
+export const MoneyInput = ({ valueSatang, onValueChange, size = "md", className, onBlur, ...props }: MoneyInputProps) => {
   const [draft, setDraft] = useState<string | null>(null);
   return (
     <Input
@@ -32,4 +32,4 @@ export function MoneyInput({ valueSatang, onValueChange, size = "md", className,
       {...props}
     />
   );
-}
+};

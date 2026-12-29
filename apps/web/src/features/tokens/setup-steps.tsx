@@ -3,7 +3,7 @@ import { SectionLabel } from "@/components/shared/page";
 import { Card } from "@/components/ui/card";
 import { text } from "@/lib/text";
 
-export function SetupSteps({ steps, notReady }: { steps: readonly string[]; notReady: string }) {
+export const SetupSteps = ({ steps, notReady }: { steps: readonly string[]; notReady: string }) => {
   return (
     <section>
       <SectionLabel>{text.settingsPage.tokens.steps}</SectionLabel>
@@ -28,4 +28,4 @@ export function SetupSteps({ steps, notReady }: { steps: readonly string[]; notR
       </Card>
     </section>
   );
-}
+};

@@ -38,7 +38,7 @@ const FieldSkeleton = () => (
 );
 
 /** Same shape as the form, so nothing jumps when the data arrives. */
-export function FormSkeleton({ slip = false }: { slip?: boolean }) {
+export const FormSkeleton = ({ slip = false }: { slip?: boolean }) => {
   return (
     <div role="status" aria-label={text.loading} className="flex flex-col gap-4">
       <Card className="p-1">
@@ -60,9 +60,9 @@ export function FormSkeleton({ slip = false }: { slip?: boolean }) {
       <FieldSkeleton />
     </div>
   );
-}
+};
 
-export function LoadFailed({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) {
+export const LoadFailed = ({ onRetry, retrying }: { onRetry: () => void; retrying: boolean }) => {
   return (
     <Card>
       <StateMessage
@@ -78,4 +78,4 @@ export function LoadFailed({ onRetry, retrying }: { onRetry: () => void; retryin
       />
     </Card>
   );
-}
+};

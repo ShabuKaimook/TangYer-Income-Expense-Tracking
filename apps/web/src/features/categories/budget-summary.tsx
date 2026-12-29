@@ -15,7 +15,7 @@ type BudgetSummaryProps = {
   budgetSatang: number | null;
 };
 
-export function BudgetSummary({ month, spentSatang, budgetSatang }: BudgetSummaryProps) {
+export const BudgetSummary = ({ month, spentSatang, budgetSatang }: BudgetSummaryProps) => {
   const monthName = formatMonth(month);
   if (budgetSatang === null)
     return (
@@ -55,4 +55,4 @@ export function BudgetSummary({ month, spentSatang, budgetSatang }: BudgetSummar
       />
     </SummaryCard>
   );
-}
+};

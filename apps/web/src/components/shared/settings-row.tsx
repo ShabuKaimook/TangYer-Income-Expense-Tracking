@@ -10,7 +10,7 @@ type SettingsRowProps = {
 };
 
 /** Put rows inside `<Card className="divide-y overflow-hidden">`. */
-export function SettingsRow({ icon: Icon, label, detail, destructive = false, onClick }: SettingsRowProps) {
+export const SettingsRow = ({ icon: Icon, label, detail, destructive = false, onClick }: SettingsRowProps) => {
   return (
     <button
       type="button"
@@ -28,4 +28,4 @@ export function SettingsRow({ icon: Icon, label, detail, destructive = false, on
       {!destructive && <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />}
     </button>
   );
-}
+};

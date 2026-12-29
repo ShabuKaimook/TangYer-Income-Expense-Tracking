@@ -10,20 +10,20 @@ const OpenContext = createContext(false);
 
 type DropdownMenuProps = Omit<ComponentProps<typeof DropdownMenuPrimitive.Root>, "open" | "defaultOpen" | "onOpenChange">;
 
-function DropdownMenu(props: DropdownMenuProps) {
+const DropdownMenu = (props: DropdownMenuProps) => {
   const [open, setOpen] = useState(false);
   return (
     <OpenContext value={open}>
       <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={open} onOpenChange={setOpen} {...props} />
     </OpenContext>
   );
-}
+};
 
-function DropdownMenuTrigger(props: ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+const DropdownMenuTrigger = (props: ComponentProps<typeof DropdownMenuPrimitive.Trigger>) => {
   return <DropdownMenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />;
-}
+};
 
-function DropdownMenuContent({ className, children, ...props }: ComponentProps<typeof DropdownMenuPrimitive.Content>) {
+const DropdownMenuContent = ({ className, children, ...props }: ComponentProps<typeof DropdownMenuPrimitive.Content>) => {
   const open = use(OpenContext);
   return (
     <AnimatePresence>
@@ -55,7 +55,7 @@ function DropdownMenuContent({ className, children, ...props }: ComponentProps<t
       )}
     </AnimatePresence>
   );
-}
+};
 
 const itemVariants = cva(
   "flex h-11 items-center gap-3 rounded-xl px-3 text-base outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
@@ -70,11 +70,11 @@ const itemVariants = cva(
   },
 );
 
-function DropdownMenuItem({
+const DropdownMenuItem = ({
   className,
   variant,
   ...props
-}: ComponentProps<typeof DropdownMenuPrimitive.Item> & VariantProps<typeof itemVariants>) {
+}: ComponentProps<typeof DropdownMenuPrimitive.Item> & VariantProps<typeof itemVariants>) => {
   return (
     <DropdownMenuPrimitive.Item
       data-slot="dropdown-menu-item"
@@ -82,6 +82,6 @@ function DropdownMenuItem({
       {...props}
     />
   );
-}
+};
 
 export { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger };

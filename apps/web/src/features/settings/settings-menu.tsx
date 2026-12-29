@@ -29,14 +29,14 @@ const categoriesDetail = (categories: Category[]) => {
   return t.categoriesCount(expense, categories.length - expense);
 };
 
-function Group({ title, loading, children }: { title: string; loading: boolean; children: ReactNode }) {
+const Group = ({ title, loading, children }: { title: string; loading: boolean; children: ReactNode }) => {
   return (
     <section>
       <SectionLabel>{title}</SectionLabel>
       {loading ? <RowSkeleton /> : <Card className="divide-y overflow-hidden">{children}</Card>}
     </section>
   );
-}
+};
 
 export const SettingsMenu = () => {
   const navigate = useNavigate();

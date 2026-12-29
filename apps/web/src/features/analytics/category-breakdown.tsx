@@ -10,7 +10,7 @@ import { text } from "@/lib/text";
 
 const words = text.summaryPage;
 
-function CategoryShares({ totals, type }: { totals: PeriodTotals; type: CategoryKind }) {
+const CategoryShares = ({ totals, type }: { totals: PeriodTotals; type: CategoryKind }) => {
   const rows = totals.categories.filter(({ category }) => category.kind === type);
   const totalSatang = type === "income" ? totals.incomeSatang : totals.expenseSatang;
   if (rows.length === 0) {
@@ -34,7 +34,7 @@ function CategoryShares({ totals, type }: { totals: PeriodTotals; type: Category
       </Card>
     </section>
   );
-}
+};
 
 type CategoryBreakdownProps = {
   totals: PeriodTotals;
@@ -42,7 +42,7 @@ type CategoryBreakdownProps = {
   onTypeChange: (type: CategoryKind) => void;
 };
 
-export function CategoryBreakdown({ totals, type, onTypeChange }: CategoryBreakdownProps) {
+export const CategoryBreakdown = ({ totals, type, onTypeChange }: CategoryBreakdownProps) => {
   return (
     <Tabs value={type} onValueChange={(next) => onTypeChange(next as CategoryKind)}>
       <TabsList aria-label={words.kind}>
@@ -57,4 +57,4 @@ export function CategoryBreakdown({ totals, type, onTypeChange }: CategoryBreakd
       </TabsContent>
     </Tabs>
   );
-}
+};

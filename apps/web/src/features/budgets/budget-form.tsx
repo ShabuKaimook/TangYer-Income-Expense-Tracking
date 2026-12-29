@@ -37,7 +37,7 @@ type BudgetFormProps = {
   onSaved: () => void;
 };
 
-export function BudgetForm({ month, budget, categories, spentSatang, onSaved }: BudgetFormProps) {
+export const BudgetForm = ({ month, budget, categories, spentSatang, onSaved }: BudgetFormProps) => {
   const [draft, setDraft] = useState(() =>
     toDraft(
       budget,
@@ -159,4 +159,4 @@ export function BudgetForm({ month, budget, categories, spentSatang, onSaved }: 
       </div>
     </form>
   );
-}
+};

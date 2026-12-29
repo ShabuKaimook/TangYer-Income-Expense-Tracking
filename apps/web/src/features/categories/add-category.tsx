@@ -9,7 +9,7 @@ import { text } from "@/lib/text";
 type AddCategoryProps = { kind: CategoryKind; onSaved: (kind: CategoryKind) => void };
 
 /** The button beside the title and the sheet it opens. */
-export function AddCategory({ kind, onSaved }: AddCategoryProps) {
+export const AddCategory = ({ kind, onSaved }: AddCategoryProps) => {
   const [open, setOpen] = useState(false);
   const categories = useCategories();
   const save = useSaveCategory();
@@ -47,4 +47,4 @@ export function AddCategory({ kind, onSaved }: AddCategoryProps) {
       />
     </>
   );
-}
+};

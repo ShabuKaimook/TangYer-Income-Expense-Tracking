@@ -22,16 +22,16 @@ import { cn } from "@/lib/utils";
 const amountColor = { income: "text-primary", expense: "text-foreground", transfer: "text-muted-foreground" } as const;
 
 /** Color is never the only sign: income has +, expense has -, transfer has neither. */
-export function TransactionAmount({ transaction }: { transaction: Pick<Transaction, "type" | "amountSatang"> }) {
+export const TransactionAmount = ({ transaction }: { transaction: Pick<Transaction, "type" | "amountSatang"> }) => {
   const { type, amountSatang } = transaction;
   return (
     <b className={cn("shrink-0 font-semibold", amountColor[type])}>
       {type === "transfer" ? formatBaht(amountSatang) : formatBaht(signedAmount(transaction), "always")}
     </b>
   );
-}
+};
 
-function SlipThumbnail({ url, onClick }: { url: string | null; onClick: () => void }) {
+const SlipThumbnail = ({ url, onClick }: { url: string | null; onClick: () => void }) => {
   if (!url) {
     return (
       <div className="flex h-32 w-22 shrink-0 flex-col items-center justify-center gap-2 rounded-lg bg-muted text-xs text-muted-foreground">
@@ -50,9 +50,9 @@ function SlipThumbnail({ url, onClick }: { url: string | null; onClick: () => vo
       <img src={url} alt="" loading="lazy" className="size-full object-cover object-top" />
     </button>
   );
-}
+};
 
-function TransactionDetails({ transaction, onViewSlip }: { transaction: Transaction; onViewSlip: () => void }) {
+const TransactionDetails = ({ transaction, onViewSlip }: { transaction: Transaction; onViewSlip: () => void }) => {
   const rows = [
     [text.date, formatDateTime(transaction.slipDate)],
     [text.name, transaction.name],
@@ -73,7 +73,7 @@ function TransactionDetails({ transaction, onViewSlip }: { transaction: Transact
       </dl>
     </div>
   );
-}
+};
 
 type TransactionActions = {
   onEdit: (transaction: Transaction) => void;
@@ -81,7 +81,7 @@ type TransactionActions = {
   onViewSlip: (transaction: Transaction) => void;
 };
 
-function TransactionMenu({ transaction, onEdit, onDelete }: Omit<TransactionActions, "onViewSlip"> & { transaction: Transaction }) {
+const TransactionMenu = ({ transaction, onEdit, onDelete }: Omit<TransactionActions, "onViewSlip"> & { transaction: Transaction }) => {
   // Runs after the menu gives focus back to its button, so a sheet opened by the action can return focus there too.
   const afterMenu = useRef<(() => void) | null>(null);
   return (
@@ -114,9 +114,9 @@ function TransactionMenu({ transaction, onEdit, onDelete }: Omit<TransactionActi
       </DropdownMenuContent>
     </DropdownMenu>
   );
-}
+};
 
-function TransactionRow({ transaction, onViewSlip, ...actions }: TransactionActions & { transaction: Transaction }) {
+const TransactionRow = ({ transaction, onViewSlip, ...actions }: TransactionActions & { transaction: Transaction }) => {
   const look = lookOf(transaction);
   return (
     <AccordionItem value={transaction.id}>
@@ -136,7 +136,7 @@ function TransactionRow({ transaction, onViewSlip, ...actions }: TransactionActi
       </AccordionContent>
     </AccordionItem>
   );
-}
+};
 
 type TransactionListProps = TransactionActions & {
   /** Net of each whole day, by `2026-12-29`. From the API, because a day can be only partly loaded. */
@@ -147,7 +147,7 @@ type TransactionListProps = TransactionActions & {
 };
 
 /** Grouped by day. Rows slide open, new ones slide in, and deleted ones close up. */
-export function TransactionList({ transactions, dayNets, now, defaultOpenId, ...actions }: TransactionListProps) {
+export const TransactionList = ({ transactions, dayNets, now, defaultOpenId, ...actions }: TransactionListProps) => {
   const collapse = useCollapse();
   return (
     <Accordion defaultValue={defaultOpenId}>
@@ -175,4 +175,4 @@ export function TransactionList({ transactions, dayNets, now, defaultOpenId, ...
       </AnimatePresence>
     </Accordion>
   );
-}
+};

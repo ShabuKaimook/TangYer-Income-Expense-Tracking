@@ -20,7 +20,7 @@ type IncomeExpenseChartProps = {
   onSelect: (key: string) => void;
 };
 
-function Legend() {
+const Legend = () => {
   return (
     <div className="flex gap-3 text-sm">
       <span className="flex items-center gap-1.5">
@@ -33,10 +33,10 @@ function Legend() {
       </span>
     </div>
   );
-}
+};
 
 /** Recharts draws the bars. Real buttons on top make every group tappable and readable by a screen reader. */
-export function IncomeExpenseChart({ bars, selected, onSelect }: IncomeExpenseChartProps) {
+export const IncomeExpenseChart = ({ bars, selected, onSelect }: IncomeExpenseChartProps) => {
   const current = bars.find(({ key }) => key === selected);
   const corner = bars.length > 7 ? 3 : 6;
   const radius: [number, number, number, number] = [corner, corner, 0, 0];
@@ -89,4 +89,4 @@ export function IncomeExpenseChart({ bars, selected, onSelect }: IncomeExpenseCh
       )}
     </div>
   );
-}
+};

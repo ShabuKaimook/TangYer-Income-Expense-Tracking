@@ -4,7 +4,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { text } from "@/lib/text";
 
 /** A short error with a retry button, for when older data is still on screen. */
-export function RetryRow({ message, loading, onRetry }: { message: string; loading: boolean; onRetry: () => void }) {
+export const RetryRow = ({ message, loading, onRetry }: { message: string; loading: boolean; onRetry: () => void }) => {
   return (
     <div role="alert" className="flex min-h-11 items-center justify-between gap-3 pl-1">
       <p className="text-sm text-destructive">{message}</p>
@@ -13,7 +13,7 @@ export function RetryRow({ message, loading, onRetry }: { message: string; loadi
       </Button>
     </div>
   );
-}
+};
 
 type ListEndProps = {
   total: number;
@@ -26,7 +26,7 @@ type ListEndProps = {
 };
 
 /** Loads the next page a little before the person reaches the end. */
-export function ListEnd({ total, hasMore, canLoad, failed, loading, onLoadMore }: ListEndProps) {
+export const ListEnd = ({ total, hasMore, canLoad, failed, loading, onLoadMore }: ListEndProps) => {
   const end = useRef<HTMLDivElement>(null);
   const load = useRef(onLoadMore);
   useEffect(() => {
@@ -57,4 +57,4 @@ export function ListEnd({ total, hasMore, canLoad, failed, loading, onLoadMore }
       )}
     </div>
   );
-}
+};

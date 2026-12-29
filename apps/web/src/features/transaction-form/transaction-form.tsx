@@ -41,7 +41,7 @@ type TransactionFormProps = {
   children?: ReactNode;
 };
 
-export function TransactionForm({
+export const TransactionForm = ({
   initial,
   categories,
   accounts,
@@ -53,7 +53,7 @@ export function TransactionForm({
   failed,
   onSave,
   children,
-}: TransactionFormProps) {
+}: TransactionFormProps) => {
   const [draft, setDraft] = useState(initial);
   const [tried, setTried] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -190,4 +190,4 @@ export function TransactionForm({
       </div>
     </form>
   );
-}
+};

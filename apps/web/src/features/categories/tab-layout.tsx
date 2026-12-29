@@ -10,16 +10,16 @@ import { text } from "@/lib/text";
 const t = text.categoriesPage;
 
 /** One column on phones. On desktop the summary sits beside the list. */
-export function TabLayout({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+export const TabLayout = ({ summary, children }: { summary: ReactNode; children: ReactNode }) => {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-5 lg:gap-6">
       <div className="min-w-0 lg:col-span-2">{summary}</div>
       <div className="min-w-0 lg:col-span-3">{children}</div>
     </div>
   );
-}
+};
 
-function TabSkeleton() {
+const TabSkeleton = () => {
   return (
     <div role="status" aria-label={text.loading}>
       <TabLayout
@@ -50,10 +50,10 @@ function TabSkeleton() {
       </TabLayout>
     </div>
   );
-}
+};
 
 /** What a tab shows until everything it needs has loaded. */
-export function TabFallback({ queries }: { queries: UseQueryResult<unknown>[] }) {
+export const TabFallback = ({ queries }: { queries: UseQueryResult<unknown>[] }) => {
   const failed = queries.filter(({ isError, data }) => isError && data === undefined);
   if (failed.length === 0) return <TabSkeleton />;
   return (
@@ -71,4 +71,4 @@ export function TabFallback({ queries }: { queries: UseQueryResult<unknown>[] })
       />
     </Card>
   );
-}
+};

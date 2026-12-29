@@ -10,7 +10,7 @@ import { text } from "@/lib/text";
 
 const t = text.settingsPage.user;
 
-export function EmailForm({ current }: { current: string }) {
+export const EmailForm = ({ current }: { current: string }) => {
   const update = useUpdateEmail();
   const [email, setEmail] = useState(current);
   const [error, setError] = useState<string | null>(null);
@@ -51,4 +51,4 @@ export function EmailForm({ current }: { current: string }) {
       </form>
     </Card>
   );
-}
+};

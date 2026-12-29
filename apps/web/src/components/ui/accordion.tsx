@@ -15,7 +15,7 @@ type AccordionProps = Omit<
 > & { defaultValue?: string };
 
 /** One item open at a time. Tapping the open item closes it. */
-function Accordion({ defaultValue = "", ...props }: AccordionProps) {
+const Accordion = ({ defaultValue = "", ...props }: AccordionProps) => {
   const [value, setValue] = useState(defaultValue);
   return (
     <OpenItemContext value={value}>
@@ -29,17 +29,17 @@ function Accordion({ defaultValue = "", ...props }: AccordionProps) {
       />
     </OpenItemContext>
   );
-}
+};
 
-function AccordionItem({ value, ...props }: ComponentProps<typeof AccordionPrimitive.Item>) {
+const AccordionItem = ({ value, ...props }: ComponentProps<typeof AccordionPrimitive.Item>) => {
   return (
     <ItemContext value={value}>
       <AccordionPrimitive.Item data-slot="accordion-item" value={value} {...props} />
     </ItemContext>
   );
-}
+};
 
-function AccordionTrigger({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Trigger>) {
+const AccordionTrigger = ({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Trigger>) => {
   return (
     <AccordionPrimitive.Header className="flex min-w-0 flex-1">
       <AccordionPrimitive.Trigger
@@ -58,9 +58,9 @@ function AccordionTrigger({ className, children, ...props }: ComponentProps<type
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
-}
+};
 
-function AccordionContent({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Content>) {
+const AccordionContent = ({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Content>) => {
   const open = use(OpenItemContext) === use(ItemContext);
   // No fade: the content stays solid and is uncovered as the rows below move.
   const { transition } = useCollapse();
@@ -81,6 +81,6 @@ function AccordionContent({ className, children, ...props }: ComponentProps<type
       )}
     </AnimatePresence>
   );
-}
+};
 
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

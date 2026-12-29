@@ -22,7 +22,7 @@ type DeleteSheetProps = {
   onDeleted: () => void;
 };
 
-export function DeleteSheet({ open, onOpenChange, transaction, onDeleted }: DeleteSheetProps) {
+export const DeleteSheet = ({ open, onOpenChange, transaction, onDeleted }: DeleteSheetProps) => {
   const remove = useDeleteTransaction();
   // A ref, because a closing dialog keeps drawing with the props from before the delete finished.
   const deleted = useRef(false);
@@ -78,4 +78,4 @@ export function DeleteSheet({ open, onOpenChange, transaction, onDeleted }: Dele
       }
     />
   );
-}
+};

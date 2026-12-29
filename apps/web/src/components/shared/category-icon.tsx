@@ -9,7 +9,7 @@ const tiles = {
 
 type CategoryIconProps = { look: Pick<CategoryLook, "icon" | "color">; size?: keyof typeof tiles };
 
-export function CategoryIcon({ look, size = "md" }: CategoryIconProps) {
+export const CategoryIcon = ({ look, size = "md" }: CategoryIconProps) => {
   const { icon: Icon } = categoryIcons[look.icon];
   return (
     <span
@@ -22,4 +22,4 @@ export function CategoryIcon({ look, size = "md" }: CategoryIconProps) {
       <Icon aria-hidden />
     </span>
   );
-}
+};

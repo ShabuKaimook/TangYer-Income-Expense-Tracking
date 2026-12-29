@@ -13,7 +13,7 @@ import { text } from "@/lib/text";
 
 type AccountRowProps = { account: Account; onEdit: () => void; onDelete: () => void };
 
-export function AccountRow({ account, onEdit, onDelete }: AccountRowProps) {
+export const AccountRow = ({ account, onEdit, onDelete }: AccountRowProps) => {
   // The sheet opens after the menu has given focus back, so closing the sheet returns here.
   const afterMenu = useRef<(() => void) | null>(null);
   return (
@@ -54,4 +54,4 @@ export function AccountRow({ account, onEdit, onDelete }: AccountRowProps) {
       </DropdownMenu>
     </li>
   );
-}
+};

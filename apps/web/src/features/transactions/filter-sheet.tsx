@@ -14,7 +14,7 @@ type FilterSheetProps = {
 };
 
 /** The shell of every filter: its choices, a clear button and a button that uses them. */
-export function FilterSheet({ open, onOpenChange, title, valid = true, onApply, onClear, children }: FilterSheetProps) {
+export const FilterSheet = ({ open, onOpenChange, title, valid = true, onApply, onClear, children }: FilterSheetProps) => {
   const formId = useId();
   const finish = (action: () => void) => {
     action();
@@ -45,4 +45,4 @@ export function FilterSheet({ open, onOpenChange, title, valid = true, onApply, 
       </form>
     </Sheet>
   );
-}
+};

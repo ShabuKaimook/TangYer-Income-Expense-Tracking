@@ -17,7 +17,7 @@ const blank: AccountValues = { bank: "", accountMasked: "", accountName: "" };
 
 type AccountFormProps = { id: string; initial: AccountValues; failed: boolean; onSubmit: (values: AccountValues) => void };
 
-function AccountForm({ id, initial, failed, onSubmit }: AccountFormProps) {
+const AccountForm = ({ id, initial, failed, onSubmit }: AccountFormProps) => {
   const [values, setValues] = useState(initial);
   const [tried, setTried] = useState(false);
   const set = (change: Partial<AccountValues>) => setValues((current) => ({ ...current, ...change }));
@@ -73,7 +73,7 @@ function AccountForm({ id, initial, failed, onSubmit }: AccountFormProps) {
       {failed && <SaveError>{text.settingsPage.saveFailed}</SaveError>}
     </form>
   );
-}
+};
 
 type AccountSheetProps = {
   open: boolean;
@@ -86,7 +86,7 @@ type AccountSheetProps = {
 };
 
 /** The form starts fresh each time the sheet opens. */
-export function AccountSheet({ open, onOpenChange, account, saving, failed, onSave }: AccountSheetProps) {
+export const AccountSheet = ({ open, onOpenChange, account, saving, failed, onSave }: AccountSheetProps) => {
   const formId = useId();
   return (
     <Sheet
@@ -102,4 +102,4 @@ export function AccountSheet({ open, onOpenChange, account, saving, failed, onSa
       <AccountForm id={formId} initial={account ?? blank} failed={failed} onSubmit={onSave} />
     </Sheet>
   );
-}
+};

@@ -10,7 +10,7 @@ import { formatBaht } from "@/lib/money";
 import { text } from "@/lib/text";
 
 /** Always the whole month. The category and amount filters only change the list. */
-export function MonthSummary({ month }: { month: string }) {
+export const MonthSummary = ({ month }: { month: string }) => {
   const { data, isError, isFetching, refetch } = useMonthTotals(month);
   if (data) {
     return (
@@ -47,4 +47,4 @@ export function MonthSummary({ month }: { month: string }) {
       <Skeleton className="h-33.5 rounded-2xl sm:h-35.5" />
     </div>
   );
-}
+};

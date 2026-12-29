@@ -49,7 +49,7 @@ const sections = [
   ["navigation", "Navigation"],
 ] as const;
 
-function Section({ id, note, children }: { id: (typeof sections)[number][0]; note?: string; children: ReactNode }) {
+const Section = ({ id, note, children }: { id: (typeof sections)[number][0]; note?: string; children: ReactNode }) => {
   const title = sections.find(([key]) => key === id)?.[1];
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-4 flex-col gap-4 pt-8">
@@ -62,17 +62,17 @@ function Section({ id, note, children }: { id: (typeof sections)[number][0]; not
       {children}
     </section>
   );
-}
+};
 
 /** One named example, with the way to write it. */
-function Example({ name, children }: { name: string; children: ReactNode }) {
+const Example = ({ name, children }: { name: string; children: ReactNode }) => {
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <code className="text-xs wrap-break-word text-muted-foreground">{name}</code>
       {children}
     </div>
   );
-}
+};
 
 const Row = ({ children }: { children: ReactNode }) => <div className="flex flex-wrap items-center gap-3">{children}</div>;
 const Columns = ({ children }: { children: ReactNode }) => (
@@ -97,7 +97,7 @@ const swatches = [
   ["destructive-soft", "bg-destructive-soft"],
 ] as const;
 
-function Colors() {
+const Colors = () => {
   return (
     <Section id="colors" note="ใช้ชื่อ Tailwind เท่านั้น ค่าสีอยู่ใน styles.css ที่เดียว">
       <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
@@ -120,7 +120,7 @@ function Colors() {
       </Example>
     </Section>
   );
-}
+};
 
 const typeScale = [
   ["text-3xl", "ยอดเงินหลัก", "text-3xl font-semibold"],
@@ -139,7 +139,7 @@ const radii = [
   ["rounded-full", "rounded-full"],
 ] as const;
 
-function TypeAndSizes() {
+const TypeAndSizes = () => {
   return (
     <Section id="type" note="ใช้ขนาดมาตรฐานของ Tailwind ทั้งหมด ไม่มีค่า px กำหนดเอง">
       <Card className="flex flex-col gap-3 p-4">
@@ -160,9 +160,9 @@ function TypeAndSizes() {
       </div>
     </Section>
   );
-}
+};
 
-function Buttons() {
+const Buttons = () => {
   const [saving, setSaving] = useState(false);
   const save = () => {
     setSaving(true);
@@ -215,7 +215,7 @@ function Buttons() {
       </Example>
     </Section>
   );
-}
+};
 
 const accounts = [
   { value: "kbank", label: "KBANK ••1234" },
@@ -223,7 +223,7 @@ const accounts = [
   { value: "cash", label: "เงินสด" },
 ] as const;
 
-function Forms() {
+const Forms = () => {
   const [amount, setAmount] = useState<number | null>(7050);
   const [account, setAccount] = useState<(typeof accounts)[number]["value"]>("kbank");
   return (
@@ -257,7 +257,7 @@ function Forms() {
       </Columns>
     </Section>
   );
-}
+};
 
 const periods = [
   { value: "7d", label: "7 วัน" },
@@ -268,7 +268,7 @@ const periods = [
 const allCategories: Category[] = Object.values(sampleCategories);
 const categoryOptions = allCategories.map(({ id, name }) => ({ value: id, label: name }));
 
-function Choices() {
+const Choices = () => {
   const [month, setMonth] = useState("2026-12");
   const [tab, setTab] = useState("expense");
   const [period, setPeriod] = useState<(typeof periods)[number]["value"]>("6m");
@@ -309,9 +309,9 @@ function Choices() {
       </Columns>
     </Section>
   );
-}
+};
 
-function Summary() {
+const Summary = () => {
   const [budget, setBudget] = useState<number | null>(2_500_000);
   return (
     <Section id="summary" note="หนึ่งใบต่อหน้า">
@@ -353,9 +353,9 @@ function Summary() {
       </Columns>
     </Section>
   );
-}
+};
 
-function AccordionDemo() {
+const AccordionDemo = () => {
   const items = [
     ["read", "อ่านสลิปยังไง", "ส่งรูปสลิปเข้ามา ระบบจะอ่านยอดเงิน วันที่ และผู้รับให้"],
     ["review", "รอตรวจสอบคืออะไร", "สลิปที่อ่านได้ไม่ชัด จะยังไม่นับจนกว่าจะกดยืนยัน"],
@@ -378,11 +378,11 @@ function AccordionDemo() {
       </Example>
     </Section>
   );
-}
+};
 
 type TransactionsProps = { items: Transaction[]; onDelete: (transaction: Transaction) => void; onReset: () => void };
 
-function Transactions({ items, onDelete, onReset }: TransactionsProps) {
+const Transactions = ({ items, onDelete, onReset }: TransactionsProps) => {
   const [last, setLast] = useState("ยังไม่ได้กดอะไร");
   return (
     <Section id="transactions" note="ใช้ Accordion กดแถวเพื่อดูรายละเอียด กด … เพื่อแก้ไขหรือลบ">
@@ -409,14 +409,14 @@ function Transactions({ items, onDelete, onReset }: TransactionsProps) {
       </Example>
     </Section>
   );
-}
+};
 
 const spent: Record<string, { amount: number; budget: number }> = {
   home: { amount: 873_900, budget: 900_000 },
   shopping: { amount: 216_400, budget: 200_000 },
 };
 
-function CreateCategory() {
+const CreateCategory = () => {
   const [items, setItems] = useState(allCategories);
   const [kind, setKind] = useState<CategoryKind>("expense");
   const [open, setOpen] = useState(false);
@@ -473,9 +473,9 @@ function CreateCategory() {
       />
     </Example>
   );
-}
+};
 
-function Categories() {
+const Categories = () => {
   const [food, setFood] = useState<number | null>(500_000);
   return (
     <Section id="categories">
@@ -510,9 +510,9 @@ function Categories() {
       </Columns>
     </Section>
   );
-}
+};
 
-function Chart() {
+const Chart = () => {
   const [selected, setSelected] = useState("2026-12");
   return (
     <Section id="chart" note="กดเดือนเพื่อดูยอด">
@@ -532,9 +532,9 @@ function Chart() {
       </Columns>
     </Section>
   );
-}
+};
 
-function Overlays({ onConfirm }: { onConfirm: () => void }) {
+const Overlays = ({ onConfirm }: { onConfirm: () => void }) => {
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState<string[]>(["food"]);
   return (
@@ -566,9 +566,9 @@ function Overlays({ onConfirm }: { onConfirm: () => void }) {
       </Sheet>
     </Section>
   );
-}
+};
 
-function States() {
+const States = () => {
   return (
     <Section id="states" note="ทุกหน้าต้องมีครบทั้งสามแบบ">
       <Columns>
@@ -599,7 +599,7 @@ function States() {
       </Columns>
     </Section>
   );
-}
+};
 
 export const DevPage = () => {
   const [items, setItems] = useState(transactions);

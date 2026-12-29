@@ -41,7 +41,7 @@ type CategoryFormProps = {
   onSubmit: (values: CategoryValues) => void;
 };
 
-function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormProps) {
+const CategoryForm = ({ id, initial, ownId, existing, onSubmit }: CategoryFormProps) => {
   const [values, setValues] = useState(initial);
   const [tried, setTried] = useState(false);
   const iconLabel = useId();
@@ -141,7 +141,7 @@ function CategoryForm({ id, initial, ownId, existing, onSubmit }: CategoryFormPr
       </div>
     </form>
   );
-}
+};
 
 const blank = (kind: CategoryKind): CategoryValues => ({
   kind,
@@ -164,7 +164,7 @@ type CategorySheetProps = {
 };
 
 /** Create or edit a category. The form starts fresh each time it opens. */
-export function CategorySheet({ open, onOpenChange, kind, category, existing, saving, error, onSave }: CategorySheetProps) {
+export const CategorySheet = ({ open, onOpenChange, kind, category, existing, saving, error, onSave }: CategorySheetProps) => {
   const formId = useId();
   return (
     <Sheet
@@ -195,4 +195,4 @@ export function CategorySheet({ open, onOpenChange, kind, category, existing, sa
       )}
     </Sheet>
   );
-}
+};

@@ -9,7 +9,7 @@ type SummaryCardProps = {
 };
 
 /** The green card at the top of a page. Use one per page. */
-export function SummaryCard({ label, value, action, children }: SummaryCardProps) {
+export const SummaryCard = ({ label, value, action, children }: SummaryCardProps) => {
   return (
     <section
       aria-label={label}
@@ -24,14 +24,14 @@ export function SummaryCard({ label, value, action, children }: SummaryCardProps
       {children && <div className="mt-3">{children}</div>}
     </section>
   );
-}
+};
 
 /** Small dark label inside the summary card, such as "รับ +฿28,500". */
-export function SummaryStat({ label, value }: { label: string; value: string }) {
+export const SummaryStat = ({ label, value }: { label: string; value: string }) => {
   return (
     <span className="inline-flex gap-1.5 rounded-lg bg-foreground/20 px-2.5 py-1 text-sm">
       {label}
       <b className="font-semibold">{value}</b>
     </span>
   );
-}
+};

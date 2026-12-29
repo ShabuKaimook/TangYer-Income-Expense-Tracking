@@ -20,7 +20,7 @@ const usePreview = (file: File | null) => {
 type ImageFieldProps = { file: File | null; onFileChange: (file: File | null) => void };
 
 /** An optional picture of a slip or receipt for something added by hand. */
-export function ImageField({ file, onFileChange }: ImageFieldProps) {
+export const ImageField = ({ file, onFileChange }: ImageFieldProps) => {
   const label = useId();
   const input = useRef<HTMLInputElement>(null);
   const picker = useRef<HTMLButtonElement>(null);
@@ -67,4 +67,4 @@ export function ImageField({ file, onFileChange }: ImageFieldProps) {
       )}
     </div>
   );
-}
+};

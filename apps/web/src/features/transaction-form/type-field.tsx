@@ -11,7 +11,7 @@ type TypeFieldProps = {
   error?: string;
 };
 
-export function TypeField({ value, onValueChange, hint, error }: TypeFieldProps) {
+export const TypeField = ({ value, onValueChange, hint, error }: TypeFieldProps) => {
   const messageId = useId();
   const message = error ?? hint;
   return (
@@ -37,4 +37,4 @@ export function TypeField({ value, onValueChange, hint, error }: TypeFieldProps)
       )}
     </div>
   );
-}
+};

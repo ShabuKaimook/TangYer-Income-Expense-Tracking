@@ -21,7 +21,7 @@ const drawer = { Content: DrawerContent, Title: DrawerTitle, Description: Drawer
 const dialog = { Content: DialogContent, Title: DialogTitle, Description: DialogDescription, Close: DialogClose };
 
 /** A drawer on phones and a centered dialog from md up. */
-export function Sheet({ open, onOpenChange, title, description, role = "dialog", footer, children }: SheetProps) {
+export const Sheet = ({ open, onOpenChange, title, description, role = "dialog", footer, children }: SheetProps) => {
   const wide = useMediaQuery("(min-width: 48rem)");
   // The sheet has no trigger of its own, so it remembers where focus was.
   const openedFrom = useRef<HTMLElement | null>(null);
@@ -71,4 +71,4 @@ export function Sheet({ open, onOpenChange, title, description, role = "dialog",
       {content}
     </Drawer>
   );
-}
+};

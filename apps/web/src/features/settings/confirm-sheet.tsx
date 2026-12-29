@@ -5,7 +5,7 @@ import { SaveError } from "@/features/settings/messages";
 import { text } from "@/lib/text";
 
 /** The button that opened the sheet is gone after a delete, so focus would be lost without this. */
-function FocusWhenClosed({ target }: { target: RefObject<HTMLElement | null> }) {
+const FocusWhenClosed = ({ target }: { target: RefObject<HTMLElement | null> }) => {
   useEffect(
     () => () => {
       setTimeout(() => {
@@ -15,7 +15,7 @@ function FocusWhenClosed({ target }: { target: RefObject<HTMLElement | null> }) 
     [target],
   );
   return null;
-}
+};
 
 type ConfirmSheetProps = {
   open: boolean;
@@ -30,7 +30,7 @@ type ConfirmSheetProps = {
   focusAfter: RefObject<HTMLElement | null>;
 };
 
-export function ConfirmSheet({ action, onConfirm, pending, error, focusAfter, ...sheet }: ConfirmSheetProps) {
+export const ConfirmSheet = ({ action, onConfirm, pending, error, focusAfter, ...sheet }: ConfirmSheetProps) => {
   return (
     <Sheet
       {...sheet}
@@ -50,4 +50,4 @@ export function ConfirmSheet({ action, onConfirm, pending, error, focusAfter, ..
       {error && <SaveError>{error}</SaveError>}
     </Sheet>
   );
-}
+};

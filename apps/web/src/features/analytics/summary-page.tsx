@@ -25,7 +25,7 @@ const Columns = ({ dimmed = false, children }: { dimmed?: boolean; children: Rea
   </div>
 );
 
-function EmptyPeriod() {
+const EmptyPeriod = () => {
   return (
     <Card>
       <StateMessage
@@ -40,9 +40,9 @@ function EmptyPeriod() {
       />
     </Card>
   );
-}
+};
 
-function FailedPeriod({ retrying, onRetry }: { retrying: boolean; onRetry: () => void }) {
+const FailedPeriod = ({ retrying, onRetry }: { retrying: boolean; onRetry: () => void }) => {
   return (
     <Card>
       <StateMessage
@@ -58,7 +58,7 @@ function FailedPeriod({ retrying, onRetry }: { retrying: boolean; onRetry: () =>
       />
     </Card>
   );
-}
+};
 
 type SummaryPageProps = { search: SummarySearch; onSearchChange: (search: SummarySearch) => void };
 
