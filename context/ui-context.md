@@ -167,7 +167,7 @@ components to that page.
   Spinner
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
   SideNav, Sheet, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
-  CategorySheet, ChoiceChips, MultiChips, FilterButton,
+  CategorySheet, RowMenu, ChoiceChips, MultiChips, FilterButton,
   MonthPicker, OptionSelect, MoneyInput, TransactionList, IncomeExpenseChart, SettingsRow, StateMessage,
   ListSkeleton
 
@@ -243,7 +243,11 @@ Settings, with the round `+` button in the middle.
 
 ### 5. Settings
 
-- **Money**: my bank accounts, manage categories
+- **Money**: my bank accounts, manage categories, saved names
+- **Saved names**: a shop or person with a type, a category and an
+  optional account number. The form then picks the type and category
+  by itself, says which name did it, and never replaces a choice the
+  person made.
 - **iPhone**: Shortcut connection and widget connection, each with
   its token and last use
 - **Account**: email and password, sign out

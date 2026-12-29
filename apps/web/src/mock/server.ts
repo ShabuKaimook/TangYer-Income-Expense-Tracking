@@ -1,6 +1,7 @@
 import type { Account } from "@/features/accounts/types";
 import type { MonthTotals, Period, PeriodTotals } from "@/features/analytics/types";
 import type { Budget } from "@/features/budgets/types";
+import type { Payee, PayeeInput } from "@/features/payees/types";
 import type { Slip } from "@/features/slips/types";
 import type { NewToken, Token, TokenScope } from "@/features/tokens/types";
 import type { TransactionFilters, TransactionPage } from "@/features/transactions/types";
@@ -34,7 +35,7 @@ const newId = (prefix: string) => `${prefix}-new-${nextId++}`;
 export const mockControl = {
   fail: (name: string) => failing.add(name),
   fix: () => failing.clear(),
-  clear: (name: "transactions" | "budgets" | "slips" | "tokens" | "accounts") => {
+  clear: (name: "transactions" | "budgets" | "slips" | "tokens" | "accounts" | "payees") => {
     data[name].length = 0;
   },
 };
@@ -231,6 +232,27 @@ export const accounts = {
     }),
   /** Old transactions keep the name of the bank. */
   remove: (id: string) => answer("accounts.remove", () => removeFrom(data.accounts, id)),
+};
+
+// Saved names
+
+const toPayee = ({ categoryId, ...rest }: (typeof data.payees)[number]): Payee => ({
+  ...rest,
+  category: find(data.categories, categoryId),
+});
+
+export const payees = {
+  list: () =>
+    answer("payees.list", () => data.payees.map(toPayee).sort((a, b) => a.name.localeCompare(b.name, "th"))),
+  create: (input: PayeeInput) =>
+    answer("payees.create", () => {
+      const item = { ...input, id: newId("p") };
+      data.payees.push(item);
+      return toPayee(item);
+    }),
+  update: (id: string, input: PayeeInput) =>
+    answer("payees.update", () => toPayee(Object.assign(find(data.payees, id), input))),
+  remove: (id: string) => answer("payees.remove", () => removeFrom(data.payees, id)),
 };
 
 // Slips
