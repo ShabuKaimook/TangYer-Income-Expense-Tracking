@@ -206,6 +206,8 @@ Settings, with the round `+` button in the middle.
 - Transfers have no category
 - The same form is used to add a transaction by hand and to
   confirm a slip that needs review
+- Adding by hand has an optional image of the slip or receipt, with
+  preview, change and remove
 
 ### 3. Categories
 

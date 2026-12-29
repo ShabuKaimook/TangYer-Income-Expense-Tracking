@@ -18,7 +18,10 @@ export const useTransaction = (id: string) =>
 
 export const useCreateTransaction = () => {
   const client = useQueryClient();
-  return useMutation({ mutationFn: (input: TransactionInput) => api.create(input), onSuccess: () => refreshMoney(client) });
+  return useMutation({
+    mutationFn: ({ input, image }: { input: TransactionInput; image: File | null }) => api.create(input, image),
+    onSuccess: () => refreshMoney(client),
+  });
 };
 
 export const useUpdateTransaction = (id: string) => {

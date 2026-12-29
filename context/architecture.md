@@ -90,6 +90,9 @@ Compare sender and receiver with the user's saved `accounts`.
 
 ### Slip Status
 
+An image added by hand is stored as a slip with status `done`. The AI
+does not read it, because the user already typed the details.
+
 - `processing`: image saved, AI not finished
 - `done`: transaction created
 - `needs_review`: low confidence, missing amount or date, or
@@ -119,7 +122,7 @@ Compare sender and receiver with the user's saved `accounts`.
   `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
 - **transactions**: `id`, `user_id`, `type`, `amount_satang`,
   `fee_satang`, `category_id`, `counterparty`, `memo`,
-  `slip_date`, `slip_id` (null = manual), `slip_ref`,
+  `slip_date`, `slip_id` (null = no image), `slip_ref`,
   `created_at`, `updated_at`
 - **budgets**: `user_id`, `month` (`YYYY-MM`), `amount_satang`
 - **category_budgets**: `user_id`, `month`, `category_id`,
@@ -148,7 +151,7 @@ Compare sender and receiver with the user's saved `accounts`.
 | GET                      | `/api/slips/:id/image`                  | Slip image, owner only               |
 | POST                     | `/api/slips/:id/confirm`                | Fix fields and create a transaction  |
 | POST                     | `/api/slips/:id/retry`                  | Run AI again                         |
-| GET, POST                | `/api/transactions`                     | List with filters, manual add        |
+| GET, POST                | `/api/transactions`                     | List, manual add with optional image |
 | GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
 | GET, POST, PATCH, DELETE | `/api/categories`                       | Categories                           |

@@ -133,6 +133,12 @@ export const text = {
     pickAccount: "เลือกบัญชี",
     slipImage: "รูปสลิป",
     enlargeSlip: "ขยายรูปสลิป",
+    image: "รูปสลิปหรือใบเสร็จ",
+    optional: "(ไม่บังคับ)",
+    addImage: "เพิ่มรูป",
+    changeImage: "เปลี่ยนรูป",
+    removeImage: "ลบรูป",
+    notAnImage: "ไฟล์นี้ไม่ใช่รูปภาพ เลือกไฟล์อื่น",
 
     unread: "อ่านจากสลิปไม่ได้",
     accountDeleted: (bank: string) => `บัญชี ${bank} เดิมถูกลบแล้ว เลือกบัญชีอื่นหรือเงินสด`,

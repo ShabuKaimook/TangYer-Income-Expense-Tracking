@@ -91,7 +91,9 @@ export const transactions = {
       return { items, total: all.length, nextCursor: last && start + limit < all.length ? last.id : null };
     }),
   get: (id: string) => answer("transactions.get", () => find(data.transactions, id)),
-  create: (input: TransactionInput) => answer("transactions.create", () => insert(input, null)),
+  /** The image is optional and is only kept. The AI does not read it, because the person typed the details. */
+  create: (input: TransactionInput, image: File | null = null) =>
+    answer("transactions.create", () => insert(input, image && URL.createObjectURL(image))),
   update: (id: string, input: TransactionInput) =>
     answer("transactions.update", () => Object.assign(find(data.transactions, id), fromInput(input))),
   remove: (id: string) => answer("transactions.remove", () => removeFrom(data.transactions, id)),

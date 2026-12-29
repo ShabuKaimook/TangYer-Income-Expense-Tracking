@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useRef, useState } from "react";
 import { MoneyInput } from "@/components/shared/money-input";
 import { OptionSelect } from "@/components/shared/option-select";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,8 @@ type TransactionFormProps = {
   saving: boolean;
   failed: boolean;
   onSave: (input: TransactionInput) => void;
+  /** More fields, shown after the note. */
+  children?: ReactNode;
 };
 
 export function TransactionForm({
@@ -50,6 +52,7 @@ export function TransactionForm({
   saving,
   failed,
   onSave,
+  children,
 }: TransactionFormProps) {
   const [draft, setDraft] = useState(initial);
   const [tried, setTried] = useState(false);
@@ -172,6 +175,8 @@ export function TransactionForm({
       <Field label={text.note}>
         <Textarea rows={2} value={draft.note} onChange={(event) => set({ note: event.target.value })} />
       </Field>
+
+      {children}
 
       <div className="flex flex-col gap-3">
         {failed && !saving && (
