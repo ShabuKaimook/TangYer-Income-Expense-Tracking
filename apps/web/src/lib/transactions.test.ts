@@ -33,12 +33,3 @@ test("groups by Bangkok day, not UTC day", () => {
   const days = groupByDay([make({ id: "a", slipDate: "2026-12-28T17:30:00Z" }), make({ id: "b", slipDate: "2026-12-28T16:30:00Z" })]);
   expect(days.map(({ key }) => key)).toEqual(["2026-12-29", "2026-12-28"]);
 });
-
-test("transfers do not change the day's net", () => {
-  const [day] = groupByDay([
-    make({ type: "income", amountSatang: 500 }),
-    make({ type: "expense", amountSatang: 200 }),
-    make({ type: "transfer", amountSatang: 9999 }),
-  ]);
-  expect(day?.netSatang).toBe(300);
-});

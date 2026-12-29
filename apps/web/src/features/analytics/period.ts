@@ -1,6 +1,6 @@
 import type { Period } from "@/features/analytics/types";
 import type { CategoryKind } from "@/lib/categories";
-import { dayKey, monthKey, shiftMonth } from "@/lib/date";
+import { DAY_MS, dayKey, monthKey, shiftMonth } from "@/lib/date";
 import { text } from "@/lib/text";
 
 const periods: readonly Period[] = ["7d", "1m", "6m", "12m"];
@@ -20,7 +20,6 @@ export const parseSummarySearch = ({ period, type }: Record<string, unknown>): S
 export const readSummarySearch = ({ period = defaultPeriod, type = defaultType }: SummarySearch) => ({ period, type });
 
 const monthCounts = { "1m": 1, "6m": 6, "12m": 12 } as const;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** First and last day in Bangkok, both included. Months are calendar months, and the newest one ends today. */
 export const periodDays = (period: Period, now: Date) => ({

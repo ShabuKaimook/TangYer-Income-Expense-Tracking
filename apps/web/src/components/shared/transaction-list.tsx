@@ -139,13 +139,15 @@ function TransactionRow({ transaction, onViewSlip, ...actions }: TransactionActi
 }
 
 type TransactionListProps = TransactionActions & {
+  /** Net of each whole day, by `2026-12-29`. From the API, because a day can be only partly loaded. */
+  dayNets: Readonly<Record<string, number>>;
   transactions: Transaction[];
   now: Date;
   defaultOpenId?: string;
 };
 
 /** Grouped by day. Rows slide open, new ones slide in, and deleted ones close up. */
-export function TransactionList({ transactions, now, defaultOpenId, ...actions }: TransactionListProps) {
+export function TransactionList({ transactions, dayNets, now, defaultOpenId, ...actions }: TransactionListProps) {
   const collapse = useCollapse();
   return (
     <Accordion defaultValue={defaultOpenId}>
@@ -153,7 +155,7 @@ export function TransactionList({ transactions, now, defaultOpenId, ...actions }
         {groupByDay(transactions).map((day) => (
           <motion.section key={day.key} {...collapse}>
             <div className="pb-4">
-              <SectionLabel end={day.netSatang !== 0 && <span>{formatBaht(day.netSatang, "always")}</span>}>
+              <SectionLabel end={!!dayNets[day.key] && <span>{formatBaht(dayNets[day.key] ?? 0, "always")}</span>}>
                 {formatDayLabel(day.date, now)}
               </SectionLabel>
               <Card>

@@ -10,19 +10,19 @@ change.
 
 ## Current Goal
 
-- Get the pages approved, then connect them to the real API
+- Build the API, then connect the pages to it
 
 ## Completed
 
 - Web app setup, theme and font
 - Shared components and the `/dev` page
 - Sample server, queries and routes for every page
+- All pages, with sample data: Transactions, add / edit / review form,
+  Categories, Edit budget, Summary, Settings
 
 ## In Progress
 
-- All pages, with sample data, joined on `feat/pages`: Transactions,
-  add / edit / review form, Categories, Edit budget, Summary, Settings.
-  Waiting for approval to merge into `dev`.
+- The API, one module per pull request
 
 ## Next Up
 

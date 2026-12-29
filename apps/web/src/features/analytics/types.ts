@@ -6,6 +6,7 @@ export type Period = "7d" | "1m" | "6m" | "12m";
 type Totals = {
   incomeSatang: number;
   expenseSatang: number;
+  netSatang: number;
   /** Highest first, income and expense together. Categories with no transactions are left out. */
   categories: { category: Category; amountSatang: number }[];
 };

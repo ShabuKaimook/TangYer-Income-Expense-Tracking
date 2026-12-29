@@ -25,7 +25,7 @@ import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Sheet } from "@/components/shared/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { months, now, sampleCategories, transactions } from "@/dev/sample-data";
+import { dayNets, months, now, sampleCategories, transactions } from "@/dev/sample-data";
 import { type Category, categoryColors, type CategoryKind, pickableColors } from "@/lib/categories";
 import { formatBaht } from "@/lib/money";
 import { useCollapse } from "@/lib/motion";
@@ -389,6 +389,7 @@ function Transactions({ items, onDelete, onReset }: TransactionsProps) {
       <Example name="<TransactionList transactions … />">
         <div className="max-w-xl">
           <TransactionList
+            dayNets={dayNets}
             transactions={items}
             now={now}
             defaultOpenId="1"

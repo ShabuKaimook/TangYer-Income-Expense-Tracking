@@ -48,3 +48,6 @@ export const months: ChartBar[] = labels.map((label, index) => ({
   incomeSatang: (income[index] ?? 0) * 100,
   expenseSatang: (expense[index] ?? 0) * 100,
 }));
+
+/** The API sends these. */
+export const dayNets = { "2026-12-29": -11450, "2026-12-28": 350000 };

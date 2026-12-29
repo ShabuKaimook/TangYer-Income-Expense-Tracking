@@ -16,7 +16,7 @@ const keyFormat = new Intl.DateTimeFormat("en-CA", {
   day: "2-digit",
 });
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** `2026-12-29`, for the day in Bangkok. */
 export const dayKey = (date: Date) => keyFormat.format(date);
@@ -72,3 +72,6 @@ export const weeksOfMonth = (month: string) => {
 
 /** `อ.` */
 export const formatWeekday = (day: string) => text.weekdays[new Date(day).getUTCDay()] ?? "";
+
+/** `2569` for 2026. */
+export const toBuddhistYear = (year: number) => year + 543;

@@ -56,6 +56,7 @@ export function TransactionFeed({ filters, now, narrowed, onClearFilters, ...act
   }
 
   const transactions = data.pages.flatMap((page) => page.items);
+  const dayNets = Object.assign({}, ...data.pages.map((page) => page.dayNets)) as Record<string, number>;
   const refreshFailed = isRefetchError && (
     <div className="pb-4">
       <RetryRow message={text.transactionsPage.refreshError} loading={isFetching} onRetry={() => refetch()} />
@@ -96,7 +97,7 @@ export function TransactionFeed({ filters, now, narrowed, onClearFilters, ...act
   return (
     <>
       {refreshFailed}
-      <TransactionList transactions={transactions} now={now} {...actions} />
+      <TransactionList transactions={transactions} dayNets={dayNets} now={now} {...actions} />
       <ListEnd
         total={data.pages.at(-1)?.total ?? transactions.length}
         hasMore={more.hasNextPage}

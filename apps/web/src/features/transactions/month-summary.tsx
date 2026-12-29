@@ -16,7 +16,7 @@ export function MonthSummary({ month }: { month: string }) {
     return (
       <SummaryCard
         label={text.transactionsPage.net(formatMonth(month))}
-        value={formatBaht(data.incomeSatang - data.expenseSatang, "always")}
+        value={formatBaht(data.netSatang, "always")}
       >
         <div className="flex flex-wrap gap-2">
           <SummaryStat label={text.incomeShort} value={formatBaht(data.incomeSatang, "always")} />

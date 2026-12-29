@@ -1,9 +1,8 @@
 import type { Token, TokenScope } from "@/features/tokens/types";
-import { dayKey, formatDate, toTimeInput } from "@/lib/date";
+import { DAY_MS, dayKey, formatDate, toTimeInput } from "@/lib/date";
 import { text } from "@/lib/text";
 
 const t = text.settingsPage.tokens;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The time matters for today and yesterday. After that the date is enough. */
 export const lastUseLabel = (iso: string | null, now: Date) => {

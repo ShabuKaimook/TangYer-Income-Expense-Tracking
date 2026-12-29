@@ -27,12 +27,12 @@ type PeriodSummaryProps = {
 
 /** Net, income and expense, then a chart by day, week or month. */
 export function PeriodSummary({ totals, showChart, chosenBar, onChooseBar }: PeriodSummaryProps) {
-  const { period, incomeSatang, expenseSatang, bars } = totals;
+  const { period, netSatang, incomeSatang, expenseSatang, bars } = totals;
   const now = new Date();
   const selected = visibleBar(bars, chosenBar, now);
   return (
     <div className="flex flex-col gap-4">
-      <SummaryCard label={netLabel(period, now)} value={formatBaht(incomeSatang - expenseSatang, "always")}>
+      <SummaryCard label={netLabel(period, now)} value={formatBaht(netSatang, "always")}>
         <p className="-mt-2 mb-3 text-sm">{datesOf(period, now)}</p>
         <IncomeExpenseBars incomeSatang={incomeSatang} expenseSatang={expenseSatang} />
       </SummaryCard>

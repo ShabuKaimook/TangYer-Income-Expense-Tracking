@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { formatMonth, formatMonthName } from "@/lib/date";
+import { formatMonth, formatMonthName, toBuddhistYear } from "@/lib/date";
 import { quick } from "@/lib/motion";
 import { text } from "@/lib/text";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export function MonthPicker({ value, max, onSelect }: MonthPickerProps) {
           <ChevronLeft />
         </Button>
         <p aria-live="polite" className="text-lg font-semibold">
-          {year + 543}
+          {toBuddhistYear(year)}
         </p>
         <Button variant="ghost" size="icon" aria-label={text.nextYear} onClick={() => move(1)} disabled={year >= yearOf(max)}>
           <ChevronRight />

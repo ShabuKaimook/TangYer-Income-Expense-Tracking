@@ -67,3 +67,20 @@ test("the bars add up to the period's totals", async () => {
   const [week, whole] = [await analytics.period("1m"), await analytics.month(month)];
   expect(week.expenseSatang).toBe(whole.expenseSatang);
 });
+
+test("a day's net covers the whole day, even when the page ends inside it", async () => {
+  const filters = { month: shiftMonth(month, -1) };
+  const all = await transactions.list(filters, null, 1000);
+  for (let limit = 1; limit < 12; limit++) {
+    const page = await transactions.list(filters, null, limit);
+    for (const [day, net] of Object.entries(page.dayNets)) expect(net).toBe(all.dayNets[day]!);
+  }
+}, 10_000);
+
+test("paging continues after the last row was deleted", async () => {
+  const filters = { month: shiftMonth(month, -2) };
+  const first = await transactions.list(filters, null, 5);
+  const before = await transactions.list(filters, first.nextCursor, 5);
+  await transactions.remove(first.items.at(-1)!.id);
+  expect((await transactions.list(filters, first.nextCursor, 5)).items).toEqual(before.items);
+});

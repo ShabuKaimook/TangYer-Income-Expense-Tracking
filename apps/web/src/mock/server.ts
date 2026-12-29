@@ -8,7 +8,7 @@ import type { User } from "@/features/user/types";
 import { slipImage } from "@/dev/sample-data";
 import { type Category, type CategoryKind, checkCategoryName } from "@/lib/categories";
 import { dayKey, formatDayLabel, formatMonth, formatMonthName, formatWeekday, monthKey, recentMonths, weeksOfMonth } from "@/lib/date";
-import type { Transaction, TransactionInput } from "@/lib/transactions";
+import { signedAmount, type Transaction, type TransactionInput } from "@/lib/transactions";
 import { createData } from "@/mock/data";
 
 /**
@@ -57,7 +57,9 @@ const removeFrom = <T extends { id: string }>(items: T[], id: string) => {
 
 // Transactions
 
-const newestFirst = (a: Transaction, b: Transaction) =>
+type Position = Pick<Transaction, "slipDate" | "id">;
+const dayOf = ({ slipDate }: Position) => dayKey(new Date(slipDate));
+const newestFirst = (a: Position, b: Position) =>
   Date.parse(b.slipDate) - Date.parse(a.slipDate) || b.id.localeCompare(a.id);
 
 const matches = ({ month, categoryIds, minSatang, maxSatang }: TransactionFilters) => (item: Transaction) =>
@@ -85,10 +87,18 @@ export const transactions = {
   list: (filters: TransactionFilters, cursor: string | null, limit = 30) =>
     answer("transactions.list", (): TransactionPage => {
       const all = data.transactions.filter(matches(filters)).sort(newestFirst);
-      const start = cursor ? all.findIndex(({ id }) => id === cursor) + 1 : 0;
-      const items = all.slice(start, start + limit);
+      // The cursor holds a position, not a row, so paging still works when that row was edited or deleted.
+      const [slipDate = "", id = ""] = cursor?.split("|") ?? [];
+      const rest = cursor ? all.filter((item) => newestFirst(item, { slipDate, id }) > 0) : all;
+      const items = rest.slice(0, limit);
       const last = items.at(-1);
-      return { items, total: all.length, nextCursor: last && start + limit < all.length ? last.id : null };
+      const dayNets: Record<string, number> = {};
+      const shown = new Set(items.map(dayOf));
+      for (const item of all) {
+        const day = dayOf(item);
+        if (shown.has(day)) dayNets[day] = (dayNets[day] ?? 0) + signedAmount(item);
+      }
+      return { items, total: all.length, nextCursor: last && rest.length > limit ? `${last.slipDate}|${last.id}` : null, dayNets };
     }),
   get: (id: string) => answer("transactions.get", () => find(data.transactions, id)),
   /** The image is optional and is only kept. The AI does not read it, because the person typed the details. */
@@ -154,9 +164,12 @@ const totalsOf = (items: Transaction[]) => {
     entry.amountSatang += amountSatang;
     byCategory.set(category.id, entry);
   }
+  const incomeSatang = sum(items, "income");
+  const expenseSatang = sum(items, "expense");
   return {
-    incomeSatang: sum(items, "income"),
-    expenseSatang: sum(items, "expense"),
+    incomeSatang,
+    expenseSatang,
+    netSatang: incomeSatang - expenseSatang,
     categories: [...byCategory.values()].sort((a, b) => b.amountSatang - a.amountSatang),
   };
 };
