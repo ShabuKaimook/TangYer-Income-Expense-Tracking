@@ -51,6 +51,9 @@
 - Do not add colors, fonts or component libraries that are not
   in it
 - Use CSS custom property tokens, no hardcoded hex values
+- Use only standard Tailwind sizes, no custom values in brackets
+- Check `/dev` for a shared component before making a new one
+- Keep fixed UI text in `lib/text.ts`
 
 ## API Routes
 
@@ -93,6 +96,9 @@
 - `apps/api/src/db/`: Drizzle schema and migrations
 - `apps/web/src/routes/`: pages and route definitions
 - `apps/web/src/features/`: components and queries by domain
-- `apps/web/src/components/ui/`: shadcn/ui components
+- `apps/web/src/components/ui/`: shadcn/ui style components
+- `apps/web/src/components/shared/`: components used by more than
+  one page
+- `apps/web/src/dev/`: the `/dev` component page
 - `apps/web/src/lib/`: API client and shared helpers
 - `scriptable/`: Home Screen widget scripts

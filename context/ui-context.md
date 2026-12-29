@@ -105,18 +105,23 @@ keeps the same color on every page.
 - Self-host the font with `@fontsource/prompt`. Load
   the Thai and Latin subsets in weights 400, 500 and 600.
 
-| Use                   | Size | Weight |
-| --------------------- | ---- | ------ |
-| Main amount           | 32px | 600    |
-| Page title            | 22px | 600    |
-| Card title            | 17px | 600    |
-| Body, inputs, rows    | 16px | 400    |
-| Labels, dates, badges | 13px | 500    |
+Use only the standard Tailwind scale for every size: text, spacing,
+width, height and radius. No custom values such as `text-[13px]`.
+A test in `apps/web/src/styles.test.ts` checks this.
 
-- Nothing smaller than 13px, except tab bar labels at 12px
-- Inputs are at least 16px, so iPhone does not zoom in on focus
-- Line height is at least 1.5 for body text, so Thai vowels and
-  tone marks are not cut off
+| Use                           | Class       | Weight |
+| ----------------------------- | ----------- | ------ |
+| Main amount                   | `text-3xl`  | 600    |
+| Page title                    | `text-2xl`  | 600    |
+| Card title                    | `text-lg`   | 600    |
+| Body, inputs, buttons, rows   | `text-base` | 400    |
+| Labels, dates, details, chips | `text-sm`   | 400-500 |
+| Bottom bar and chart labels   | `text-xs`   | 500    |
+
+- Inputs are always `text-base`, so iPhone does not zoom in on
+  focus
+- Component sizes are named `xs`, `sm`, `md` and `lg`. The default
+  is `md`, and every size you can tap is at least `h-11` (44px).
 
 ### Numbers and Dates
 
@@ -133,7 +138,7 @@ keeps the same color on every page.
 | ----------------- | -------------- |
 | Inline / small UI | `rounded-lg`   |
 | Buttons, inputs   | `rounded-xl`   |
-| Cards / panels    | `rounded-[18px]` |
+| Cards / panels    | `rounded-2xl`  |
 | Modals / overlays | `rounded-3xl`  |
 | Badges, `+` button | `rounded-full` |
 
@@ -145,13 +150,27 @@ keeps the same color on every page.
 - **Charts**: Recharts, through the shadcn/ui chart component
 - **Animation**: Motion (`motion/react`)
 
+## Shared Components
+
+Open `/dev` while developing to see every component, size and
+state. Use these before making anything new, and add new shared
+components to that page.
+
+- `components/ui/`: Button, Card, Badge, Field, Input, Textarea,
+  Select, Tabs, Sheet, DropdownMenu, Progress, Skeleton
+- `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
+  SideNav, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
+  ChoiceChips, MultiChips, FilterButton, MoneyInput,
+  TransactionDayCard, MonthlyChart, SettingsRow, StateMessage,
+  ListSkeleton
+
 ## Pages
 
 Reference design (visual source for these pages and widgets):
 https://claude.ai/artifact/2FpgWmhHmr1oT9SzvhPATT
 
-The bottom bar has three tabs, Transactions, Categories and
-Settings, with a round `+` button beside them.
+The bottom bar has four tabs, Transactions, Categories, Summary and
+Settings, with the round `+` button in the middle.
 
 ### 1. Transactions
 
@@ -182,17 +201,30 @@ Settings, with a round `+` button beside them.
 
 ### 3. Categories
 
+- Shows the current month
 - Tabs: Expense and Income
-- Period: 1, 6 or 12 months
-- 1 month, Expense tab: the budget card (left, spent, budget and an
-  edit button) above the category list
-- Income tab: total income instead of the budget card
-- 6 and 12 months: total, monthly average and a Recharts bar chart
-  of income and expense by month. Tap a month to see its amounts.
-- Categories are sorted from highest, each with its amount, share
-  and bar. Tapping one opens Transactions with that filter.
+- Expense tab: the budget card (left, spent, budget and an edit
+  link), then each category compared with its own budget. Over
+  budget shows red and by how much.
+- Income tab: total income, then each category with its share
+- Tapping a category opens Transactions with that filter
 
-### 4. Settings
+### 3b. Edit budget
+
+- One budget for the whole month, split between expense categories
+- Shows how much is not assigned yet. Saving is blocked while the
+  categories add up to more than the month's budget.
+- A budget stays in use every month until it is changed
+
+### 4. Summary
+
+- Period: 7 days, 1, 6 or 12 months
+- Net, income and expense for the period
+- 6 and 12 months: a bar chart of income and expense by month. Tap
+  a month to see its amounts.
+- Tabs for expense and income, with categories sorted from highest
+
+### 5. Settings
 
 - **Money**: my bank accounts, manage categories
 - **iPhone**: Shortcut connection and widget connection, each with
@@ -235,7 +267,7 @@ Both are medium size, built with Scriptable.
 
 ### Motion
 
-- Use Motion for: expanding a row, opening sheets and menus, the
+- Use Motion for: expanding a row, opening sheets, the
   active tab moving, a deleted row closing, and the budget bar
   filling
 - 150-250ms, ease-out. No bouncing, and nothing that delays a tap.

@@ -32,6 +32,9 @@ There is one deploy: Elysia serves the built React files.
 - `apps/api/src/db/`: Drizzle schema and migrations
 - `apps/web/src/routes/`: pages and route definitions
 - `apps/web/src/features/`: UI and queries for each domain
+- `apps/web/src/components/`: `ui/` for base components, `shared/`
+  for app components used by more than one page
+- `apps/web/src/dev/`: the `/dev` component page and its sample data
 - `apps/web/src/lib/`: API client and shared helpers
 - `scriptable/`: widget scripts. They only display API data and
   do not calculate totals.
@@ -117,6 +120,8 @@ Compare sender and receiver with the user's saved `accounts`.
   `slip_date`, `slip_id` (null = manual), `slip_ref`,
   `created_at`, `updated_at`
 - **budgets**: `user_id`, `month` (`YYYY-MM`), `amount_satang`
+- **category_budgets**: `user_id`, `month`, `category_id`,
+  `amount_satang`
 
 ### Constraints and Indexes
 
@@ -125,6 +130,7 @@ Compare sender and receiver with the user's saved `accounts`.
   twice.
 - Unique `(user_id, image_hash)` on slips
 - Unique `(user_id, month)` on budgets
+- Unique `(user_id, month, category_id)` on category_budgets
 - Index `(user_id, slip_date, id)` on transactions
 - Index `(user_id, category_id, slip_date)` on transactions
 
@@ -144,7 +150,7 @@ Compare sender and receiver with the user's saved `accounts`.
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
 | GET, POST, PATCH, DELETE | `/api/categories`                       | Categories                           |
 | GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
-| GET                      | `/api/analytics?months=1` (or 6, 12)    | Totals by month and category         |
+| GET                      | `/api/analytics?period=1m` (7d, 6m, 12m) | Totals by month and category         |
 | GET                      | `/api/widgets/month`                    | This month widget                    |
 | GET                      | `/api/widgets/safe-to-spend`            | Safe to spend widget (proposed)      |
 
@@ -166,6 +172,8 @@ Compare sender and receiver with the user's saved `accounts`.
 - Fees the user paid count as expense, including fees on
   transfers
 - Slips in `needs_review` are not counted
+- A month without its own budget uses the most recent earlier one
+- Category budgets cannot add up to more than the month's budget
 - Safe to spend today = `max(0, budget - spent) / days left in
   the month, including today`
 
