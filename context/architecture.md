@@ -118,8 +118,8 @@ does not read it, because the user already typed the details.
 - **api_tokens**: `id`, `user_id`, `name`, `token_hash`,
   `scope`, `last_used_at`, `revoked_at`
 - **accounts**: `id`, `user_id`, `bank`, `account_masked`,
-  `account_name`
-- **categories**: `id`, `user_id` (null = default), `name`,
+  `account_name`, `deleted_at` (old transactions keep the bank)
+- **categories**: `id`, `user_id`, `name`,
   `kind` (income / expense), `icon`, `color`
 - **slips**: `id`, `user_id`, `image_key`, `image_hash`,
   `bank`, `ai_result` (JSON), `status`, `error`, `created_at`
@@ -161,7 +161,7 @@ JSON uses camelCase. Errors are always
 | GET, POST                | `/api/transactions`                     | List, manual add with optional image |
 | GET, PATCH, DELETE       | `/api/transactions/:id`                 | Details, edit, delete                |
 | GET, POST, PATCH, DELETE | `/api/accounts`                         | Own bank accounts                    |
-| GET, POST, PATCH, DELETE | `/api/categories`                       | Categories                           |
+| GET, POST, PATCH         | `/api/categories`                       | Categories                           |
 | GET, PUT                 | `/api/budgets/:month`                   | Monthly budget                       |
 | GET                      | `/api/analytics?period=1m` (7d, 6m, 12m) | Totals by month and category         |
 | GET                      | `/api/widgets/month`                    | This month widget                    |
@@ -205,8 +205,8 @@ read `userId`, so real sessions and tokens replace that one file.
   one owner
 - Only the owner can read or change their data. There is no
   sharing and no admin view.
-- Default categories (`user_id` = null) are readable by everyone
-  and editable by no one
+- Every new user gets their own copy of the default categories and
+  can edit them
 
 ## Invariants
 
