@@ -7,7 +7,8 @@ const categories = (await call("GET", "/categories")).body as { id: string; kind
 const food = categories[0]!.id;
 const transport = categories[1]!.id;
 const salary = categories.find(({ kind }) => kind === "income")!.id;
-const account = (await call("POST", "/accounts", { bank: "KBANK", accountMasked: "x1234", accountName: "Main" })).body.id as string;
+const account = (await call("POST", "/accounts", { bank: "KBANK", accountMasked: "x1234", accountName: "Main" })).body
+  .id as string;
 
 const coffee = {
   type: "expense",
@@ -27,8 +28,21 @@ beforeEach(async () => {
 
 test("creates, reads, edits and deletes", async () => {
   const created = await add({ name: "  ร้านกาแฟ " });
-  expect(created).toMatchObject({ amountSatang: 7000, note: "ลาเต้เย็น", accountId: account, slipDate: "2026-11-10T01:12:00.000Z", bank: "KBANK", feeSatang: 0, category: { id: food, name: "อาหาร" } });
-  const edited = await call("PATCH", `/transactions/${created.id}`, { ...coffee, amountSatang: 8000, note: " ", accountId: null });
+  expect(created).toMatchObject({
+    amountSatang: 7000,
+    note: "ลาเต้เย็น",
+    accountId: account,
+    slipDate: "2026-11-10T01:12:00.000Z",
+    bank: "KBANK",
+    feeSatang: 0,
+    category: { id: food, name: "อาหาร" },
+  });
+  const edited = await call("PATCH", `/transactions/${created.id}`, {
+    ...coffee,
+    amountSatang: 8000,
+    note: " ",
+    accountId: null,
+  });
   expect(edited.body).toMatchObject({ amountSatang: 8000, note: null, bank: null });
   expect((await call("DELETE", `/transactions/${created.id}`)).status).toBe(204);
   expect((await call("GET", `/transactions/${created.id}`)).status).toBe(404);
@@ -48,7 +62,11 @@ test("refuses values that do not fit together", async () => {
     { slipDate: "2026-13-45T00:00:00Z" },
     { slipDate: "2999-01-01T00:00:00Z" },
   ];
-  for (const over of bad) expect({ over, status: (await call("POST", "/transactions", { ...coffee, ...over })).status }).toEqual({ over, status: 422 });
+  for (const over of bad)
+    expect({ over, status: (await call("POST", "/transactions", { ...coffee, ...over })).status }).toEqual({
+      over,
+      status: 422,
+    });
   expect((await add({ type: "transfer", categoryId: null })).category).toBeNull();
 });
 
@@ -94,13 +112,21 @@ test("an edit keeps the fee and a deleted account, but nothing new can use that 
   const old = (await call("POST", "/accounts", { bank: "SCB", accountMasked: "x9999", accountName: "Old" })).body.id;
   const { id } = await add({ accountId: old, feeSatang: 500 });
   await call("DELETE", `/accounts/${old}`);
-  expect((await call("PATCH", `/transactions/${id}`, { ...coffee, accountId: old })).body).toMatchObject({ bank: "SCB", feeSatang: 500 });
+  expect((await call("PATCH", `/transactions/${id}`, { ...coffee, accountId: old })).body).toMatchObject({
+    bank: "SCB",
+    feeSatang: 500,
+  });
   expect((await call("POST", "/transactions", { ...coffee, accountId: old })).status).toBe(422);
 });
 
 test("another user cannot see, change or use anything", async () => {
   const { id } = await add();
-  expect((await call("GET", "/transactions", undefined, OTHER)).body).toEqual({ items: [], total: 0, nextCursor: null, dayNets: {} });
+  expect((await call("GET", "/transactions", undefined, OTHER)).body).toEqual({
+    items: [],
+    total: 0,
+    nextCursor: null,
+    dayNets: {},
+  });
   expect((await call("GET", `/transactions/${id}`, undefined, OTHER)).status).toBe(404);
   expect((await call("PATCH", `/transactions/${id}`, coffee, OTHER)).status).toBe(404);
   expect((await call("DELETE", `/transactions/${id}`, undefined, OTHER)).status).toBe(404);

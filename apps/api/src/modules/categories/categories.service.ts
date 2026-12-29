@@ -15,28 +15,31 @@ const nameTaken = (error: unknown): never => {
   throw error;
 };
 
-export const createCategoriesService = (categories: CategoriesRepository) => {
+export const createCategoriesService = (repo: CategoriesRepository) => {
   const get = async (userId: string, id: string) => {
-    const category = await categories.find(userId, id);
+    const category = await repo.find(userId, id);
     if (!category) throw notFound("Category");
     return category;
   };
-  return {
-    list: categories.list,
-    get,
-    /** For a category named inside another request. */
-    requireOwn: async (userId: string, id: string, kind: CategoryKind) => {
-      if ((await categories.find(userId, id))?.kind !== kind) throw new AppError("invalid", `Unknown ${kind} category`);
-    },
-    create: (userId: string, values: CategoryValues) => categories.create(userId, clean(values)).catch(nameTaken),
-    update: async (userId: string, id: string, values: CategoryValues) => {
-      const { kind, ...rest } = clean(values);
-      const current = await get(userId, id);
-      // Its old transactions would move between income and expense.
-      if (current.kind !== kind) throw new AppError("invalid", "The type of a category cannot change");
-      return (await categories.update(userId, id, rest).catch(nameTaken)) ?? current;
-    },
+
+  const list = repo.list;
+
+  /** For a category named inside another request. */
+  const requireOwn = async (userId: string, id: string, kind: CategoryKind) => {
+    if ((await repo.find(userId, id))?.kind !== kind) throw new AppError("invalid", `Unknown ${kind} category`);
   };
+
+  const create = (userId: string, values: CategoryValues) => repo.create(userId, clean(values)).catch(nameTaken);
+
+  const update = async (userId: string, id: string, values: CategoryValues) => {
+    const { kind, ...rest } = clean(values);
+    const current = await get(userId, id);
+    // Its old transactions would move between income and expense.
+    if (current.kind !== kind) throw new AppError("invalid", "The type of a category cannot change");
+    return (await repo.update(userId, id, rest).catch(nameTaken)) ?? current;
+  };
+
+  return { list, get, requireOwn, create, update };
 };
 
 export type CategoriesService = ReturnType<typeof createCategoriesService>;

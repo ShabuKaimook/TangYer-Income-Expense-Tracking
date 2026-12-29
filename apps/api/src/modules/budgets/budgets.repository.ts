@@ -9,9 +9,9 @@ export type Budget = {
   categories: { categoryId: string; amountSatang: number }[];
 };
 
-export const createBudgetsRepository = (db: Db) => ({
+export const createBudgetsRepository = (db: Db) => {
   /** The budget of this month, or the latest earlier one. */
-  findInUse: async (userId: string, month: string): Promise<Budget | null> => {
+  const findInUse = async (userId: string, month: string): Promise<Budget | null> => {
     const budget = await db
       .select({ month: budgets.month, amountSatang: budgets.amountSatang })
       .from(budgets)
@@ -25,10 +25,10 @@ export const createBudgetsRepository = (db: Db) => ({
       .from(categoryBudgets)
       .where(and(eq(categoryBudgets.userId, userId), eq(categoryBudgets.month, budget.month)));
     return { ...budget, categories };
-  },
+  };
 
   /** Replaces the whole month at once, so a failure never leaves half a budget. */
-  save: async (userId: string, { month, amountSatang, categories }: Budget) => {
+  const save = async (userId: string, { month, amountSatang, categories }: Budget) => {
     const save = db
       .insert(budgets)
       .values({ userId, month, amountSatang })
@@ -39,7 +39,9 @@ export const createBudgetsRepository = (db: Db) => ({
     const rows = categories.map((category) => ({ ...category, userId, month }));
     if (rows.length) await db.batch([save, clear, db.insert(categoryBudgets).values(rows)]);
     else await db.batch([save, clear]);
-  },
-});
+  };
+
+  return { findInUse, save };
+};
 
 export type BudgetsRepository = ReturnType<typeof createBudgetsRepository>;

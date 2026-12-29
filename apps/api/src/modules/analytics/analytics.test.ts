@@ -8,7 +8,16 @@ const all = (await call("GET", "/categories")).body as { id: string; kind: strin
 const [food, transport] = [all[0]!.id, all[1]!.id];
 const salary = all.find(({ kind }) => kind === "income")!.id;
 const add = async (slipDate: string, amountSatang: number, over = {}) => {
-  const body = { type: "expense", amountSatang, categoryId: food, accountId: null, name: "x", note: null, slipDate, ...over };
+  const body = {
+    type: "expense",
+    amountSatang,
+    categoryId: food,
+    accountId: null,
+    name: "x",
+    note: null,
+    slipDate,
+    ...over,
+  };
   expect((await call("POST", "/transactions", body)).status).toBe(200);
 };
 
@@ -25,9 +34,22 @@ const analytics = createAnalyticsService(createAnalyticsRepository(db), () => ne
 
 test("a month's totals: transfers do not count, fees always do", async () => {
   const { body } = await call("GET", "/analytics/months/2026-11");
-  expect(body).toMatchObject({ month: "2026-11", incomeSatang: 9000, expenseSatang: 3140, netSatang: 5860, otherFeesSatang: 30 });
-  const amounts = (body.categories as { category: { id: string }; amountSatang: number }[]).map((row) => [row.category.id, row.amountSatang]);
-  expect(amounts).toEqual([[salary, 9000], [transport, 2000], [food, 1110]]);
+  expect(body).toMatchObject({
+    month: "2026-11",
+    incomeSatang: 9000,
+    expenseSatang: 3140,
+    netSatang: 5860,
+    otherFeesSatang: 30,
+  });
+  const amounts = (body.categories as { category: { id: string }; amountSatang: number }[]).map((row) => [
+    row.category.id,
+    row.amountSatang,
+  ]);
+  expect(amounts).toEqual([
+    [salary, 9000],
+    [transport, 2000],
+    [food, 1110],
+  ]);
 });
 
 test("7 days: one bar per day, ending today", async () => {
@@ -39,7 +61,13 @@ test("7 days: one bar per day, ending today", async () => {
 
 test("1 month: one bar per week", async () => {
   const { bars } = await analytics.period(ME, "1m");
-  expect(bars.map(({ key, expenseSatang }) => [key.slice(-2), expenseSatang])).toEqual([["01", 100], ["08", 3040], ["15", 0], ["22", 0], ["29", 0]]);
+  expect(bars.map(({ key, expenseSatang }) => [key.slice(-2), expenseSatang])).toEqual([
+    ["01", 100],
+    ["08", 3040],
+    ["15", 0],
+    ["22", 0],
+    ["29", 0],
+  ]);
 });
 
 test("6 and 12 months: one bar per Bangkok month, and the bars add up to the totals", async () => {
@@ -57,7 +85,11 @@ test("a shorter February has 4 weeks", async () => {
 });
 
 test("another user sees nothing, and bad periods are refused", async () => {
-  expect((await call("GET", "/analytics/months/2026-11", undefined, OTHER)).body).toMatchObject({ incomeSatang: 0, expenseSatang: 0, categories: [] });
+  expect((await call("GET", "/analytics/months/2026-11", undefined, OTHER)).body).toMatchObject({
+    incomeSatang: 0,
+    expenseSatang: 0,
+    categories: [],
+  });
   expect((await call("GET", "/analytics?period=12m", undefined, OTHER)).body.expenseSatang).toBe(0);
   expect((await call("GET", "/analytics?period=2y")).status).toBe(422);
   expect((await call("GET", "/analytics/months/2026-00")).status).toBe(422);

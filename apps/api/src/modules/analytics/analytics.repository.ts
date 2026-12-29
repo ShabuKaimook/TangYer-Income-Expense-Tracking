@@ -20,36 +20,37 @@ export const createAnalyticsRepository = (db: Db) => {
       gte(transactions.slipDate, startOfDay(from)),
       lt(transactions.slipDate, startOfDay(to)),
     );
-  return {
-    /** Days without transactions are left out. */
-    totalsByDay: (userId: string, range: DayRange) => {
-      const day = dayOf(transactions.slipDate);
-      return db
-        .select({ day, incomeSatang: income, expenseSatang: expense })
-        .from(transactions)
-        .where(inRange(userId, range))
-        .groupBy(day);
-    },
 
-    /** Highest first, income and expense together. */
-    totalsByCategory: (userId: string, range: DayRange) =>
-      db
-        .select({
-          category: {
-            id: categories.id,
-            kind: categories.kind,
-            name: categories.name,
-            icon: categories.icon,
-            color: categories.color,
-          },
-          amountSatang: categoryAmount,
-        })
-        .from(transactions)
-        .innerJoin(categories, eq(categories.id, transactions.categoryId))
-        .where(inRange(userId, range))
-        .groupBy(categories.id)
-        .orderBy(desc(categoryAmount), categories.id),
+  /** Days without transactions are left out. */
+  const totalsByDay = (userId: string, range: DayRange) => {
+    const day = dayOf(transactions.slipDate);
+    return db
+      .select({ day, incomeSatang: income, expenseSatang: expense })
+      .from(transactions)
+      .where(inRange(userId, range))
+      .groupBy(day);
   };
+
+  /** Highest first, income and expense together. */
+  const totalsByCategory = (userId: string, range: DayRange) =>
+    db
+      .select({
+        category: {
+          id: categories.id,
+          kind: categories.kind,
+          name: categories.name,
+          icon: categories.icon,
+          color: categories.color,
+        },
+        amountSatang: categoryAmount,
+      })
+      .from(transactions)
+      .innerJoin(categories, eq(categories.id, transactions.categoryId))
+      .where(inRange(userId, range))
+      .groupBy(categories.id)
+      .orderBy(desc(categoryAmount), categories.id);
+
+  return { totalsByDay, totalsByCategory };
 };
 
 export type AnalyticsRepository = ReturnType<typeof createAnalyticsRepository>;

@@ -4,8 +4,30 @@ import type { CategoriesHandler } from "@/modules/categories/categories.handler"
 
 /** Same keys as `lib/categories.ts` in the web app. Gray and the transfer icon belong to transfers. */
 const icons = [
-  "utensils", "coffee", "bag", "cart", "shirt", "gift", "house", "zap", "phone", "car", "bus", "fuel",
-  "plane", "ticket", "game", "heart", "pill", "gym", "school", "book", "pet", "cash", "work", "savings",
+  "utensils",
+  "coffee",
+  "bag",
+  "cart",
+  "shirt",
+  "gift",
+  "house",
+  "zap",
+  "phone",
+  "car",
+  "bus",
+  "fuel",
+  "plane",
+  "ticket",
+  "game",
+  "heart",
+  "pill",
+  "gym",
+  "school",
+  "book",
+  "pet",
+  "cash",
+  "work",
+  "savings",
 ] as const;
 const colors = ["orange", "blue", "pink", "indigo", "purple", "teal", "green", "lime"] as const;
 

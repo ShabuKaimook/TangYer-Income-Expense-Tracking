@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { createDb, type Db } from "@/db/client";
 import { categories, users } from "@/db/schema";
-import { env } from "@/lib/env";
+import { env } from "@/env";
 import { FAKE_USER_ID } from "@/lib/fake-auth";
 import { defaultCategories } from "@/modules/categories/default-categories";
 
