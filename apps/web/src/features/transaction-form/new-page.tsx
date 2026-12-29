@@ -21,6 +21,7 @@ export const NewTransactionPage = () => {
         <TransactionForm
           {...options.data}
           initial={initial}
+          typeIsDefault
           saving={create.isPending}
           failed={create.isError}
           // Replaces the form, so going back does not open an empty one.

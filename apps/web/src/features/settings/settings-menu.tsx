@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { KeyRound, Landmark, LayoutGrid, LogOut, Tag, Upload } from "lucide-react";
+import { KeyRound, Landmark, LayoutGrid, LogOut, Store, Tag, Upload } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { Page, PageHeader, SectionLabel } from "@/components/shared/page";
 import { SettingsRow } from "@/components/shared/settings-row";
@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { useAccounts } from "@/features/accounts/queries";
 import type { Account } from "@/features/accounts/types";
 import { useCategories } from "@/features/categories/queries";
+import { usePayees } from "@/features/payees/queries";
 import { LoadError } from "@/features/settings/messages";
 import { RowSkeleton } from "@/features/settings/row-skeleton";
 import { connectionDetail } from "@/features/tokens/last-use";
@@ -42,11 +43,12 @@ export const SettingsMenu = () => {
   const navigate = useNavigate();
   const accounts = useAccounts();
   const categories = useCategories();
+  const payees = usePayees();
   const tokens = useTokens();
   const user = useUser();
   const [signOutOpen, setSignOutOpen] = useState(false);
 
-  const failed = [accounts, categories, tokens, user].filter(({ data, isError }) => isError && !data);
+  const failed = [accounts, categories, payees, tokens, user].filter(({ data, isError }) => isError && !data);
   const now = new Date();
 
   return (
@@ -61,7 +63,7 @@ export const SettingsMenu = () => {
         )}
 
         {/* The rows still work when their details fail to load. */}
-        <Group title={t.money} loading={accounts.isPending || categories.isPending}>
+        <Group title={t.money} loading={accounts.isPending || categories.isPending || payees.isPending}>
           <SettingsRow
             icon={Landmark}
             label={t.accountsRow}
@@ -73,6 +75,12 @@ export const SettingsMenu = () => {
             label={t.categoriesRow}
             detail={categories.data ? categoriesDetail(categories.data) : t.detailFailed}
             onClick={() => navigate({ to: "/settings/categories" })}
+          />
+          <SettingsRow
+            icon={Store}
+            label={t.payees.title}
+            detail={payees.data ? t.payees.count(payees.data.length) : t.detailFailed}
+            onClick={() => navigate({ to: "/settings/payees" })}
           />
         </Group>
 

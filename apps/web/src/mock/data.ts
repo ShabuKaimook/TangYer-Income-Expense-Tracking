@@ -69,6 +69,11 @@ export const createData = (now: Date) => {
     { id: "scb", bank: "SCB", accountMasked: "xxx-x-x5678-x", accountName: "บัญชีออมทรัพย์" },
   ];
 
+  const payees = [
+    { id: "payee-1", name: "แมคโคร", accountMasked: null as string | null, categoryId: "food" },
+    { id: "payee-2", name: "บริษัท ตัวอย่าง", accountMasked: "xxx-x-x9876-x", categoryId: "salary" },
+  ];
+
   const budgets: Budget[] = [
     {
       month: shiftMonth(monthKey(now), -3),
@@ -109,6 +114,7 @@ export const createData = (now: Date) => {
     transactions,
     categories: Object.values(sampleCategories),
     accounts,
+    payees,
     budgets,
     slips,
     tokens,
