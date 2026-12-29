@@ -1,14 +1,9 @@
 import { AppError, notFound } from "@/lib/errors";
+import { cleanMaskedNumber } from "@/lib/masked-number";
 import type { AccountsRepository, AccountValues } from "@/modules/accounts/accounts.repository";
 
-const MAX_DIGITS = 7;
-
 const clean = (values: AccountValues): AccountValues => {
-  const accountMasked = values.accountMasked.trim().toLowerCase();
-  const digits = accountMasked.replace(/\D/g, "").length;
-  // Slips show only a few digits. A full account number must never be stored.
-  if (!/^[\dx-]+$/.test(accountMasked) || digits < 3 || digits > MAX_DIGITS)
-    throw new AppError("invalid", `Use the masked number from a slip, with 3 to ${MAX_DIGITS} digits`);
+  const accountMasked = cleanMaskedNumber(values.accountMasked);
   const [bank, accountName] = [values.bank.trim(), values.accountName.trim()];
   if (!bank || !accountName) throw new AppError("invalid", "Bank and account name are required");
   return { bank, accountMasked, accountName };
