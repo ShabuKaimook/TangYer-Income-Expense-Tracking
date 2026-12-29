@@ -1,48 +1,41 @@
 import { useState } from "react";
-import { FilterButton, MultiChips } from "@/components/shared/chips";
-import { FilterSheet } from "@/features/transactions/filter-sheet";
-import { type TransactionSearch, toFilters } from "@/features/transactions/filters";
-import { formatMonth, recentMonths } from "@/lib/date";
+import { FilterButton } from "@/components/shared/chips";
+import { MonthPicker } from "@/components/shared/month-picker";
+import { Sheet } from "@/components/shared/sheet";
+import { Button } from "@/components/ui/button";
+import type { TransactionSearch } from "@/features/transactions/filters";
+import { formatMonth } from "@/lib/date";
 import { text } from "@/lib/text";
 
 export type FilterProps = {
   search: TransactionSearch;
   currentMonth: string;
-  now: Date;
   onChange: (change: Partial<TransactionSearch>) => void;
 };
 
-export function MonthFilter({ search, currentMonth, now, onChange }: FilterProps) {
+/** Only one month can be chosen, so a tap uses it right away. */
+export function MonthFilter({ search, currentMonth, onChange }: FilterProps) {
   const applied = search.month ?? currentMonth;
   const [open, setOpen] = useState(false);
-  const [month, setMonth] = useState(applied);
-  const options = recentMonths(now, 13).map((value) => ({ value, label: formatMonth(value) }));
+  const pick = (month: string) => {
+    onChange({ month });
+    setOpen(false);
+  };
   return (
     <>
-      <FilterButton
-        label={formatMonth(applied)}
-        active={applied !== currentMonth}
-        onClick={() => {
-          setMonth(applied);
-          setOpen(true);
-        }}
-      />
-      <FilterSheet
+      <FilterButton label={formatMonth(applied)} active={applied !== currentMonth} onClick={() => setOpen(true)} />
+      <Sheet
         open={open}
         onOpenChange={setOpen}
         title={text.transactionsPage.monthTitle}
-        filters={toFilters({ ...search, month }, currentMonth)}
-        onApply={() => onChange({ month })}
-        onClear={() => onChange({ month: undefined })}
+        footer={
+          <Button variant="outline" block onClick={() => pick(currentMonth)}>
+            {text.transactionsPage.thisMonth}
+          </Button>
+        }
       >
-        {/* ChoiceChips keeps everything on one row, and 13 months need several. The newest tap wins, so one stays chosen. */}
-        <MultiChips
-          label={text.transactionsPage.monthTitle}
-          options={options}
-          value={[month]}
-          onValueChange={(next) => setMonth(next.find((value) => value !== month) ?? month)}
-        />
-      </FilterSheet>
+        <MonthPicker value={applied} max={currentMonth} onSelect={pick} />
+      </Sheet>
     </>
   );
 }

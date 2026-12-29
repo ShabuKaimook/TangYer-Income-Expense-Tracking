@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCategories } from "@/features/categories/queries";
 import { FilterSheet } from "@/features/transactions/filter-sheet";
-import { toFilters } from "@/features/transactions/filters";
 import type { FilterProps } from "@/features/transactions/month-filter";
 import type { Category } from "@/lib/categories";
 import { text } from "@/lib/text";
@@ -56,7 +55,7 @@ function CategoryChoices({ value, onValueChange }: { value: string[]; onValueCha
   );
 }
 
-export function CategoryFilter({ search, currentMonth, onChange }: FilterProps) {
+export function CategoryFilter({ search, onChange }: FilterProps) {
   const applied = search.categories ?? [];
   const { data } = useCategories();
   const [open, setOpen] = useState(false);
@@ -75,7 +74,6 @@ export function CategoryFilter({ search, currentMonth, onChange }: FilterProps) 
         open={open}
         onOpenChange={setOpen}
         title={text.transactionsPage.categoryTitle}
-        filters={toFilters({ ...search, categories }, currentMonth)}
         onApply={() => onChange({ categories })}
         onClear={() => onChange({ categories: undefined })}
       >

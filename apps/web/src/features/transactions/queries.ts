@@ -1,4 +1,4 @@
-import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { TransactionFilters } from "@/features/transactions/types";
 import { refreshMoney } from "@/lib/query";
 import type { TransactionInput } from "@/lib/transactions";
@@ -11,15 +11,6 @@ export const useTransactions = (filters: TransactionFilters) =>
     queryFn: ({ pageParam }) => api.list(filters, pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.nextCursor,
-  });
-
-/** How many match, for the button in a filter sheet. */
-export const useTransactionCount = (filters: TransactionFilters, enabled = true) =>
-  useQuery({
-    queryKey: ["transactions", "count", filters],
-    queryFn: async () => (await api.list(filters, null, 1)).total,
-    placeholderData: keepPreviousData,
-    enabled,
   });
 
 export const useTransaction = (id: string) =>

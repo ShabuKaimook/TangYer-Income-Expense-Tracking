@@ -3,11 +3,11 @@ import { FilterButton } from "@/components/shared/chips";
 import { MoneyInput } from "@/components/shared/money-input";
 import { Field } from "@/components/ui/field";
 import { FilterSheet } from "@/features/transactions/filter-sheet";
-import { amountLabel, isRangeValid, toFilters } from "@/features/transactions/filters";
+import { amountLabel, isRangeValid } from "@/features/transactions/filters";
 import type { FilterProps } from "@/features/transactions/month-filter";
 import { text } from "@/lib/text";
 
-export function AmountFilter({ search, currentMonth, onChange }: FilterProps) {
+export function AmountFilter({ search, onChange }: FilterProps) {
   const [open, setOpen] = useState(false);
   const [min, setMin] = useState<number | null>(null);
   const [max, setMax] = useState<number | null>(null);
@@ -28,7 +28,6 @@ export function AmountFilter({ search, currentMonth, onChange }: FilterProps) {
         open={open}
         onOpenChange={setOpen}
         title={text.transactionsPage.amountTitle}
-        filters={toFilters({ ...search, ...range }, currentMonth)}
         valid={valid}
         onApply={() => onChange(range)}
         onClear={() => onChange({ min: undefined, max: undefined })}

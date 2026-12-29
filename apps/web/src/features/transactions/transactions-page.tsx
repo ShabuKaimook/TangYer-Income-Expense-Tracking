@@ -35,7 +35,7 @@ export function TransactionsPage({ search }: { search: TransactionSearch }) {
       <div className="flex flex-col gap-4 xl:grid xl:grid-cols-5 xl:items-start xl:gap-6">
         <div className="flex flex-col gap-4 xl:sticky xl:top-8 xl:col-span-2">
           <MonthSummary month={filters.month ?? currentMonth} />
-          <FilterBar search={search} currentMonth={currentMonth} now={now} onChange={change} />
+          <FilterBar search={search} currentMonth={currentMonth} onChange={change} />
         </div>
         <section ref={list} tabIndex={-1} aria-label={text.transactionsPage.list} className="mt-3 min-w-0 outline-none xl:col-span-3 xl:mt-0">
           <TransactionFeed

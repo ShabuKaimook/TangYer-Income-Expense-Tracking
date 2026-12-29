@@ -4,6 +4,7 @@ import { type ReactNode, useState } from "react";
 import { BottomNav, SideNav } from "@/components/shared/app-nav";
 import { CategoryField, CategoryIcon, CategoryRow } from "@/components/shared/category";
 import { CategorySheet } from "@/components/shared/category-form";
+import { MonthPicker } from "@/components/shared/month-picker";
 import { ChoiceChips, FilterButton, MultiChips } from "@/components/shared/chips";
 import { MoneyInput } from "@/components/shared/money-input";
 import { MonthlyChart } from "@/components/shared/monthly-chart";
@@ -266,6 +267,7 @@ const allCategories: Category[] = Object.values(sampleCategories);
 const categoryOptions = allCategories.map(({ id, name }) => ({ value: id, label: name }));
 
 function Choices() {
+  const [month, setMonth] = useState("2026-12");
   const [tab, setTab] = useState("expense");
   const [period, setPeriod] = useState<(typeof periods)[number]["value"]>("6m");
   const [picked, setPicked] = useState<string[]>(["food", "transport"]);
@@ -281,6 +283,11 @@ function Choices() {
             <TabsContent value="expense">เนื้อหารายจ่าย</TabsContent>
             <TabsContent value="income">เนื้อหารายรับ</TabsContent>
           </Tabs>
+        </Example>
+        <Example name="<MonthPicker value max onSelect />">
+          <Card className="p-4">
+            <MonthPicker value={month} max="2026-12" onSelect={setMonth} />
+          </Card>
         </Example>
         <Example name="<ChoiceChips /> เลือกได้หนึ่งอย่าง">
           <ChoiceChips label="ช่วงเวลา" options={periods} value={period} onValueChange={setPeriod} />

@@ -168,7 +168,7 @@ components to that page.
 - `components/shared/`: Page, PageHeader, SectionLabel, BottomNav,
   SideNav, Sheet, SummaryCard, CategoryIcon, CategoryRow, CategoryField,
   CategorySheet, ChoiceChips, MultiChips, FilterButton,
-  OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
+  MonthPicker, OptionSelect, MoneyInput, TransactionList, MonthlyChart, SettingsRow, StateMessage,
   ListSkeleton
 
 ## Pages
@@ -193,8 +193,9 @@ Settings, with the round `+` button in the middle.
 - The `...` button opens a menu: Edit and Delete. Delete always
   asks for confirmation.
 - Filter buttons: month, category (more than one) and amount
-  (minimum and maximum). Each opens a bottom sheet with a button
-  that shows how many results match.
+  (minimum and maximum). Each opens a bottom sheet. The month sheet
+  shows one year at a time with arrows, and a tap uses that month
+  right away.
 - A "needs review" badge shows how many slips are waiting
 
 ### 2. Edit
