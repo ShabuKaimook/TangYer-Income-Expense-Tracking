@@ -2,6 +2,10 @@ import { Elysia } from "elysia";
 import type { Db } from "@/db/client";
 import { AppError, statusOf } from "@/lib/errors";
 import { createFakeAuth } from "@/lib/fake-auth";
+import { createAccountsHandler } from "@/modules/accounts/accounts.handler";
+import { createAccountsRepository } from "@/modules/accounts/accounts.repository";
+import { createAccountsRouter } from "@/modules/accounts/accounts.router";
+import { createAccountsService } from "@/modules/accounts/accounts.service";
 import { createUsersHandler } from "@/modules/users/users.handler";
 import { createUsersRepository } from "@/modules/users/users.repository";
 import { createUsersRouter } from "@/modules/users/users.router";
@@ -12,6 +16,7 @@ const errorBody = (code: string, message: string) => ({ error: { code, message }
 /** Builds every module: repository, then service, then handler, then router. */
 export const createApp = (db: Db) => {
   const users = createUsersService(createUsersRepository(db));
+  const accounts = createAccountsService(createAccountsRepository(db));
   const auth = createFakeAuth(users.exists);
 
   return new Elysia({ prefix: "/api" })
@@ -25,7 +30,8 @@ export const createApp = (db: Db) => {
       return status(500, errorBody("failed", "Something went wrong"));
     })
     .get("/health", () => ({ ok: true }))
-    .use(createUsersRouter(auth, createUsersHandler(users)));
+    .use(createUsersRouter(auth, createUsersHandler(users)))
+    .use(createAccountsRouter(auth, createAccountsHandler(accounts)));
 };
 
 export type App = ReturnType<typeof createApp>;
