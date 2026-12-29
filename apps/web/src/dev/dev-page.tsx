@@ -160,6 +160,11 @@ function TypeAndSizes() {
 }
 
 function Buttons() {
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    setSaving(true);
+    setTimeout(() => setSaving(false), 4000);
+  };
   return (
     <Section id="buttons" note="ทุกขนาดสูงอย่างน้อย 44px ให้กดง่าย">
       <Example name="variant='primary | outline | secondary | ghost | destructive'">
@@ -186,8 +191,8 @@ function Buttons() {
       </Example>
       <Example name="loading, disabled, block">
         <div className="flex max-w-sm flex-col gap-3">
-          <Button block loading>
-            กำลังบันทึก
+          <Button block loading={saving} onClick={save}>
+            {saving ? "กำลังบันทึก" : "กดเพื่อดูตอนโหลด"}
           </Button>
           <Button block disabled>
             บันทึก

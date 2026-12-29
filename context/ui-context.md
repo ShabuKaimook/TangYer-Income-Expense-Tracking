@@ -287,6 +287,10 @@ Both are medium size, built with Scriptable.
 - **Tabs and period**: the green pill slides to the new choice, and
   tab content slides in from the side it is on
 - **Dropdowns and selects**: slide down from their button
+- **Accordion**: opens without fading. The arrow and the rows below
+  move with the same time and curve (250ms, `ease-in-out`).
+- **Loops**: anything that animates forever gets its own layer, so it
+  does not repaint the page and slow other motion
 - **Lists**: a row slides open, a new row slides in, and a deleted
   row closes up
 - **Sheets**: on phones, the shadcn/ui Drawer slides fully up from

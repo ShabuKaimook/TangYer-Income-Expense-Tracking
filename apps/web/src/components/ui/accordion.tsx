@@ -53,7 +53,7 @@ function AccordionTrigger({ className, children, ...props }: ComponentProps<type
         {children}
         <ChevronDownIcon
           aria-hidden
-          className="pointer-events-none size-5 shrink-0 text-muted-foreground transition-transform duration-200"
+          className="pointer-events-none size-5 shrink-0 text-muted-foreground transition-transform duration-250 ease-in-out motion-reduce:transition-none"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -62,12 +62,19 @@ function AccordionTrigger({ className, children, ...props }: ComponentProps<type
 
 function AccordionContent({ className, children, ...props }: ComponentProps<typeof AccordionPrimitive.Content>) {
   const open = use(OpenItemContext) === use(ItemContext);
-  const collapse = useCollapse();
+  // No fade: the content stays solid and is uncovered as the rows below move.
+  const { transition } = useCollapse();
   return (
     <AnimatePresence initial={false}>
       {open && (
         <AccordionPrimitive.Content key="content" data-slot="accordion-content" forceMount asChild {...props}>
-          <motion.div className="overflow-hidden" {...collapse}>
+          <motion.div
+            className="overflow-hidden"
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={transition}
+          >
             <div className={className}>{children}</div>
           </motion.div>
         </AccordionPrimitive.Content>
