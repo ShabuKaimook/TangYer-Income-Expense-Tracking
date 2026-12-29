@@ -1,8 +1,7 @@
 import { beforeEach, expect, test } from "bun:test";
-import { transactions } from "@/db/schema";
 import { createTestApp, OTHER } from "../../../test/app";
 
-const { db, call } = await createTestApp();
+const { database, call } = await createTestApp();
 const categories = (await call("GET", "/categories")).body as { id: string; kind: string }[];
 const food = categories[0]!.id;
 const transport = categories[1]!.id;
@@ -23,7 +22,7 @@ const add = async (over = {}) => (await call("POST", "/transactions", { ...coffe
 const list = async (query = "") => (await call("GET", `/transactions${query}`)).body;
 
 beforeEach(async () => {
-  await db.delete(transactions);
+  await database.db.delete(database.tables.transactions);
 });
 
 test("creates, reads, edits and deletes", async () => {

@@ -1,12 +1,14 @@
 import { and, asc, eq } from "drizzle-orm";
-import type { Db } from "@/db/client";
-import { slips } from "@/db/schema";
+import { first } from "@/db/first";
+import type { Database, Tables } from "@/db/database";
 
-export type SlipValues = Pick<typeof slips.$inferInsert, "imageKey" | "imageType" | "imageHash" | "status"> & {
+export type SlipValues = Pick<Tables["slips"]["$inferInsert"], "imageKey" | "imageType" | "imageHash" | "status"> & {
   id: string;
 };
 
-export const createSlipsRepository = (db: Db) => {
+export const createSlipsRepository = ({ db, tables }: Database) => {
+  const { slips } = tables;
+
   const mine = (userId: string, id: string) => and(eq(slips.userId, userId), eq(slips.id, id));
 
   /** Oldest first, so the first one in is the first one fixed. */
@@ -18,11 +20,12 @@ export const createSlipsRepository = (db: Db) => {
       .orderBy(asc(slips.createdAt), asc(slips.id));
 
   const find = (userId: string, id: string) =>
-    db
-      .select({ id: slips.id, status: slips.status, imageKey: slips.imageKey, imageType: slips.imageType })
-      .from(slips)
-      .where(mine(userId, id))
-      .get();
+    first(
+      db
+        .select({ id: slips.id, status: slips.status, imageKey: slips.imageKey, imageType: slips.imageType })
+        .from(slips)
+        .where(mine(userId, id)),
+    );
 
   const hasImage = async (userId: string, imageHash: string) =>
     (await db.$count(slips, and(eq(slips.userId, userId), eq(slips.imageHash, imageHash)))) > 0;
@@ -32,7 +35,7 @@ export const createSlipsRepository = (db: Db) => {
   };
 
   const remove = (userId: string, id: string) =>
-    db.delete(slips).where(mine(userId, id)).returning({ imageKey: slips.imageKey }).get();
+    first(db.delete(slips).where(mine(userId, id)).returning({ imageKey: slips.imageKey }));
 
   return { listToReview, find, hasImage, create, remove };
 };

@@ -113,6 +113,14 @@ export const createAccountsService = (repo: AccountsRepository) => {
 - Convert Buddhist years before saving, and group by
   `Asia/Bangkok`
 - Change the schema only through Drizzle migrations
+- The app runs on SQLite and Postgres. Change a table in both
+  `db/sqlite/schema.ts` and `db/postgres/schema.ts`, then run
+  `bun run db:generate`. The type check fails when they differ.
+- A repository gets `{ db, tables, runAll, dayOf }` and never imports a
+  schema or a driver. Use `first()` for one row, `runAll` to save
+  several things at once, and `dayOf` to group by day. Other raw SQL
+  must work in both.
+- `bun run test` runs every API test on both databases
 - Never commit real slips or secrets to the repository
 
 ## Testing

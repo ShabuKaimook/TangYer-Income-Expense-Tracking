@@ -1,19 +1,25 @@
 import { and, desc, eq, gte, lt, sql } from "drizzle-orm";
-import type { Db } from "@/db/client";
-import { categories, transactions } from "@/db/schema";
-import { dayOf, startOfDay } from "@/lib/date";
+import type { Database } from "@/db/database";
+import { startOfDay } from "@/lib/date";
 
 /** `from` is included, `to` is not. Both are Bangkok days. */
 export type DayRange = { from: string; to: string };
 
-const { type, amountSatang, feeSatang } = transactions;
+export const createAnalyticsRepository = ({ db, tables, dayOf }: Database) => {
+  const { categories, transactions } = tables;
 
-const income = sql<number>`sum(case ${type} when 'income' then ${amountSatang} else 0 end)`;
-/** Fees are money the user paid, also on transfers and on income. */
-const expense = sql<number>`sum(case ${type} when 'expense' then ${amountSatang} else 0 end + ${feeSatang})`;
-const categoryAmount = sql<number>`sum(${amountSatang} + case ${type} when 'expense' then ${feeSatang} else 0 end)`;
+  const { type, amountSatang, feeSatang } = transactions;
 
-export const createAnalyticsRepository = (db: Db) => {
+  const income = sql<number>`sum(case ${type} when 'income' then ${amountSatang} else 0 end)`.mapWith(Number);
+
+  /** Fees are money the user paid, also on transfers and on income. */
+  const expense = sql<number>`sum(case ${type} when 'expense' then ${amountSatang} else 0 end + ${feeSatang})`.mapWith(
+    Number,
+  );
+
+  const categoryAmount =
+    sql<number>`sum(${amountSatang} + case ${type} when 'expense' then ${feeSatang} else 0 end)`.mapWith(Number);
+
   const inRange = (userId: string, { from, to }: DayRange) =>
     and(
       eq(transactions.userId, userId),

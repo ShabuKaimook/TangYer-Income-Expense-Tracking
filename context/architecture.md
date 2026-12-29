@@ -13,7 +13,7 @@
 | Charts        | Recharts                         | Monthly chart and progress bars             |
 | Animation     | Motion                           | Small interface animations                  |
 | Auth          | Email + password, scoped tokens  | Web sessions, Shortcut and widget access    |
-| Database      | Turso (libSQL) + Drizzle ORM     | All structured data                         |
+| Database      | SQLite, Turso or Postgres + Drizzle | All structured data. `DATABASE_URL` decides |
 | Image storage | Cloudflare R2 or similar         | Private slip images                         |
 | Slip reading  | Vision model, structured JSON    | Detects bank and extracts slip details      |
 | Upload        | iOS Shortcuts                    | Sends slip images to the API                |
@@ -29,7 +29,8 @@ There is one deploy: Elysia serves the built React files.
   service and repository
 - `apps/api/src/lib/`: AI client, image storage, date and money
   helpers. No business rules.
-- `apps/api/src/db/`: Drizzle schema and migrations
+- `apps/api/src/db/`: opens the database in `DATABASE_URL`. `sqlite/`
+  and `postgres/` each have their schema and migrations.
 - `apps/web/src/routes/`: pages and route definitions
 - `apps/web/src/features/`: UI and queries for each domain
 - `apps/web/src/components/`: `ui/` for base components, `shared/`
@@ -118,7 +119,7 @@ does not read it, because the user already typed the details.
 
 ## Storage Model
 
-- **Database (Turso)**: users, tokens, accounts, categories,
+- **Database (SQLite, Turso or Postgres)**: users, tokens, accounts, categories,
   slip records and AI results, transactions, budgets
 - **Object storage (private bucket)**: original slip images.
   The database stores only `image_key` and `image_hash`.

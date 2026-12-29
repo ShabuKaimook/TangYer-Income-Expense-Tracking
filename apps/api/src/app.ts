@@ -1,5 +1,5 @@
 import { Elysia } from "elysia";
-import type { Db } from "@/db/client";
+import type { Database } from "@/db/database";
 import { AppError, statusOf } from "@/lib/errors";
 import { createFakeAuth } from "@/lib/fake-auth";
 import type { ImageStorage } from "@/lib/image-storage";
@@ -40,22 +40,22 @@ import { createUsersService } from "@/modules/users/users.service";
 const errorBody = (code: string, message: string) => ({ error: { code, message } });
 
 /** Builds every module: repository, then service, then handler, then router. */
-export const createApp = (db: Db, storage: ImageStorage) => {
-  const users = createUsersService(createUsersRepository(db));
-  const accounts = createAccountsService(createAccountsRepository(db));
-  const categories = createCategoriesService(createCategoriesRepository(db));
-  const slipsRepository = createSlipsRepository(db);
+export const createApp = (database: Database, storage: ImageStorage) => {
+  const users = createUsersService(createUsersRepository(database));
+  const accounts = createAccountsService(createAccountsRepository(database));
+  const categories = createCategoriesService(createCategoriesRepository(database));
+  const slipsRepository = createSlipsRepository(database);
   const images = createSlipImages(slipsRepository, storage);
   const transactions = createTransactionsService({
-    transactions: createTransactionsRepository(db),
+    transactions: createTransactionsRepository(database),
     accounts,
     categories,
     images,
   });
   const slips = createSlipsService({ slips: slipsRepository, images, transactions });
-  const budgets = createBudgetsService({ budgets: createBudgetsRepository(db), categories });
-  const payees = createPayeesService({ payees: createPayeesRepository(db), categories });
-  const analytics = createAnalyticsService(createAnalyticsRepository(db));
+  const budgets = createBudgetsService({ budgets: createBudgetsRepository(database), categories });
+  const payees = createPayeesService({ payees: createPayeesRepository(database), categories });
+  const analytics = createAnalyticsService(createAnalyticsRepository(database));
   const auth = createFakeAuth(users.exists);
 
   return new Elysia({ prefix: "/api" })

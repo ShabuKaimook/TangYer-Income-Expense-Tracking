@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test";
-import { seedDb } from "@/db/seed";
+import { seedDatabase } from "@/db/seed";
 import { createTestApp, OTHER } from "../../../test/app";
 
-const { db, call } = await createTestApp();
+const { database, call } = await createTestApp();
 const pets = { kind: "expense", name: "สัตว์เลี้ยง", icon: "pet", color: "teal" };
 
 test("a user starts with the default categories, once", async () => {
-  await seedDb(db);
+  await seedDatabase(database);
   const { body } = await call("GET", "/categories");
   expect(body).toHaveLength(8);
   expect(body[0]).toEqual({

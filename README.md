@@ -16,6 +16,7 @@ bun run dev
 
 ```bash
 cd apps/api
+cp .env.example .env
 bun run db:migrate
 bun run db:seed
 bun run dev
@@ -23,6 +24,18 @@ bun run dev
 
 - API: http://localhost:3000/api/health
 - There is no login yet. Every request is the development user, and the API refuses to start in production.
+
+### Choose a database
+
+Set `DATABASE_URL` in `apps/api/.env`, then run `bun run db:migrate`. Nothing else changes.
+
+| Database | `DATABASE_URL` |
+| --- | --- |
+| Local SQLite file (default) | `file:./data/dev.db` |
+| Turso or libSQL | `libsql://…`, and `DATABASE_AUTH_TOKEN` for Turso |
+| Postgres, Supabase, Neon | `postgres://user:password@host:5432/name` |
+
+Changing the URL later starts with an empty database. It does not move your data.
 
 ## Check everything
 
