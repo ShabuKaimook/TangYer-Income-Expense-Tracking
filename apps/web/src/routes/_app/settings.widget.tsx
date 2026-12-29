@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { ConnectionPage } from "@/features/tokens/connection-page";
 
-export const Route = createFileRoute("/_app/settings/widget")({ component: () => <ComingSoon title="วิดเจ็ต" /> });
+export const Route = createFileRoute("/_app/settings/widget")({ component: () => <ConnectionPage scope="read" /> });

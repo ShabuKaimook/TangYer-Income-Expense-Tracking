@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "@/components/shared/coming-soon";
+import { AccountsPage } from "@/features/accounts/accounts-page";
 
-export const Route = createFileRoute("/_app/settings/accounts")({ component: () => <ComingSoon title="บัญชีธนาคาร" /> });
+export const Route = createFileRoute("/_app/settings/accounts")({ component: AccountsPage });
