@@ -23,3 +23,7 @@ export const startOfMonth = (month: string) => startOfDay(`${month}-01`);
 /** The same keys inside a query. */
 export const dayOf = (column: SQLiteColumn): SQL<string> =>
   sql<string>`date(${column} / 1000 + ${sql.raw(String(OFFSET_SECONDS))}, 'unixepoch')`;
+
+/** First days of the weeks of a month: 1, 8, 15, 22, and 29 when the month is longer. */
+export const weekStarts = (month: string) =>
+  ["01", "08", "15", "22", "29"].map((day) => `${month}-${day}`).filter((day) => monthKey(startOfDay(day)) === month);
